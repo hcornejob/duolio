@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Fondo turquesa redondeado -->
+  <rect width="128" height="128" rx="28" fill="#17B5C2" />
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="#1DC4D1" opacity="0.35" />
+
+  <!-- Orejitas del gatito -->
+  <path d="M26 58 L22 22 Q22 17 28 20 L54 38 Z" fill="#F07B1E" stroke="#C2590A" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M102 58 L106 22 Q106 17 100 20 L74 38 Z" fill="#F07B1E" stroke="#C2590A" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Interior rosado de orejas -->
+  <path d="M31 50 L29 29 L48 40 Z" fill="#FDA4AF" />
+  <path d="M97 50 L99 29 L80 40 Z" fill="#FDA4AF" />
+
+  <!-- Cabeza del gatito naranja -->
+  <ellipse cx="64" cy="70" rx="42" ry="37" fill="#FB923C" />
+  <ellipse cx="64" cy="72" rx="40" ry="34" fill="#F07B1E" />
+  <!-- Mejillas más cálidas -->
+  <ellipse cx="64" cy="82" rx="30" ry="20" fill="#FDBA74" opacity="0.45" />
+
+  <!-- Rayitas en la frente -->
+  <path d="M64 36 L64 46" stroke="#C2590A" stroke-width="4" stroke-linecap="round" />
+  <path d="M53 39 L55 47" stroke="#C2590A" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M75 39 L73 47" stroke="#C2590A" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Ojos expresivos -->
+  <circle cx="47" cy="64" r="8.5" fill="#FFFFFF" />
+  <circle cx="81" cy="64" r="8.5" fill="#FFFFFF" />
+  <circle cx="48" cy="64" r="5.2" fill="#2A211C" />
+  <circle cx="80" cy="64" r="5.2" fill="#2A211C" />
+  <circle cx="50" cy="61.5" r="2.1" fill="#FFFFFF" />
+  <circle cx="82" cy="61.5" r="2.1" fill="#FFFFFF" />
+
+  <!-- Naricita coral simpática -->
+  <path d="M58 75 Q64 72 70 75 Q67 82 64 82 Q61 82 58 75 Z" fill="#F43F5E" />
+
+  <!-- Pecas en nariz y mejillas -->
+  <circle cx="41" cy="77" r="1.8" fill="#9A3412" />
+  <circle cx="35" cy="80" r="1.6" fill="#9A3412" />
+  <circle cx="43" cy="83" r="1.6" fill="#9A3412" />
+  <circle cx="87" cy="77" r="1.8" fill="#9A3412" />
+  <circle cx="93" cy="80" r="1.6" fill="#9A3412" />
+  <circle cx="85" cy="83" r="1.6" fill="#9A3412" />
+  <circle cx="61" cy="75.5" r="1" fill="#FFE4E6" opacity="0.85" />
+  <circle cx="67" cy="75.5" r="1" fill="#FFE4E6" opacity="0.85" />
+
+  <!-- Boquita amigable -->
+  <path d="M64 82 L64 85" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" />
+  <path d="M55 86 Q59.5 91 64 85 Q68.5 91 73 86" fill="none" stroke="#2A211C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Bigotitos suaves -->
+  <path d="M22 73 L33 75 M21 81 L33 80" stroke="#FFF7ED" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+  <path d="M106 73 L95 75 M107 81 L95 80" stroke="#FFF7ED" stroke-width="2.2" stroke-linecap="round" opacity="0.9" />
+</svg>

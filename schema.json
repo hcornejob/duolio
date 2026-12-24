@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Esquema de Unidad DuoLio",
+  "type": "object",
+  "required": ["unit_id", "title", "language", "lessons"],
+  "properties": {
+    "unit_id": { "type": "string" },
+    "title": { "type": "string" },
+    "language": { "type": "string", "description": "Código BCP-47 para Web Speech API, ej. en-US" },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["lesson_id", "title", "exercises"],
+        "properties": {
+          "lesson_id": { "type": "string" },
+          "title": { "type": "string" },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "type", "prompt"],
+              "properties": {
+                "id": { "type": "string" },
+                "type": { "enum": ["multiple_choice", "word_order", "match_pairs"] },
+                "prompt": { "type": "string" },
+                "audio_text": { "type": "string" },
+                "options": { "type": "array", "items": { "type": "string" } },
+                "correct_answer": { "type": "string" },
+                "words": { "type": "array", "items": { "type": "string" } },
+                "pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["left", "right"],
+                    "properties": {
+                      "left": { "type": "string" },
+                      "right": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

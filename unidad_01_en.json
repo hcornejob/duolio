@@ -1,0 +1,78 @@
+{
+  "unit_id": "unit_01",
+  "title": "Unidad 1: Saludos y Familia",
+  "language": "en-US",
+  "lessons": [
+    {
+      "lesson_id": "u1_l1",
+      "title": "Saludos básicos",
+      "exercises": [
+        {
+          "id": "e1",
+          "type": "multiple_choice",
+          "prompt": "¿Cómo se dice 'Buenos días' en inglés?",
+          "audio_text": "Good morning",
+          "options": ["Good night", "Good morning", "Goodbye", "Thank you"],
+          "correct_answer": "Good morning"
+        },
+        {
+          "id": "e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras: 'Hola, ¿cómo estás?'",
+          "audio_text": "Hello, how are you?",
+          "words": ["you?", "Hello,", "are", "how"],
+          "correct_answer": "Hello, how are you?"
+        },
+        {
+          "id": "e3",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra con su significado",
+          "pairs": [
+            { "left": "Hello", "right": "Hola" },
+            { "left": "Goodbye", "right": "Adiós" },
+            { "left": "Please", "right": "Por favor" },
+            { "left": "Thanks", "right": "Gracias" }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "u1_l2",
+      "title": "En casa",
+      "exercises": [
+        {
+          "id": "e4",
+          "type": "multiple_choice",
+          "prompt": "¿Qué significa 'The dog is happy'?",
+          "audio_text": "The dog is happy",
+          "options": [
+            "El gato está dormido",
+            "El perro está feliz",
+            "El perro tiene hambre",
+            "La casa es grande"
+          ],
+          "correct_answer": "El perro está feliz"
+        },
+        {
+          "id": "e5",
+          "type": "word_order",
+          "prompt": "Forma la frase: 'Me gusta mi casa'",
+          "audio_text": "I like my house",
+          "words": ["house", "I", "my", "like"],
+          "correct_answer": "I like my house"
+        },
+        {
+          "id": "e6",
+          "type": "match_pairs",
+          "prompt": "Une las parejas",
+          "pairs": [
+            { "left": "Dog", "right": "Perro" },
+            { "left": "House", "right": "Casa" },
+            { "left": "Water", "right": "Agua" },
+            { "left": "Family", "right": "Familia" }
+          ]
+        }
+      ]
+    }
+  ]
+}

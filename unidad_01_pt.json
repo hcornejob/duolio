@@ -1,0 +1,78 @@
+{
+  "unit_id": "pt_unit_01",
+  "title": "Unidade 1: Saudações e Família",
+  "language": "pt-BR",
+  "lessons": [
+    {
+      "lesson_id": "pt_u1_l1",
+      "title": "Saudações básicas",
+      "exercises": [
+        {
+          "id": "pt_e1",
+          "type": "multiple_choice",
+          "prompt": "¿Cómo se dice 'Buenos días' en portugués?",
+          "audio_text": "Bom dia",
+          "options": ["Boa noite", "Bom dia", "Tchau", "Obrigado"],
+          "correct_answer": "Bom dia"
+        },
+        {
+          "id": "pt_e2",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Hola, ¿todo bien?'",
+          "audio_text": "Oi, tudo bem?",
+          "words": ["bem?", "Oi,", "tudo"],
+          "correct_answer": "Oi, tudo bem?"
+        },
+        {
+          "id": "pt_e3",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra en portugués con su significado",
+          "pairs": [
+            { "left": "Oi", "right": "Hola" },
+            { "left": "Tchau", "right": "Adiós" },
+            { "left": "Por favor", "right": "Por favor" },
+            { "left": "Obrigado", "right": "Gracias" }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u1_l2",
+      "title": "Em casa",
+      "exercises": [
+        {
+          "id": "pt_e4",
+          "type": "multiple_choice",
+          "prompt": "¿Qué significa 'O gato está feliz'?",
+          "audio_text": "O gato está feliz",
+          "options": [
+            "El perro está durmiendo",
+            "El gato está feliz",
+            "El gato tiene hambre",
+            "La casa es grande"
+          ],
+          "correct_answer": "El gato está feliz"
+        },
+        {
+          "id": "pt_e5",
+          "type": "word_order",
+          "prompt": "Forma la frase: 'Me gusta mi casa'",
+          "audio_text": "Eu gosto da minha casa",
+          "words": ["casa", "Eu", "minha", "gosto", "da"],
+          "correct_answer": "Eu gosto da minha casa"
+        },
+        {
+          "id": "pt_e6",
+          "type": "match_pairs",
+          "prompt": "Une las parejas",
+          "pairs": [
+            { "left": "Gato", "right": "Gato" },
+            { "left": "Cachorro", "right": "Perro" },
+            { "left": "Água", "right": "Agua" },
+            { "left": "Família", "right": "Familia" }
+          ]
+        }
+      ]
+    }
+  ]
+}

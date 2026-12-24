@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Sistema de Temas Oficial (DESIGN_SYSTEM.md)
+   ========================================================================== */
+:root,
+html[data-theme="duolio"] {
+  --bg: #FAF6EE;
+  --surface: #FFFFFF;
+  --text: #2A211C;
+  --text-muted: #6E6259;
+  --border: #EAE0D0;
+  --primary: #F07B1E;
+  --primary-text: #FFFFFF;
+  --accent: #17B5C2;
+  color-scheme: light;
+}
+
+html[data-theme="rojinegro"] {
+  --bg: #141418;
+  --surface: #1F1F26;
+  --text: #F4F4F5;
+  --text-muted: #A1A1AA;
+  --border: #2E2E38;
+  --primary: #DC2626;
+  --primary-text: #FFFFFF;
+  --accent: #E4E4E7;
+  color-scheme: dark;
+}
+
+html[data-theme="amarillo_azul"] {
+  --bg: #FFFDF5;
+  --surface: #FFFFFF;
+  --text: #172554;
+  --text-muted: #52607A;
+  --border: #FDE68A;
+  --primary: #F5B800;
+  --primary-text: #172554;
+  --accent: #1D4ED8;
+  color-scheme: light;
+}
+
+html[data-theme="morado_oscuro"] {
+  --bg: #F5F3FF;
+  --surface: #FFFFFF;
+  --text: #2E1065;
+  --text-muted: #6B5B8E;
+  --border: #DDD6FE;
+  --primary: #4C1D95;
+  --primary-text: #FFFFFF;
+  --accent: #27AA36;
+  color-scheme: light;
+}
+
+html[data-theme="negro_morado"] {
+  --bg: #0D0D12;
+  --surface: #181822;
+  --text: #F5F3FF;
+  --text-muted: #A19CB8;
+  --border: #2D2A3E;
+  --primary: #8B5CF6;
+  --primary-text: #FFFFFF;
+  --accent: #C4B5FD;
+  color-scheme: dark;
+}
+
+html[data-theme="rosa"] {
+  --bg: #FFF5F7;
+  --surface: #FFFFFF;
+  --text: #3B1D2A;
+  --text-muted: #855A6C;
+  --border: #F8DCE4;
+  --primary: #E85D88;
+  --primary-text: #FFFFFF;
+  --accent: #38B2AC;
+  color-scheme: light;
+}
+
+html[data-theme="oceano"] {
+  --bg: #F0F9FF;
+  --surface: #FFFFFF;
+  --text: #0F2940;
+  --text-muted: #4E6E8A;
+  --border: #D4EBFA;
+  --primary: #0284C7;
+  --primary-text: #FFFFFF;
+  --accent: #06B6D4;
+  color-scheme: light;
+}
+
+/* Tokens derivados y semánticos fijos */
+:root {
+  --success: #10B981;
+  --error: #F43F5E;
+  --primary-soft: color-mix(in srgb, var(--primary) 13%, var(--surface));
+  --primary-shadow: color-mix(in srgb, var(--primary) 34%, transparent);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  --card-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.08);
+
+  --success-bg: #ECFDF5;
+  --success-border: #6EE7B7;
+  --success-text: #065F46;
+
+  --error-bg: #FFF1F2;
+  --error-border: #FDA4AF;
+  --error-text: #9F1239;
+  --error-highlight: #E11D48;
+  --error-btn-border: #FB7185;
+}
+
+html[data-theme="negro_morado"] {
+  --card-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+  --success-bg: #0E2922;
+  --success-border: #10B981;
+  --success-text: #A7F3D0;
+
+  --error-bg: #2A1520;
+  --error-border: #F43F5E;
+  --error-text: #FFE4E6;
+  --error-highlight: #FDA4AF;
+  --error-btn-border: #FB7185;
+}
+
+html[data-theme="rojinegro"] {
+  --card-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+  --success-bg: #0E2922;
+  --success-border: #10B981;
+  --success-text: #A7F3D0;
+
+  /* Contraste especial en rojinegro: panel oscuro con borde ámbar/coral claro
+     para distinguirse claramente del botón primario rojo (#DC2626) */
+  --error-bg: #231A1F;
+  --error-border: #FBBF24;
+  --error-text: #FFE4E6;
+  --error-highlight: #FDE68A;
+  --error-btn-border: #FDE68A;
+}
+
+/* ==========================================================================
+   Tipografía y Base
+   ========================================================================== */
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+      'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* ==========================================================================
+   Soft Tactile UI & Animaciones
+   ========================================================================== */
+.btn-primary-pill {
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: var(--primary-text);
+  box-shadow: 0 10px 24px -6px var(--primary-shadow);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-primary-pill:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.btn-primary-pill:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.card-soft {
+  border-radius: 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: pop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-shake {
+  animation: shake 0.36s ease-in-out both;
+}
+
+.animate-float {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.22s ease-out both;
+}
