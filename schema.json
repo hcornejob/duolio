@@ -6,7 +6,10 @@
   "properties": {
     "unit_id": { "type": "string" },
     "title": { "type": "string" },
-    "language": { "type": "string", "description": "Código BCP-47 para Web Speech API, ej. en-US" },
+    "language": {
+      "type": "string",
+      "description": "Código BCP-47 para Web Speech API y edge-tts, ej. en-US, pt-BR, fr-FR"
+    },
     "lessons": {
       "type": "array",
       "items": {
@@ -22,12 +25,20 @@
               "required": ["id", "type", "prompt"],
               "properties": {
                 "id": { "type": "string" },
-                "type": { "enum": ["multiple_choice", "word_order", "match_pairs"] },
+                "type": {
+                  "enum": ["multiple_choice", "word_order", "match_pairs"]
+                },
                 "prompt": { "type": "string" },
                 "audio_text": { "type": "string" },
-                "options": { "type": "array", "items": { "type": "string" } },
+                "options": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
                 "correct_answer": { "type": "string" },
-                "words": { "type": "array", "items": { "type": "string" } },
+                "words": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
                 "pairs": {
                   "type": "array",
                   "items": {
