@@ -71,7 +71,7 @@ function createFreshProfile(seed, weekKey = getCurrentWeekKey()) {
     avatarId: seed.avatarId,
     theme: getValidThemeId(seed.theme),
     language: DEFAULT_LANGUAGE_ID,
-    completedByLanguage: { en: [], pt: [] },
+    completedByLanguage: { en: [], pt: [], fr: [] },
     totalXp: 0,
     weeklyXp: 0,
     weekKey,
@@ -81,7 +81,7 @@ function createFreshProfile(seed, weekKey = getCurrentWeekKey()) {
 }
 
 function normalizeCompletedByLanguage(raw) {
-  const result = { en: [], pt: [] };
+  const result = { en: [], pt: [], fr: [] };
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return result;
 
   for (const [key, list] of Object.entries(raw)) {
@@ -319,7 +319,7 @@ export function resetProfileProgress(profileId) {
     if (profile.id !== profileId) return profile;
     return {
       ...profile,
-      completedByLanguage: { en: [], pt: [] },
+      completedByLanguage: { en: [], pt: [], fr: [] },
       totalXp: 0,
       weeklyXp: 0,
       weekKey: currentWeekKey,
