@@ -1,5 +1,6 @@
 import Mascot from './Mascot.jsx';
 import TopBar from './TopBar.jsx';
+import { getLanguageConfig } from '../utils/languages.js';
 import { playTapSound } from '../utils/sounds.js';
 import { getCompletedLessonsForProfile } from '../utils/storage.js';
 
@@ -12,6 +13,9 @@ const ZIGZAG_OFFSETS = [
 
 export default function LessonMap({
   unit,
+  courseUnits = [],
+  selectedUnitId = null,
+  onSelectUnit,
   profile,
   onSelectLanguage,
   onUpdateProfile,
@@ -20,6 +24,63 @@ export default function LessonMap({
   onOpenFamilyBoard,
   onStartLesson,
 }) {
+  const currentLang = getLanguageConfig(profile.language);
+
+  if (courseUnits.length === 0 || !unit) {
+    return (
+      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col">
+        <TopBar
+          profile={profile}
+          onSelectLanguage={onSelectLanguage}
+          onUpdateProfile={onUpdateProfile}
+          onResetProfileProgress={onResetProfileProgress}
+          onSwitchProfile={onSwitchProfile}
+          onOpenFamilyBoard={onOpenFamilyBoard}
+        />
+
+        <main className="flex-1 max-w-lg w-full mx-auto px-4 py-12 flex flex-col items-center justify-center text-center">
+          <div className="w-full rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 shadow-sm">
+            <div className="flex justify-center mb-3 animate-float">
+              <Mascot variant="idle" size="md" />
+            </div>
+            <div className="text-4xl mb-2" aria-hidden="true">
+              {currentLang.flag}
+            </div>
+            <h1 className="font-display text-2xl font-bold text-[var(--text)]">
+              {currentLang.label} — Próximamente
+            </h1>
+            <p className="text-sm font-medium text-[var(--text-muted)] mt-2 mb-6">
+              Estamos preparando las unidades de {currentLang.label}. Mientras
+              tanto puedes seguir practicando Inglés o Portugués.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTapSound();
+                  onSelectLanguage('en');
+                }}
+                className="btn-primary-pill px-5 py-2.5 text-sm font-bold cursor-pointer"
+              >
+                🇺🇸 Ir a Inglés
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  playTapSound();
+                  onSelectLanguage('pt');
+                }}
+                className="px-5 py-2.5 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:border-[var(--primary)] active:scale-95 transition-all cursor-pointer"
+              >
+                🇧🇷 Ir a Portugués
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   const completedForLanguage = getCompletedLessonsForProfile(
     profile,
     unit.language
@@ -36,6 +97,10 @@ export default function LessonMap({
   const completedCount = unit.lessons.filter((l) =>
     completedSet.has(l.lesson_id)
   ).length;
+  const activeUnitIndex = courseUnits.findIndex(
+    (u) => u.unit_id === (selectedUnitId || unit.unit_id)
+  );
+  const activeUnitNumber = activeUnitIndex >= 0 ? activeUnitIndex + 1 : 1;
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col">
@@ -49,6 +114,42 @@ export default function LessonMap({
       />
 
       <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-6 pb-14">
+        {courseUnits.length > 1 && (
+          <nav
+            aria-label="Unidades del curso"
+            className="grid grid-cols-3 gap-2 mb-5"
+          >
+            {courseUnits.map((unitMeta, idx) => {
+              const isSelected = unitMeta.unit_id === (selectedUnitId || unit.unit_id);
+              return (
+                <button
+                  key={unitMeta.unit_id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    if (!isSelected && onSelectUnit) {
+                      playTapSound();
+                      onSelectUnit(unitMeta.unit_id);
+                    }
+                  }}
+                  className={`min-w-0 px-3 py-2.5 rounded-2xl text-left transition-all active:scale-95 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[var(--primary-soft)] border border-[var(--primary)] ring-2 ring-[var(--primary)] text-[var(--text)]'
+                      : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--text)]'
+                  }`}
+                >
+                  <span className="block text-xs font-bold uppercase tracking-wider leading-tight">
+                    Unidad {idx + 1}
+                  </span>
+                  <span className="block text-[11px] font-medium truncate mt-0.5 opacity-85">
+                    {unitMeta.title}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
         {/* Tarjeta cálida de cabecera de unidad */}
         <section
           className="rounded-3xl bg-[var(--primary)] text-[var(--primary-text)] p-5 shadow-lg mb-10 flex items-center justify-between gap-4"
@@ -56,7 +157,9 @@ export default function LessonMap({
         >
           <div className="min-w-0">
             <span className="inline-block text-xs font-bold uppercase tracking-wider bg-black/10 px-3 py-1 rounded-full mb-2">
-              {completedCount} de {unit.lessons.length} lecciones
+              {courseUnits.length > 1
+                ? `Unidad ${activeUnitNumber} · ${completedCount} de ${unit.lessons.length} lecciones`
+                : `${completedCount} de ${unit.lessons.length} lecciones`}
             </span>
             <h1 className="font-display text-2xl font-bold leading-tight">
               {unit.title}

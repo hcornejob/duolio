@@ -5,9 +5,9 @@ import LessonMap from './components/LessonMap.jsx';
 import LessonSession from './components/LessonSession.jsx';
 import VictoryScreen from './components/VictoryScreen.jsx';
 import OutOfLivesScreen from './components/OutOfLivesScreen.jsx';
-import TopBar from './components/TopBar.jsx';
 import { loadCoursesCatalog, loadUnitData } from './utils/dataLoader.js';
 import {
+  getCompletedLessonsForProfile,
   loadFamilyData,
   recordProfileLessonCompletion,
   resetProfileProgress,
@@ -15,7 +15,6 @@ import {
   updateWeeklyGoal,
 } from './utils/storage.js';
 import { applyTheme, DEFAULT_THEME_ID } from './utils/themes.js';
-import { getLanguageConfig } from './utils/languages.js';
 
 const BASE_LESSON_XP = 10;
 const NO_MISTAKE_BONUS_XP = 5;
@@ -29,7 +28,7 @@ export default function App() {
   const [coursesCatalog, setCoursesCatalog] = useState(null);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
   const [catalogError, setCatalogError] = useState(null);
-  const [selectedUnitByLang, setSelectedUnitByLang] = useState({});
+  const [selectedUnitByProfileLang, setSelectedUnitByProfileLang] = useState({});
 
   const [unit, setUnit] = useState(null);
   const [loadingUnit, setLoadingUnit] = useState(false);
@@ -48,7 +47,6 @@ export default function App() {
   }, [activeProfile]);
 
   const activeLanguageId = activeProfile?.language || 'en';
-  const activeLanguageConfig = getLanguageConfig(activeLanguageId);
 
   const fetchCatalog = useCallback(async () => {
     setLoadingCatalog(true);
@@ -75,7 +73,12 @@ export default function App() {
     coursesCatalog?.courses?.find((c) => c.languageId === activeLanguageId) ||
     null;
   const courseUnits = activeCourse?.units || [];
-  const savedUnitId = selectedUnitByLang[activeLanguageId];
+  const unitSelectionKey = activeProfileId
+    ? `${activeProfileId}:${activeLanguageId}`
+    : null;
+  const savedUnitId = unitSelectionKey
+    ? selectedUnitByProfileLang[unitSelectionKey]
+    : null;
   const selectedUnitId = courseUnits.some((u) => u.unit_id === savedUnitId)
     ? savedUnitId
     : courseUnits[0]?.unit_id || null;
@@ -123,12 +126,14 @@ export default function App() {
 
   const handleSelectUnit = useCallback(
     (unitId) => {
-      setSelectedUnitByLang((prev) => ({
+      if (!activeProfileId) return;
+      const key = `${activeProfileId}:${activeLanguageId}`;
+      setSelectedUnitByProfileLang((prev) => ({
         ...prev,
-        [activeLanguageId]: unitId,
+        [key]: unitId,
       }));
     },
-    [activeLanguageId]
+    [activeProfileId, activeLanguageId]
   );
 
   const handleSelectProfile = useCallback((profileId) => {
@@ -193,6 +198,13 @@ export default function App() {
 
   function handleCompleteLesson({ hadAnyMistake }) {
     if (!activeLesson || !unit || !activeProfile) return;
+    const prevCompleted = new Set(
+      getCompletedLessonsForProfile(activeProfile, unit.language)
+    );
+    const wasUnitCompleted = unit.lessons.every((l) =>
+      prevCompleted.has(l.lesson_id)
+    );
+
     const bonusXp = hadAnyMistake ? 0 : NO_MISTAKE_BONUS_XP;
     const earnedXp = BASE_LESSON_XP + bonusXp;
     const updatedData = recordProfileLessonCompletion({
@@ -201,11 +213,33 @@ export default function App() {
       lessonId: activeLesson.lesson_id,
       earnedXp,
     });
+
+    const updatedProfile = updatedData.profiles.find(
+      (p) => p.id === activeProfile.id
+    );
+    const nextCompleted = new Set(
+      getCompletedLessonsForProfile(updatedProfile, unit.language)
+    );
+    const isUnitNowCompleted = unit.lessons.every((l) =>
+      nextCompleted.has(l.lesson_id)
+    );
+
+    let nextUnitId = null;
+    if (!wasUnitCompleted && isUnitNowCompleted) {
+      const currentUnitIdx = courseUnits.findIndex(
+        (u) => u.unit_id === unit.unit_id
+      );
+      if (currentUnitIdx >= 0 && currentUnitIdx + 1 < courseUnits.length) {
+        nextUnitId = courseUnits[currentUnitIdx + 1].unit_id;
+      }
+    }
+
     setFamilyData(updatedData);
     setLastResult({
       lessonTitle: activeLesson.title,
       baseXp: BASE_LESSON_XP,
       bonusXp,
+      nextUnitId,
     });
     setView('victory');
   }
@@ -278,36 +312,7 @@ export default function App() {
     );
   }
 
-  if (courseUnits.length === 0) {
-    return (
-      <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col">
-        <TopBar
-          profile={activeProfile}
-          onSelectLanguage={handleSelectLanguage}
-          onUpdateProfile={handleUpdateActiveProfile}
-          onResetProfileProgress={handleResetActiveProfileProgress}
-          onSwitchProfile={handleSwitchProfile}
-          onOpenFamilyBoard={() => handleOpenFamilyBoard('map')}
-        />
-        <main className="flex-1 max-w-lg w-full mx-auto px-4 py-12 flex flex-col items-center justify-center text-center">
-          <div className="w-full rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 shadow-sm">
-            <div className="text-5xl mb-3" aria-hidden="true">
-              {activeLanguageConfig.flag}
-            </div>
-            <h1 className="font-display text-2xl font-bold text-[var(--text)]">
-              {activeLanguageConfig.label} — Próximamente
-            </h1>
-            <p className="text-sm font-medium text-[var(--text-muted)] mt-2">
-              Estamos preparando las unidades de {activeLanguageConfig.label}.
-              Mientras tanto puedes elegir Inglés o Portugués desde la barra superior.
-            </p>
-          </div>
-        </main>
-      </div>
-    );
-  }
-
-  if (unitError || !unit) {
+  if (unitError || (courseUnits.length > 0 && !unit)) {
     return (
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center p-6 text-center max-w-md mx-auto">
         <div className="text-5xl mb-3">⚠️</div>
@@ -350,6 +355,9 @@ export default function App() {
         streak={activeProfile.streak}
         totalXp={activeProfile.totalXp}
         onContinue={() => {
+          if (lastResult.nextUnitId) {
+            handleSelectUnit(lastResult.nextUnitId);
+          }
           setActiveLesson(null);
           setView('map');
         }}
