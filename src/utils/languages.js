@@ -8,7 +8,6 @@ export const LANGUAGES = [
     shortLabel: 'EN',
     fullLabel: 'Inglés (en-US)',
     flag: '🇺🇸',
-    dataUrl: '/unidad_01_en.json',
     subtitle: 'Inglés Pre-A1',
   },
   {
@@ -18,7 +17,6 @@ export const LANGUAGES = [
     shortLabel: 'PT',
     fullLabel: 'Portugués (pt-BR)',
     flag: '🇧🇷',
-    dataUrl: '/unidad_01_pt.json',
     subtitle: 'Portugués Pre-A1',
   },
   {

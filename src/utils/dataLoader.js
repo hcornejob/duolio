@@ -109,10 +109,81 @@ export function validateUnitData(data) {
   return data;
 }
 
+function buildDataUrl(relativePath) {
+  if (/^https?:\/\//i.test(relativePath) || relativePath.startsWith('/')) {
+    return relativePath;
+  }
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const cleanPath = relativePath.replace(/^\/+/, '');
+  return `${normalizedBase}data/${cleanPath}`;
+}
+
 /**
- * Carga y valida dinámicamente la unidad JSON (ej. unidad_01_en.json) sin caché HTTP.
+ * Valida la estructura del catálogo courses.json.
  */
-export async function loadUnitData(url = '/unidad_01_en.json') {
+export function validateCoursesCatalog(data) {
+  if (!data || typeof data !== 'object') {
+    throw new Error('El archivo courses.json no es un objeto válido.');
+  }
+  if (!Array.isArray(data.courses) || data.courses.length === 0) {
+    throw new Error('El catálogo courses.json debe incluir al menos un curso.');
+  }
+
+  data.courses.forEach((course, courseIdx) => {
+    if (!course || typeof course !== 'object') {
+      throw new Error(`El curso #${courseIdx + 1} no es válido.`);
+    }
+    if (typeof course.languageId !== 'string' || !course.languageId.trim()) {
+      throw new Error(`Falta "languageId" en el curso #${courseIdx + 1}.`);
+    }
+    if (typeof course.language !== 'string' || !course.language.trim()) {
+      throw new Error(
+        `Falta "language" en el curso "${course.languageId}".`
+      );
+    }
+    if (!Array.isArray(course.units)) {
+      throw new Error(
+        `El curso "${course.languageId}" debe incluir un arreglo "units".`
+      );
+    }
+    course.units.forEach((unitMeta, unitIdx) => {
+      if (!unitMeta || typeof unitMeta !== 'object') {
+        throw new Error(
+          `La unidad #${unitIdx + 1} del curso "${course.languageId}" no es válida.`
+        );
+      }
+      for (const field of ['unit_id', 'title', 'file']) {
+        if (typeof unitMeta[field] !== 'string' || !unitMeta[field].trim()) {
+          throw new Error(
+            `Falta "${field}" en la unidad #${unitIdx + 1} del curso "${course.languageId}".`
+          );
+        }
+      }
+    });
+  });
+
+  return data;
+}
+
+/**
+ * Carga y valida el catálogo public/data/courses.json sin caché HTTP.
+ */
+export async function loadCoursesCatalog() {
+  const url = buildDataUrl('courses.json');
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`No se pudo cargar ${url} (HTTP ${response.status}).`);
+  }
+  const json = await response.json();
+  return validateCoursesCatalog(json);
+}
+
+/**
+ * Carga y valida dinámicamente la unidad JSON (ej. "units/en_u1.json") sin caché HTTP.
+ */
+export async function loadUnitData(fileOrUrl = 'units/en_u1.json') {
+  const url = buildDataUrl(fileOrUrl);
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) {
     throw new Error(
