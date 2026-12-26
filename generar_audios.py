@@ -46,6 +46,13 @@ async def main():
                     out_path = os.path.join(OUTPUT_DIR, f"{ex_id}.mp3")
                     await generate_audio(audio_text, voice, out_path)
 
+                if ex_id and ex.get("type") == "match_pairs":
+                    for idx, pair in enumerate(ex.get("pairs", [])):
+                        left_text = pair.get("left")
+                        if left_text:
+                            out_path = os.path.join(OUTPUT_DIR, f"{ex_id}_p{idx}.mp3")
+                            await generate_audio(left_text, voice, out_path)
+
     print("\nProceso terminado. Todos los audios están en public/assets/audio/")
 
 

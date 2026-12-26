@@ -76,7 +76,7 @@ export default function MatchPairs({
   function handleLeftClick(item) {
     if (disabled || wrongFlash || matchedPairs.has(item.pairIndex)) return;
     playTapSound();
-    speakText(item.label, language, 1.0);
+    speakText(item.label, language, 1.0, `${exercise.id}_p${item.pairIndex}`);
 
     const nextLeft = selectedLeft === item.pairIndex ? null : item.pairIndex;
     setSelectedLeft(nextLeft);
