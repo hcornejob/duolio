@@ -1,0 +1,248 @@
+{
+  "unit_id": "en_u2",
+  "title": "Squad Goals & Skills",
+  "language": "en-US",
+  "lessons": [
+    {
+      "lesson_id": "en_u2_l1",
+      "title": "Skills & Superpowers",
+      "exercises": [
+        {
+          "id": "en_u2_l1_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha y elige la traducción correcta de: 'I can build a big house in this game.'",
+          "audio_text": "I can build a big house in this game.",
+          "options": [
+            "Puedo construir una casa grande en este juego.",
+            "No puedo construir una casa en este juego.",
+            "Puedo ganar un partido grande hoy.",
+            "Tengo una casa grande en este equipo."
+          ],
+          "correct_answer": "Puedo construir una casa grande en este juego."
+        },
+        {
+          "id": "en_u2_l1_e2",
+          "type": "match_pairs",
+          "prompt": "Une cada verbo de acción en inglés con su significado en español.",
+          "pairs": [
+            { "left": "build", "right": "construir" },
+            { "left": "jump", "right": "saltar" },
+            { "left": "kick", "right": "patear" },
+            { "left": "win", "right": "ganar" }
+          ]
+        },
+        {
+          "id": "en_u2_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Noe puede correr rápido y saltar alto.'",
+          "audio_text": "Noe can run fast and jump high.",
+          "words": ["high.", "Noe", "fast", "can", "jump", "run", "and"],
+          "correct_answer": "Noe can run fast and jump high."
+        },
+        {
+          "id": "en_u2_l1_e4",
+          "type": "multiple_choice",
+          "prompt": "¿Cómo preguntas a un compañero si puede pasar la pelota?",
+          "audio_text": "Can you pass the ball?",
+          "options": [
+            "You can pass the ball?",
+            "Can you pass the ball?",
+            "Can you to pass the ball?",
+            "Pass you can the ball?"
+          ],
+          "correct_answer": "Can you pass the ball?"
+        },
+        {
+          "id": "en_u2_l1_e5",
+          "type": "word_order",
+          "prompt": "Ordena la oración: 'Mathi puede jugar fútbol y dibujar skins geniales.'",
+          "audio_text": "Mathi can play soccer and draw cool skins.",
+          "words": ["skins.", "Mathi", "draw", "can", "soccer", "play", "cool", "and"],
+          "correct_answer": "Mathi can play soccer and draw cool skins."
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u2_l2",
+      "title": "Squad Commands & Rules",
+      "exercises": [
+        {
+          "id": "en_u2_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Elige la oración correcta en inglés (recuerda que 'can' no cambia ni lleva 'to').",
+          "audio_text": "She can ride a bike.",
+          "options": [
+            "She cans ride a bike.",
+            "She can to ride a bike.",
+            "She can ride a bike.",
+            "She can riding a bike."
+          ],
+          "correct_answer": "She can ride a bike."
+        },
+        {
+          "id": "en_u2_l2_e2",
+          "type": "word_order",
+          "prompt": "Ordena esta instrucción rápida de equipo: '¡Salta ahora y pasa la pelota!'",
+          "audio_text": "Jump now and pass the ball!",
+          "words": ["ball!", "Jump", "pass", "now", "the", "and"],
+          "correct_answer": "Jump now and pass the ball!"
+        },
+        {
+          "id": "en_u2_l2_e3",
+          "type": "multiple_choice",
+          "prompt": "Escucha el contraste con 'but' y elige el significado correcto.",
+          "audio_text": "Lio can jump, but it can't kick a ball.",
+          "options": [
+            "Lio puede saltar y puede patear una pelota.",
+            "Lio no puede saltar, pero puede patear una pelota.",
+            "Lio puede saltar, pero no puede patear una pelota.",
+            "Lio puede correr rápido con la pelota."
+          ],
+          "correct_answer": "Lio puede saltar, pero no puede patear una pelota."
+        },
+        {
+          "id": "en_u2_l2_e4",
+          "type": "word_order",
+          "prompt": "Ordena la oración: 'Puedo correr rápido, pero no puedo volar.'",
+          "audio_text": "I can run fast, but I can't fly.",
+          "words": ["fly.", "I", "but", "can", "fast,", "I", "run", "can't"],
+          "correct_answer": "I can run fast, but I can't fly."
+        },
+        {
+          "id": "en_u2_l2_e5",
+          "type": "match_pairs",
+          "prompt": "Une cada comando de juego con su traducción.",
+          "pairs": [
+            { "left": "Pass the ball!", "right": "¡Pasa la pelota!" },
+            { "left": "Build a shield!", "right": "¡Construye un escudo!" },
+            { "left": "Kick the ball!", "right": "¡Patea la pelota!" },
+            { "left": "Win the match!", "right": "¡Gana el partido!" }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u2_l3",
+      "title": "Sound Check: Shoot & Throw!",
+      "exercises": [
+        {
+          "id": "en_u2_l3_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha la diferencia entre 'sh' (shield) y 'ch' (choose, check). ¿Qué frase escuchas?",
+          "audio_text": "Choose your shield and check the team!",
+          "options": [
+            "Choose your shield and check the team!",
+            "Shoot your ball and kick the goal!",
+            "Choose your game and start the match!",
+            "Check your bike and play the game!"
+          ],
+          "correct_answer": "Choose your shield and check the team!"
+        },
+        {
+          "id": "en_u2_l3_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha los sonidos 'th' en 'Throw', 'that' y 'three'. ¿Qué significa esta frase?",
+          "audio_text": "Throw that ball and score three goals!",
+          "options": [
+            "¡Patea esta pelota y gana el partido!",
+            "¡Lanza esa pelota y anota tres goles!",
+            "¡Construye ese escudo y juega tres juegos!",
+            "¡Pasa esa pelota a tres amigos!"
+          ],
+          "correct_answer": "¡Lanza esa pelota y anota tres goles!"
+        },
+        {
+          "id": "en_u2_l3_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase practicando 'sh', 'th' y 'ch': '¡Dispara la pelota y gana este partido!'",
+          "audio_text": "Shoot the ball and win this match!",
+          "words": ["match!", "Shoot", "win", "the", "this", "ball", "and"],
+          "correct_answer": "Shoot the ball and win this match!"
+        },
+        {
+          "id": "en_u2_l3_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha con atención la diferencia entre 'can' y 'can't'. ¿Qué puede hacer Kiara?",
+          "audio_text": "Kiara can't kick the ball yet, but she can run fast.",
+          "options": [
+            "Kiara puede patear la pelota, pero no puede correr rápido.",
+            "Kiara todavía no puede patear la pelota, pero puede correr rápido.",
+            "Kiara puede patear la pelota y correr muy rápido.",
+            "Kiara no puede correr rápido todavía."
+          ],
+          "correct_answer": "Kiara todavía no puede patear la pelota, pero puede correr rápido."
+        },
+        {
+          "id": "en_u2_l3_e5",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra clave de deporte y juego con su significado.",
+          "pairs": [
+            { "left": "shield", "right": "escudo" },
+            { "left": "goal", "right": "gol" },
+            { "left": "match", "right": "partido" },
+            { "left": "bike", "right": "bicicleta" }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u2_l4",
+      "title": "Boss Level: Squad Goals",
+      "exercises": [
+        {
+          "id": "en_u2_l4_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha la jugada y elige la opción correcta.",
+          "audio_text": "Hugo can kick the ball and score a goal for Melgar!",
+          "options": [
+            "Hugo puede pasar la pelota y construir un escudo.",
+            "Hugo puede patear la pelota y anotar un gol para Melgar.",
+            "Hugo no puede patear la pelota en el partido de Melgar.",
+            "Hugo puede jugar tenis y ganar el partido."
+          ],
+          "correct_answer": "Hugo puede patear la pelota y anotar un gol para Melgar."
+        },
+        {
+          "id": "en_u2_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena la pregunta para tu equipo: '¿Puedes construir un escudo fuerte?'",
+          "audio_text": "Can you build a strong shield?",
+          "words": ["shield?", "Can", "strong", "you", "a", "build"],
+          "correct_answer": "Can you build a strong shield?"
+        },
+        {
+          "id": "en_u2_l4_e3",
+          "type": "multiple_choice",
+          "prompt": "¿Qué oración NO tiene ningún error de inglés?",
+          "audio_text": "Teo can play tennis, and he can win the game.",
+          "options": [
+            "Teo cans play tennis, and he can win the game.",
+            "Teo can to play tennis, and he can win the game.",
+            "Teo can play tennis, and he can win the game.",
+            "Teo can play tennis, and he can wins the game."
+          ],
+          "correct_answer": "Teo can play tennis, and he can win the game."
+        },
+        {
+          "id": "en_u2_l4_e4",
+          "type": "word_order",
+          "prompt": "Ordena el grito de equipo final: '¡Mi equipo puede ganar este partido!'",
+          "audio_text": "My team can win this match!",
+          "words": ["match!", "My", "win", "team", "this", "can"],
+          "correct_answer": "My team can win this match!"
+        },
+        {
+          "id": "en_u2_l4_e5",
+          "type": "match_pairs",
+          "prompt": "Reto final: une cada frase de equipo con su traducción.",
+          "pairs": [
+            { "left": "Can you jump?", "right": "¿Puedes saltar?" },
+            { "left": "He can't build a house.", "right": "Él no puede construir una casa." },
+            { "left": "Pass the ball to Teo!", "right": "¡Pásale la pelota a Teo!" },
+            { "left": "They can win the game!", "right": "¡Ellos pueden ganar el juego!" }
+          ]
+        }
+      ]
+    }
+  ]
+}

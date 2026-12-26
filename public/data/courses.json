@@ -1,0 +1,41 @@
+{
+  "courses": [
+    {
+      "languageId": "en",
+      "language": "en-US",
+      "units": [
+        {
+          "unit_id": "en_u1",
+          "title": "Player One, Ready!",
+          "file": "units/en_u1.json"
+        },
+        {
+          "unit_id": "en_u2",
+          "title": "Squad Goals & Skills",
+          "file": "units/en_u2.json"
+        },
+        {
+          "unit_id": "en_u3",
+          "title": "Summer in Ilo & Movie Night",
+          "file": "units/en_u3.json"
+        }
+      ]
+    },
+    {
+      "languageId": "pt",
+      "language": "pt-BR",
+      "units": [
+        {
+          "unit_id": "pt_unit_01",
+          "title": "Unidade 1: Saudações e Família",
+          "file": "units/pt_u1.json"
+        }
+      ]
+    },
+    {
+      "languageId": "fr",
+      "language": "fr-FR",
+      "units": []
+    }
+  ]
+}

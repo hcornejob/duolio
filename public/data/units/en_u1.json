@@ -1,0 +1,243 @@
+{
+  "unit_id": "en_u1",
+  "title": "Player One, Ready!",
+  "language": "en-US",
+  "lessons": [
+    {
+      "lesson_id": "en_u1_l1",
+      "title": "Create Your Profile",
+      "exercises": [
+        {
+          "id": "en_u1_l1_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha a la mascota de DuoLio y elige la traducción correcta de: 'Hello! My name is Lio.'",
+          "audio_text": "Hello! My name is Lio.",
+          "options": [
+            "¡Hola! Mi nombre es Lio.",
+            "¡Hola! Tu nombre es Lio.",
+            "¡Adiós! Mi amigo es Lio.",
+            "¡Hola! Mi equipo es Lio."
+          ],
+          "correct_answer": "¡Hola! Mi nombre es Lio."
+        },
+        {
+          "id": "en_u1_l1_e2",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra en inglés con su significado en español.",
+          "pairs": [
+            { "left": "player", "right": "jugador" },
+            { "left": "team", "right": "equipo" },
+            { "left": "ready", "right": "listo" },
+            { "left": "friend", "right": "amigo" }
+          ]
+        },
+        {
+          "id": "en_u1_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Soy el Jugador Uno y estoy listo.'",
+          "audio_text": "I'm Player One and I'm ready.",
+          "words": ["ready.", "I'm", "One", "Player", "I'm", "and"],
+          "correct_answer": "I'm Player One and I'm ready."
+        },
+        {
+          "id": "en_u1_l1_e4",
+          "type": "multiple_choice",
+          "prompt": "¿Cómo preguntas la edad a un jugador nuevo en inglés?",
+          "audio_text": "How old are you?",
+          "options": [
+            "What is your team?",
+            "How old are you?",
+            "Where is your pet?",
+            "What is your name?"
+          ],
+          "correct_answer": "How old are you?"
+        },
+        {
+          "id": "en_u1_l1_e5",
+          "type": "word_order",
+          "prompt": "Ordena la oración: 'Mi hermano es un jugador genial.'",
+          "audio_text": "My brother is a cool player.",
+          "words": ["player.", "My", "cool", "is", "brother", "a"],
+          "correct_answer": "My brother is a cool player."
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u1_l2",
+      "title": "Meet the Pets",
+      "exercises": [
+        {
+          "id": "en_u1_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Elige la oración correcta en inglés para describir a Lio (recuerda usar el sujeto).",
+          "audio_text": "It is a cat.",
+          "options": [
+            "Is a cat.",
+            "It is a cat.",
+            "Cat is it.",
+            "Are a cat."
+          ],
+          "correct_answer": "It is a cat."
+        },
+        {
+          "id": "en_u1_l2_e2",
+          "type": "word_order",
+          "prompt": "Ordena correctamente (adjetivo antes del sustantivo): 'Es un gato naranja.'",
+          "audio_text": "It is an orange cat.",
+          "words": ["cat.", "It", "orange", "is", "an"],
+          "correct_answer": "It is an orange cat."
+        },
+        {
+          "id": "en_u1_l2_e3",
+          "type": "multiple_choice",
+          "prompt": "¿Cuál es la forma correcta de decir 'Max es un perro rápido'?",
+          "audio_text": "Max is a fast dog.",
+          "options": [
+            "Max is a dog fast.",
+            "Max a fast dog.",
+            "Max is a fast dog.",
+            "Is Max a dog fast."
+          ],
+          "correct_answer": "Max is a fast dog."
+        },
+        {
+          "id": "en_u1_l2_e4",
+          "type": "word_order",
+          "prompt": "Ordena la oración: 'Él es un jugador rápido e inteligente.'",
+          "audio_text": "He's a fast and smart player.",
+          "words": ["smart", "He's", "player.", "fast", "a", "and"],
+          "correct_answer": "He's a fast and smart player."
+        },
+        {
+          "id": "en_u1_l2_e5",
+          "type": "match_pairs",
+          "prompt": "Une cada descripción con su traducción.",
+          "pairs": [
+            { "left": "an orange cat", "right": "un gato naranja" },
+            { "left": "a fast dog", "right": "un perro rápido" },
+            { "left": "a smart pet", "right": "una mascota inteligente" },
+            { "left": "a cool team", "right": "un equipo genial" }
+          ]
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u1_l3",
+      "title": "Sound Check: Start Strong!",
+      "exercises": [
+        {
+          "id": "en_u1_l3_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el sonido inicial 's+' consonante (sin 'e' al principio). ¿Qué frase escuchas?",
+          "audio_text": "Start now! My skin is strong.",
+          "options": [
+            "Start now! My skin is strong.",
+            "Stop now! My team is fast.",
+            "Start now! My cat is orange.",
+            "Ready now! My dog is cool."
+          ],
+          "correct_answer": "Start now! My skin is strong."
+        },
+        {
+          "id": "en_u1_l3_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha la 'h' aspirada en 'Hello' y 'His'. ¿Qué significa esta oración?",
+          "audio_text": "Hello! His name is Mathi.",
+          "options": [
+            "¡Hola! Su nombre (de ella) es Mathi.",
+            "¡Hola! Su nombre (de él) es Mathi.",
+            "¡Hola! Mi nombre es Mathi.",
+            "¡Hola! Tu hermano es Mathi."
+          ],
+          "correct_answer": "¡Hola! Su nombre (de él) es Mathi."
+        },
+        {
+          "id": "en_u1_l3_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase practicando la 'h' y el sonido 'str': '¡Hola! Su mascota es fuerte.'",
+          "audio_text": "Hello! His pet is strong.",
+          "words": ["strong.", "His", "Hello!", "is", "pet"],
+          "correct_answer": "Hello! His pet is strong."
+        },
+        {
+          "id": "en_u1_l3_e4",
+          "type": "match_pairs",
+          "prompt": "Une los posesivos en inglés con su significado correcto.",
+          "pairs": [
+            { "left": "my pet", "right": "mi mascota" },
+            { "left": "your team", "right": "tu equipo" },
+            { "left": "his dog", "right": "su perro (de él)" },
+            { "left": "her cat", "right": "su gato (de ella)" }
+          ]
+        },
+        {
+          "id": "en_u1_l3_e5",
+          "type": "word_order",
+          "prompt": "Ordena la instrucción: 'Empieza el juego con tu equipo.'",
+          "audio_text": "Start the game with your team.",
+          "words": ["team.", "Start", "with", "game", "the", "your"],
+          "correct_answer": "Start the game with your team."
+        }
+      ]
+    },
+    {
+      "lesson_id": "en_u1_l4",
+      "title": "Boss Level: Player One",
+      "exercises": [
+        {
+          "id": "en_u1_l4_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha la presentación del equipo y elige la respuesta correcta.",
+          "audio_text": "Mathi is twelve and Teo is nine. The team is ready to start!",
+          "options": [
+            "Mathi tiene 9 años, Teo tiene 12 y el equipo está listo.",
+            "Mathi tiene 12 años, Teo tiene 9 y el equipo está listo para empezar.",
+            "Mathi y Teo tienen 12 mascotas en su equipo.",
+            "Teo tiene 9 años y su hermano tiene un perro."
+          ],
+          "correct_answer": "Mathi tiene 12 años, Teo tiene 9 y el equipo está listo para empezar."
+        },
+        {
+          "id": "en_u1_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena la oración sobre Roxy: 'Su perro (de ella) es rápido y genial.'",
+          "audio_text": "Her dog is fast and cool.",
+          "words": ["cool.", "Her", "fast", "dog", "and", "is"],
+          "correct_answer": "Her dog is fast and cool."
+        },
+        {
+          "id": "en_u1_l4_e3",
+          "type": "multiple_choice",
+          "prompt": "¿Qué oración NO tiene ningún error de inglés?",
+          "audio_text": "Alfi is a smart dog and Yaki is a cool pet.",
+          "options": [
+            "Is a smart dog and Yaki is a pet cool.",
+            "Alfi is a dog smart and Yaki is cool pet.",
+            "Alfi is a smart dog and Yaki is a cool pet.",
+            "Alfi are a smart dog and Yaki is a cool pet."
+          ],
+          "correct_answer": "Alfi is a smart dog and Yaki is a cool pet."
+        },
+        {
+          "id": "en_u1_l4_e4",
+          "type": "word_order",
+          "prompt": "Ordena la presentación final de la mascota de DuoLio: 'Es mi mascota naranja Lio.'",
+          "audio_text": "It's my orange pet Lio.",
+          "words": ["Lio.", "my", "It's", "pet", "orange"],
+          "correct_answer": "It's my orange pet Lio."
+        },
+        {
+          "id": "en_u1_l4_e5",
+          "type": "match_pairs",
+          "prompt": "Reto final: une cada frase de jugador con su significado.",
+          "pairs": [
+            { "left": "I'm ready to start!", "right": "¡Estoy listo para empezar!" },
+            { "left": "What's your name?", "right": "¿Cómo te llamas?" },
+            { "left": "He's my brother.", "right": "Él es mi hermano." },
+            { "left": "It's a smart cat.", "right": "Es un gato inteligente." }
+          ]
+        }
+      ]
+    }
+  ]
+}
