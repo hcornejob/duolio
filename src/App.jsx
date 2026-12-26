@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ProfileSelector from './components/ProfileSelector.jsx';
 import FamilyBoard from './components/FamilyBoard.jsx';
 import LessonMap from './components/LessonMap.jsx';
@@ -7,10 +7,13 @@ import VictoryScreen from './components/VictoryScreen.jsx';
 import OutOfLivesScreen from './components/OutOfLivesScreen.jsx';
 import { loadCoursesCatalog, loadUnitData } from './utils/dataLoader.js';
 import {
+  fetchFamilyDataFromCloud,
   getCompletedLessonsForProfile,
   loadFamilyData,
   recordProfileLessonCompletion,
   resetProfileProgress,
+  syncProfileToCloud,
+  syncWeeklyGoalToCloud,
   updateProfile,
   updateWeeklyGoal,
 } from './utils/storage.js';
@@ -18,6 +21,7 @@ import { applyTheme, DEFAULT_THEME_ID } from './utils/themes.js';
 
 const BASE_LESSON_XP = 10;
 const NO_MISTAKE_BONUS_XP = 5;
+const CLOUD_REFRESH_THROTTLE_MS = 3000;
 
 export default function App() {
   const [familyData, setFamilyData] = useState(() => loadFamilyData());
@@ -38,6 +42,38 @@ export default function App() {
   const [attemptKey, setAttemptKey] = useState(0);
   const [lastResult, setLastResult] = useState(null);
 
+  const lastCloudRefreshRef = useRef(0);
+  const cloudRefreshInFlightRef = useRef(false);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+
+  const refreshFromCloud = useCallback(async () => {
+    const now = Date.now();
+    if (
+      cloudRefreshInFlightRef.current ||
+      now - lastCloudRefreshRef.current < CLOUD_REFRESH_THROTTLE_MS
+    ) {
+      return;
+    }
+
+    cloudRefreshInFlightRef.current = true;
+    lastCloudRefreshRef.current = now;
+    try {
+      const cloudData = await fetchFamilyDataFromCloud();
+      if (isMountedRef.current && cloudData) {
+        setFamilyData(cloudData);
+      }
+    } finally {
+      cloudRefreshInFlightRef.current = false;
+    }
+  }, []);
+
   const activeProfile =
     familyData.profiles.find((p) => p.id === activeProfileId) || null;
 
@@ -45,6 +81,34 @@ export default function App() {
   useEffect(() => {
     applyTheme(activeProfile ? activeProfile.theme : DEFAULT_THEME_ID);
   }, [activeProfile]);
+
+  // Sincronizar datos desde Supabase al montar y al volver a la pestaña/ventana
+  useEffect(() => {
+    refreshFromCloud();
+
+    const handleFocus = () => {
+      refreshFromCloud();
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        refreshFromCloud();
+      }
+    };
+
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [refreshFromCloud]);
+
+  // Refrescar al abrir el Tablero Familiar o volver a la selección de perfiles
+  useEffect(() => {
+    if (view === 'family_board' || view === 'profiles') {
+      refreshFromCloud();
+    }
+  }, [view, refreshFromCloud]);
 
   const activeLanguageId = activeProfile?.language || 'en';
 
@@ -155,6 +219,8 @@ export default function App() {
       if (!activeProfileId) return;
       const next = updateProfile(activeProfileId, patch);
       setFamilyData(next);
+      const updated = next.profiles.find((p) => p.id === activeProfileId);
+      if (updated) syncProfileToCloud(updated);
     },
     [activeProfileId]
   );
@@ -164,6 +230,8 @@ export default function App() {
       if (!activeProfileId) return;
       const next = updateProfile(activeProfileId, { language: nextLangId });
       setFamilyData(next);
+      const updated = next.profiles.find((p) => p.id === activeProfileId);
+      if (updated) syncProfileToCloud(updated);
       setActiveLesson(null);
       setLastResult(null);
       setView('map');
@@ -175,6 +243,8 @@ export default function App() {
     if (!activeProfileId) return;
     const next = resetProfileProgress(activeProfileId);
     setFamilyData(next);
+    const updated = next.profiles.find((p) => p.id === activeProfileId);
+    if (updated) syncProfileToCloud(updated);
     setActiveLesson(null);
     setLastResult(null);
     setView('map');
@@ -183,6 +253,7 @@ export default function App() {
   const handleUpdateWeeklyGoal = useCallback((goal) => {
     const next = updateWeeklyGoal(goal);
     setFamilyData(next);
+    syncWeeklyGoalToCloud(next.weeklyGoal);
   }, []);
 
   const handleOpenFamilyBoard = useCallback((fromView) => {
@@ -235,6 +306,7 @@ export default function App() {
     }
 
     setFamilyData(updatedData);
+    if (updatedProfile) syncProfileToCloud(updatedProfile);
     setLastResult({
       lessonTitle: activeLesson.title,
       baseXp: BASE_LESSON_XP,

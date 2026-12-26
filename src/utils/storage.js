@@ -1,5 +1,6 @@
 import { DEFAULT_LANGUAGE_ID, normalizeLanguageKey } from './languages.js';
 import { getValidThemeId } from './themes.js';
+import { supabase } from './supabase.js';
 
 export const FAMILY_STORAGE_KEY = 'duolio_family_v1';
 export const DEFAULT_WEEKLY_GOAL = 250;
@@ -331,4 +332,147 @@ export function resetProfileProgress(profileId) {
   const nextData = { ...data, profiles: nextProfiles };
   saveFamilyData(nextData);
   return nextData;
+}
+
+function mapCloudProfileToLocal(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    avatarId: row.avatar_id,
+    theme: row.theme,
+    language: row.language,
+    completedByLanguage: row.completed_by_language,
+    totalXp: row.total_xp,
+    weeklyXp: row.weekly_xp,
+    weekKey: row.week_key,
+    streak: row.streak,
+    lastCompletedDate: row.last_completed_date,
+  };
+}
+
+export async function fetchFamilyDataFromCloud() {
+  if (!supabase) return null;
+
+  const today = getLocalDateString();
+  const yesterday = getYesterdayDateString();
+  const currentWeekKey = getCurrentWeekKey();
+
+  try {
+    const [profilesRes, settingsRes] = await Promise.all([
+      supabase
+        .from('profiles')
+        .select(
+          'id, name, avatar_id, theme, language, completed_by_language, total_xp, weekly_xp, week_key, streak, last_completed_date'
+        ),
+      supabase
+        .from('family_settings')
+        .select('weekly_goal')
+        .eq('id', 'default')
+        .maybeSingle(),
+    ]);
+
+    if (profilesRes.error) {
+      console.warn(
+        'No se pudieron cargar los perfiles desde Supabase:',
+        profilesRes.error
+      );
+      return null;
+    }
+
+    if (settingsRes.error) {
+      console.warn(
+        'No se pudo cargar la configuración familiar desde Supabase:',
+        settingsRes.error
+      );
+      return null;
+    }
+
+    if (!Array.isArray(profilesRes.data) || profilesRes.data.length === 0) {
+      return null;
+    }
+
+    const byId = new Map(
+      profilesRes.data
+        .filter((row) => row && row.id)
+        .map((row) => [row.id, mapCloudProfileToLocal(row)])
+    );
+
+    const profiles = INITIAL_PROFILES.map((seed) =>
+      normalizeProfile(byId.get(seed.id), seed, today, yesterday, currentWeekKey)
+    );
+
+    const weeklyGoal =
+      typeof settingsRes.data?.weekly_goal === 'number' &&
+      settingsRes.data.weekly_goal > 0
+        ? Math.round(settingsRes.data.weekly_goal)
+        : DEFAULT_WEEKLY_GOAL;
+
+    const nextData = { weeklyGoal, profiles };
+    saveFamilyData(nextData);
+    return nextData;
+  } catch (err) {
+    console.warn('Error de red al consultar Supabase:', err);
+    return null;
+  }
+}
+
+export async function syncProfileToCloud(profile) {
+  if (!supabase || !profile?.id) return false;
+
+  try {
+    const { error } = await supabase
+      .from('profiles')
+      .update({
+        name: profile.name,
+        avatar_id: profile.avatarId,
+        theme: profile.theme,
+        language: profile.language,
+        completed_by_language: profile.completedByLanguage,
+        total_xp: profile.totalXp,
+        weekly_xp: profile.weeklyXp,
+        week_key: profile.weekKey,
+        streak: profile.streak,
+        last_completed_date: profile.lastCompletedDate,
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', profile.id);
+
+    if (error) {
+      console.warn(
+        `No se pudo sincronizar el perfil "${profile.id}" en Supabase:`,
+        error
+      );
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn(
+      `Error de red al sincronizar el perfil "${profile.id}" en Supabase:`,
+      err
+    );
+    return false;
+  }
+}
+
+export async function syncWeeklyGoalToCloud(weeklyGoal) {
+  if (!supabase) return false;
+
+  try {
+    const { error } = await supabase
+      .from('family_settings')
+      .update({ weekly_goal: weeklyGoal })
+      .eq('id', 'default');
+
+    if (error) {
+      console.warn(
+        'No se pudo sincronizar la meta semanal en Supabase:',
+        error
+      );
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn('Error de red al sincronizar la meta semanal en Supabase:', err);
+    return false;
+  }
 }
