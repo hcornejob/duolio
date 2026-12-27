@@ -1,0 +1,229 @@
+{
+  "unit_id": "pt_u3",
+  "title": "A Gente Gosta de Jogar e Viajar!",
+  "language": "pt-BR",
+  "lessons": [
+    {
+      "lesson_id": "pt_u3_l1",
+      "title": "Gosto de Jogar!",
+      "exercises": [
+        {
+          "id": "pt_u3_l1_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada verbo de tiempo libre con su significado en español:",
+          "pairs": [
+            {
+              "left": "jogar",
+              "right": "jugar (un juego o deporte)"
+            },
+            {
+              "left": "nadar",
+              "right": "nadar"
+            },
+            {
+              "left": "viajar",
+              "right": "viajar"
+            },
+            {
+              "left": "desenhar",
+              "right": "dibujar"
+            }
+          ]
+        },
+        {
+          "id": "pt_u3_l1_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha a Lio. ¿Qué le gusta hacer?",
+          "audio_text": "Eu gosto de jogar Minecraft.",
+          "options": [
+            "Le gusta jugar Minecraft.",
+            "Le gusta dibujar Minecraft.",
+            "Le gusta viajar a la playa."
+          ],
+          "correct_answer": "Le gusta jugar Minecraft."
+        },
+        {
+          "id": "pt_u3_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'A Teo le gusta dibujar.'",
+          "audio_text": "O Teo gosta de desenhar.",
+          "words": [
+            "de",
+            "O",
+            "desenhar.",
+            "gosta",
+            "Teo"
+          ],
+          "correct_answer": "O Teo gosta de desenhar."
+        },
+        {
+          "id": "pt_u3_l1_e4",
+          "type": "speak",
+          "prompt": "Escucha y repite en voz alta:",
+          "audio_text": "Eu gosto de jogar futebol.",
+          "translation": "Me gusta jugar fútbol."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u3_l2",
+      "title": "A Gente Gosta de Viajar!",
+      "exercises": [
+        {
+          "id": "pt_u3_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "En Brasil, 'a gente' significa 'nosotros', pero el verbo va en singular. Completa: 'A gente ___ de viajar.'",
+          "audio_text": "A gente gosta de viajar.",
+          "options": [
+            "gosta",
+            "gostamos",
+            "gosto"
+          ],
+          "correct_answer": "gosta"
+        },
+        {
+          "id": "pt_u3_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "Recuerda: 'gostar' siempre lleva 'de'. Elige la frase correcta:",
+          "audio_text": "A gente gosta de jogar Brawl Stars.",
+          "options": [
+            "A gente gosta de jogar Brawl Stars.",
+            "A gente gosta jogar Brawl Stars.",
+            "A gente gostamos de jogar Brawl Stars."
+          ],
+          "correct_answer": "A gente gosta de jogar Brawl Stars."
+        },
+        {
+          "id": "pt_u3_l2_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'A Mathi le gusta jugar fútbol.'",
+          "audio_text": "O Mathi gosta de jogar futebol.",
+          "words": [
+            "futebol.",
+            "de",
+            "O",
+            "gosta",
+            "Mathi",
+            "jogar"
+          ],
+          "correct_answer": "O Mathi gosta de jogar futebol."
+        },
+        {
+          "id": "pt_u3_l2_e4",
+          "type": "speak",
+          "prompt": "Di esta frase en voz alta (fíjate en 'a gente gosta de'):",
+          "audio_text": "A gente gosta de nadar muito.",
+          "translation": "A nosotros nos gusta nadar mucho."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u3_l3",
+      "title": "Peixe, Chuteira e Bola!",
+      "exercises": [
+        {
+          "id": "pt_u3_l3_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra con su significado:",
+          "pairs": [
+            {
+              "left": "o peixe",
+              "right": "el pez"
+            },
+            {
+              "left": "o jogo",
+              "right": "el juego"
+            },
+            {
+              "left": "a viagem",
+              "right": "el viaje"
+            },
+            {
+              "left": "a vitória",
+              "right": "la victoria"
+            }
+          ]
+        },
+        {
+          "id": "pt_u3_l3_e2",
+          "type": "speak",
+          "prompt": "Practica el sonido suave de 'j' y 'ch' (como 'sh') en voz alta:",
+          "audio_text": "Eu jogo bola com a chuteira.",
+          "translation": "Yo juego pelota con el botín."
+        },
+        {
+          "id": "pt_u3_l3_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'A Kiara le gusta viajar en verano.'",
+          "audio_text": "A Kiara gosta de viajar no verão.",
+          "words": [
+            "no",
+            "gosta",
+            "A",
+            "verão.",
+            "de",
+            "Kiara",
+            "viajar"
+          ],
+          "correct_answer": "A Kiara gosta de viajar no verão."
+        },
+        {
+          "id": "pt_u3_l3_e4",
+          "type": "speak",
+          "prompt": "Marca la diferencia entre 'v' (labio con dientes) y 'b':",
+          "audio_text": "A gente viaja no verão para brincar.",
+          "translation": "Nosotros viajamos en el verano para jugar."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u3_l4",
+      "title": "Desafio Final: Tempo Livre!",
+      "exercises": [
+        {
+          "id": "pt_u3_l4_e1",
+          "type": "multiple_choice",
+          "prompt": "Elige la frase correcta en portugués brasileño para 'A Noe le gusta dibujar cómics':",
+          "audio_text": "O Noe gosta de desenhar quadrinhos.",
+          "options": [
+            "O Noe gosta de desenhar quadrinhos.",
+            "O Noe gosta desenhar quadrinhos.",
+            "O Noe gostamos de desenhar quadrinhos."
+          ],
+          "correct_answer": "O Noe gosta de desenhar quadrinhos."
+        },
+        {
+          "id": "pt_u3_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'A Hugo le gusta viajar con la familia.'",
+          "audio_text": "O Hugo gosta de viajar com a família.",
+          "words": [
+            "família.",
+            "gosta",
+            "O",
+            "viajar",
+            "a",
+            "Hugo",
+            "de",
+            "com"
+          ],
+          "correct_answer": "O Hugo gosta de viajar com a família."
+        },
+        {
+          "id": "pt_u3_l4_e3",
+          "type": "speak",
+          "prompt": "¡Reto de micrófono! Combina 'a gente' y 'gostar de':",
+          "audio_text": "A gente gosta de jogar Brawl Stars!",
+          "translation": "¡A nosotros nos gusta jugar Brawl Stars!"
+        },
+        {
+          "id": "pt_u3_l4_e4",
+          "type": "speak",
+          "prompt": "¡Último reto del Bloque 1! Di esta frase con mucha energía:",
+          "audio_text": "A gente viaja no verão e joga bola!",
+          "translation": "¡Nosotros viajamos en el verano y jugamos pelota!"
+        }
+      ]
+    }
+  ]
+}

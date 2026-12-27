@@ -1,0 +1,303 @@
+{
+  "unit_id": "fr_u2",
+  "title": "À table !",
+  "language": "fr-FR",
+  "lessons": [
+    {
+      "lesson_id": "fr_u2_l1",
+      "title": "Comidas, bebidas y Je voudrais...",
+      "exercises": [
+        {
+          "id": "fr_u2_l1_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el llamado en casa. ¿Qué significa esta frase?",
+          "audio_text": "À table ! On mange du pain et du fromage.",
+          "options": [
+            "¡A la mesa! Comemos pan y queso.",
+            "¡Buenos días! Bebemos agua y leche.",
+            "¡A la mesa! Queremos un helado.",
+            "¡Buen provecho! Comemos frutas."
+          ],
+          "correct_answer": "¡A la mesa! Comemos pan y queso."
+        },
+        {
+          "id": "fr_u2_l1_e2",
+          "type": "match_pairs",
+          "prompt": "Une cada comida del día o postre con su traducción.",
+          "pairs": [
+            {
+              "left": "Le petit-déjeuner",
+              "right": "El desayuno"
+            },
+            {
+              "left": "Le déjeuner",
+              "right": "El almuerzo"
+            },
+            {
+              "left": "Le dîner",
+              "right": "La cena"
+            },
+            {
+              "left": "Une glace",
+              "right": "Un helado"
+            }
+          ]
+        },
+        {
+          "id": "fr_u2_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Quisiera beber agua.'",
+          "audio_text": "Je voudrais boire de l'eau.",
+          "words": [
+            "boire",
+            "Je",
+            "l'eau.",
+            "voudrais",
+            "de"
+          ],
+          "correct_answer": "Je voudrais boire de l'eau."
+        },
+        {
+          "id": "fr_u2_l1_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha qué prepara Hugo en la cocina. ¿Cuál es la traducción correcta?",
+          "audio_text": "Hugo prépare un bon filet de bœuf pour le déjeuner.",
+          "options": [
+            "Hugo prepara un buen filete de carne para el almuerzo.",
+            "Hugo come un helado en el desayuno.",
+            "Hugo bebe agua en la cena.",
+            "Hugo compra pan para el almuerzo."
+          ],
+          "correct_answer": "Hugo prepara un buen filete de carne para el almuerzo."
+        },
+        {
+          "id": "fr_u2_l1_e5",
+          "type": "speak",
+          "prompt": "Llama a todos a la mesa y desea buen provecho.",
+          "audio_text": "À table ! Bon appétit !",
+          "translation": "¡A la mesa! ¡Buen provecho!"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u2_l2",
+      "title": "Partitivos y negación (ne... pas)",
+      "exercises": [
+        {
+          "id": "fr_u2_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha y elige la frase correcta (recuerda usar el partitivo obligatorio 'du' y 'de l'').",
+          "audio_text": "Je veux du pain et de l'eau.",
+          "options": [
+            "Je veux du pain et de l'eau.",
+            "Je veux pain et eau.",
+            "Je veux le pain et eau.",
+            "Veux du pain et de l'eau."
+          ],
+          "correct_answer": "Je veux du pain et de l'eau."
+        },
+        {
+          "id": "fr_u2_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha la negación: después de 'ne... pas', el partitivo cambia a 'de'. ¿Qué opción es correcta?",
+          "audio_text": "Je ne veux pas de lait.",
+          "options": [
+            "Je ne veux pas de lait.",
+            "Je ne veux pas du lait.",
+            "Je veux pas de la lait.",
+            "Ne veux pas de lait."
+          ],
+          "correct_answer": "Je ne veux pas de lait."
+        },
+        {
+          "id": "fr_u2_l2_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'No hay pan.'",
+          "audio_text": "Il n'y a pas de pain.",
+          "words": [
+            "pas",
+            "Il",
+            "pain.",
+            "n'y",
+            "de",
+            "a"
+          ],
+          "correct_answer": "Il n'y a pas de pain."
+        },
+        {
+          "id": "fr_u2_l2_e4",
+          "type": "match_pairs",
+          "prompt": "Une cada alimento con su significado (fíjate en el género masculino de 'lait' y 'sel').",
+          "pairs": [
+            {
+              "left": "De l'eau",
+              "right": "Agua"
+            },
+            {
+              "left": "Du pain",
+              "right": "Pan"
+            },
+            {
+              "left": "Le lait",
+              "right": "La leche (masculino en francés)"
+            },
+            {
+              "left": "Le sel",
+              "right": "La sal (masculino en francés)"
+            }
+          ]
+        },
+        {
+          "id": "fr_u2_l2_e5",
+          "type": "speak",
+          "prompt": "Di que tienes hambre y pregunta qué vamos a comer.",
+          "audio_text": "J'ai faim ! Qu'est-ce qu'on mange ?",
+          "translation": "¡Tengo hambre! ¿Qué comemos?"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u2_l3",
+      "title": "Pedidos en la mesa y fonética nasal",
+      "exercises": [
+        {
+          "id": "fr_u2_l3_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el contraste entre 'ou' (voudrais) y 'u' (du jus), más la nasal en 'pain'. ¿Qué pide la persona?",
+          "audio_text": "Je voudrais du jus et du pain.",
+          "options": [
+            "Quisiera jugo y pan.",
+            "Quisiera leche y frutas.",
+            "Quisiera agua y sal.",
+            "Quisiera helado y queso."
+          ],
+          "correct_answer": "Quisiera jugo y pan."
+        },
+        {
+          "id": "fr_u2_l3_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para pedir: '¿Me pasas la sal, por favor?'",
+          "audio_text": "Tu passes le sel, s'il te plaît ?",
+          "words": [
+            "sel,",
+            "Tu",
+            "s'il",
+            "passes",
+            "te",
+            "le",
+            "plaît ?"
+          ],
+          "correct_answer": "Tu passes le sel, s'il te plaît ?"
+        },
+        {
+          "id": "fr_u2_l3_e3",
+          "type": "speak",
+          "prompt": "Pide pan y jugo en la mesa (marca bien la 'u' en 'du jus').",
+          "audio_text": "Je voudrais du pain et du jus.",
+          "translation": "Quisiera pan y jugo."
+        },
+        {
+          "id": "fr_u2_l3_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre Noe y Teo en verano. ¿Qué hacen?",
+          "audio_text": "Noe et Teo mangent une glace à Ilo.",
+          "options": [
+            "Noe y Teo comen un helado en Ilo.",
+            "Noe y Teo beben jugo en casa.",
+            "Noe y Teo preparan el desayuno en Ilo.",
+            "Noe y Teo no quieren helado hoy."
+          ],
+          "correct_answer": "Noe y Teo comen un helado en Ilo."
+        },
+        {
+          "id": "fr_u2_l3_e5",
+          "type": "speak",
+          "prompt": "Haz tu pedido amable en el almuerzo familiar.",
+          "audio_text": "Je voudrais manger un ceviche, s'il te plaît.",
+          "translation": "Quisiera comer un ceviche, por favor."
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u2_l4",
+      "title": "Reto final: almuerzo completo",
+      "exercises": [
+        {
+          "id": "fr_u2_l4_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada verbo o expresión de la mesa con su significado.",
+          "pairs": [
+            {
+              "left": "Manger",
+              "right": "Comer"
+            },
+            {
+              "left": "Boire",
+              "right": "Beber"
+            },
+            {
+              "left": "Des fruits",
+              "right": "Frutas"
+            },
+            {
+              "left": "C'est délicieux",
+              "right": "Está delicioso"
+            }
+          ]
+        },
+        {
+          "id": "fr_u2_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Comemos frutas en el desayuno.'",
+          "audio_text": "On mange des fruits au petit-déjeuner.",
+          "words": [
+            "fruits",
+            "On",
+            "petit-déjeuner.",
+            "mange",
+            "au",
+            "des"
+          ],
+          "correct_answer": "On mange des fruits au petit-déjeuner."
+        },
+        {
+          "id": "fr_u2_l4_e3",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre Lio y Mathi. ¿Qué significa?",
+          "audio_text": "Lio veut du lait, mais Mathi boit du jus.",
+          "options": [
+            "Lio quiere leche, pero Mathi bebe jugo.",
+            "Lio bebe agua, pero Mathi come pan.",
+            "Lio quiere pescado, pero Mathi come frutas.",
+            "Lio no quiere leche y Mathi no bebe jugo."
+          ],
+          "correct_answer": "Lio quiere leche, pero Mathi bebe jugo."
+        },
+        {
+          "id": "fr_u2_l4_e4",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'No bebo leche en la cena.'",
+          "audio_text": "Je ne bois pas de lait au dîner.",
+          "words": [
+            "bois",
+            "de",
+            "Je",
+            "dîner.",
+            "ne",
+            "lait",
+            "pas",
+            "au"
+          ],
+          "correct_answer": "Je ne bois pas de lait au dîner."
+        },
+        {
+          "id": "fr_u2_l4_e5",
+          "type": "speak",
+          "prompt": "Reto final: elogia la comida y agradece en la mesa.",
+          "audio_text": "C'est délicieux ! Merci beaucoup !",
+          "translation": "¡Está delicioso! ¡Muchas gracias!"
+        }
+      ]
+    }
+  ]
+}

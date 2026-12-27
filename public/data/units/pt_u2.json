@@ -1,0 +1,227 @@
+{
+  "unit_id": "pt_u2",
+  "title": "Verão na Praia: De Ilo ao Brasil",
+  "language": "pt-BR",
+  "lessons": [
+    {
+      "lesson_id": "pt_u2_l1",
+      "title": "Sol, Mar e Areia",
+      "exercises": [
+        {
+          "id": "pt_u2_l1_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra de verano con su significado en español:",
+          "pairs": [
+            {
+              "left": "a praia",
+              "right": "la playa"
+            },
+            {
+              "left": "a areia",
+              "right": "la arena"
+            },
+            {
+              "left": "o mar",
+              "right": "el mar"
+            },
+            {
+              "left": "o verão",
+              "right": "el verano"
+            }
+          ]
+        },
+        {
+          "id": "pt_u2_l1_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha a Lio. ¿Dónde está?",
+          "audio_text": "Eu estou na praia com o sol.",
+          "options": [
+            "Yo estoy en la playa con el sol.",
+            "Yo estoy en la casa con el mar.",
+            "Yo soy la playa de verano."
+          ],
+          "correct_answer": "Yo estoy en la playa con el sol."
+        },
+        {
+          "id": "pt_u2_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Teo está en la playa de Ilo.'",
+          "audio_text": "O Teo está na praia de Ilo.",
+          "words": [
+            "praia",
+            "O",
+            "está",
+            "Ilo.",
+            "Teo",
+            "na",
+            "de"
+          ],
+          "correct_answer": "O Teo está na praia de Ilo."
+        },
+        {
+          "id": "pt_u2_l1_e4",
+          "type": "speak",
+          "prompt": "Escucha y repite en voz alta:",
+          "audio_text": "No verão eu estou na praia.",
+          "translation": "En el verano yo estoy en la playa."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u2_l2",
+      "title": "Onde Fica? Tem Sol!",
+      "exercises": [
+        {
+          "id": "pt_u2_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Para ubicar un lugar fijo en portugués brasileño usamos 'ficar'. Completa: 'Copacabana ___ no Brasil.'",
+          "audio_text": "Copacabana fica no Brasil.",
+          "options": [
+            "fica",
+            "tem",
+            "é em"
+          ],
+          "correct_answer": "fica"
+        },
+        {
+          "id": "pt_u2_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "¡Ojo con el falso cognado! Si dicen 'O Max brinca na areia', ¿qué hace Max?",
+          "audio_text": "O Max brinca na areia.",
+          "options": [
+            "Max juega en la arena.",
+            "Max salta en la arena.",
+            "Max nada en el mar."
+          ],
+          "correct_answer": "Max juega en la arena."
+        },
+        {
+          "id": "pt_u2_l2_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase (usa 'tem' para decir 'hay'): 'Hay mucho sol en el verano.'",
+          "audio_text": "Tem muito sol no verão.",
+          "words": [
+            "sol",
+            "Tem",
+            "verão.",
+            "muito",
+            "no"
+          ],
+          "correct_answer": "Tem muito sol no verão."
+        },
+        {
+          "id": "pt_u2_l2_e4",
+          "type": "speak",
+          "prompt": "Di esta frase en voz alta (fíjate en 'fica' y 'no'):",
+          "audio_text": "A praia de Ipanema fica no Brasil.",
+          "translation": "La playa de Ipanema queda en Brasil."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u2_l3",
+      "title": "Roxy, Rede e Verão!",
+      "exercises": [
+        {
+          "id": "pt_u2_l3_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra con su significado:",
+          "pairs": [
+            {
+              "left": "a rede",
+              "right": "la hamaca"
+            },
+            {
+              "left": "a manhã",
+              "right": "la mañana"
+            },
+            {
+              "left": "o irmão",
+              "right": "el hermano"
+            },
+            {
+              "left": "rápido",
+              "right": "rápido"
+            }
+          ]
+        },
+        {
+          "id": "pt_u2_l3_e2",
+          "type": "speak",
+          "prompt": "Pronuncia la 'r' inicial y 'rr' suave, como una 'j' ligera:",
+          "audio_text": "A Roxy corre rápido na areia.",
+          "translation": "Roxy corre rápido en la arena."
+        },
+        {
+          "id": "pt_u2_l3_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Hugo descansa en la hamaca.'",
+          "audio_text": "O Hugo descansa na rede.",
+          "words": [
+            "rede.",
+            "O",
+            "descansa",
+            "Hugo",
+            "na"
+          ],
+          "correct_answer": "O Hugo descansa na rede."
+        },
+        {
+          "id": "pt_u2_l3_e4",
+          "type": "speak",
+          "prompt": "Practica el sonido nasal de '-ão' y '-ã' en voz alta:",
+          "audio_text": "O verão é bom de manhã.",
+          "translation": "El verano es bueno por la mañana."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u2_l4",
+      "title": "Desafio Final: De Ilo ao Brasil!",
+      "exercises": [
+        {
+          "id": "pt_u2_l4_e1",
+          "type": "multiple_choice",
+          "prompt": "Elige la frase correcta en portugués brasileño para 'Hay mucha arena en la playa':",
+          "audio_text": "Tem muita areia na praia.",
+          "options": [
+            "Tem muita areia na praia.",
+            "Hay muita areia en a praia.",
+            "Fica muita areia em la praia."
+          ],
+          "correct_answer": "Tem muita areia na praia."
+        },
+        {
+          "id": "pt_u2_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Yaki juega en el agua del mar.'",
+          "audio_text": "A Yaki brinca na água do mar.",
+          "words": [
+            "do",
+            "A",
+            "na",
+            "mar.",
+            "brinca",
+            "Yaki",
+            "água"
+          ],
+          "correct_answer": "A Yaki brinca na água do mar."
+        },
+        {
+          "id": "pt_u2_l4_e3",
+          "type": "speak",
+          "prompt": "¡Reto de micrófono! Combina 'não' y 'verão' con sonido nasal:",
+          "audio_text": "Não faz frio no verão do Brasil.",
+          "translation": "No hace frío en el verano de Brasil."
+        },
+        {
+          "id": "pt_u2_l4_e4",
+          "type": "speak",
+          "prompt": "¡Último reto de la unidad! Di esta frase con energía:",
+          "audio_text": "Eu brinco na praia de manhã!",
+          "translation": "¡Yo juego en la playa por la mañana!"
+        }
+      ]
+    }
+  ]
+}

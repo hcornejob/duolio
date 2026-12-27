@@ -1,0 +1,298 @@
+{
+  "unit_id": "fr_u1",
+  "title": "Bonjour la maison !",
+  "language": "fr-FR",
+  "lessons": [
+    {
+      "lesson_id": "fr_u1_l1",
+      "title": "Saludos y despertar",
+      "exercises": [
+        {
+          "id": "fr_u1_l1_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el saludo. ¿Qué significa 'Bonjour !' por la mañana en casa?",
+          "audio_text": "Bonjour !",
+          "options": [
+            "¡Buenos días!",
+            "¡Buenas noches!",
+            "¡Muchas gracias!",
+            "¡Nos vamos!"
+          ],
+          "correct_answer": "¡Buenos días!"
+        },
+        {
+          "id": "fr_u1_l1_e2",
+          "type": "match_pairs",
+          "prompt": "Une cada saludo o expresión de cortesía con su significado.",
+          "pairs": [
+            {
+              "left": "Bonjour",
+              "right": "Buenos días"
+            },
+            {
+              "left": "Salut",
+              "right": "Hola (informal)"
+            },
+            {
+              "left": "Bonne nuit",
+              "right": "Buenas noches"
+            },
+            {
+              "left": "Merci",
+              "right": "Gracias"
+            }
+          ]
+        },
+        {
+          "id": "fr_u1_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Por la mañana, nos despertamos.'",
+          "audio_text": "Le matin, on se réveille.",
+          "words": [
+            "matin,",
+            "on",
+            "réveille.",
+            "Le",
+            "se"
+          ],
+          "correct_answer": "Le matin, on se réveille."
+        },
+        {
+          "id": "fr_u1_l1_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre Lio. ¿Qué hace nuestro gatito?",
+          "audio_text": "Lio se réveille tôt le matin.",
+          "options": [
+            "Lio se despierta temprano por la mañana.",
+            "Lio tiene mucho sueño por la mañana.",
+            "Lio duerme toda la mañana.",
+            "Lio tiene frío en la casa."
+          ],
+          "correct_answer": "Lio se despierta temprano por la mañana."
+        },
+        {
+          "id": "fr_u1_l1_e5",
+          "type": "speak",
+          "prompt": "Saluda a la casa y anima a todos a despertar.",
+          "audio_text": "Bonjour la maison ! On se réveille !",
+          "translation": "¡Buenos días, casa! ¡Nos despertamos!"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u1_l2",
+      "title": "Estados físicos y bienestar",
+      "exercises": [
+        {
+          "id": "fr_u1_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el saludo. En francés se usa 'aller' para el bienestar (nunca 'Je suis bien'). ¿Cuál es la respuesta correcta?",
+          "audio_text": "Comment ça va ? Ça va super bien !",
+          "options": [
+            "Ça va super bien !",
+            "Je suis super bien !",
+            "Va super bien !",
+            "J'ai super bien !"
+          ],
+          "correct_answer": "Ça va super bien !"
+        },
+        {
+          "id": "fr_u1_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha y elige la frase correcta (recuerda usar 'avoir' y nunca omitir el sujeto).",
+          "audio_text": "J'ai faim et j'ai chaud.",
+          "options": [
+            "J'ai faim et j'ai chaud.",
+            "Je suis faim et chaud.",
+            "Ai faim et ai chaud.",
+            "J'ai froid et sommeil."
+          ],
+          "correct_answer": "J'ai faim et j'ai chaud."
+        },
+        {
+          "id": "fr_u1_l2_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'No tengo sueño esta mañana.'",
+          "audio_text": "Je n'ai pas sommeil ce matin.",
+          "words": [
+            "sommeil",
+            "n'ai",
+            "matin.",
+            "Je",
+            "ce",
+            "pas"
+          ],
+          "correct_answer": "Je n'ai pas sommeil ce matin."
+        },
+        {
+          "id": "fr_u1_l2_e4",
+          "type": "match_pairs",
+          "prompt": "Une cada expresión en francés con su equivalente en español.",
+          "pairs": [
+            {
+              "left": "J'ai faim",
+              "right": "Tengo hambre"
+            },
+            {
+              "left": "J'ai sommeil",
+              "right": "Tengo sueño"
+            },
+            {
+              "left": "J'ai froid",
+              "right": "Tengo frío"
+            },
+            {
+              "left": "La dent",
+              "right": "El diente (femenino en francés)"
+            }
+          ]
+        },
+        {
+          "id": "fr_u1_l2_e5",
+          "type": "speak",
+          "prompt": "Pregunta cómo están en casa y responde con energía.",
+          "audio_text": "Comment ça va ? Ça va super bien !",
+          "translation": "¿Cómo estás? ¡Súper bien!"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u1_l3",
+      "title": "Rutina matutina y práctica oral",
+      "exercises": [
+        {
+          "id": "fr_u1_l3_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha con atención: la '-t' final de 'salut' y 'prêt' es muda. ¿Qué significa la frase?",
+          "audio_text": "Salut ! Tu es prêt ?",
+          "options": [
+            "¡Hola! ¿Estás listo?",
+            "¡Buenos días! ¿Tienes hambre?",
+            "¡Buenas noches! ¿Tienes sueño?",
+            "¡Gracias! ¿Cómo estás?"
+          ],
+          "correct_answer": "¡Hola! ¿Estás listo?"
+        },
+        {
+          "id": "fr_u1_l3_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Me cepillo los dientes.'",
+          "audio_text": "Je me brosse les dents.",
+          "words": [
+            "dents.",
+            "me",
+            "les",
+            "Je",
+            "brosse"
+          ],
+          "correct_answer": "Je me brosse les dents."
+        },
+        {
+          "id": "fr_u1_l3_e3",
+          "type": "speak",
+          "prompt": "Pregunta si ya están listos y da la señal para salir.",
+          "audio_text": "Tu es prêt ? On y va !",
+          "translation": "¿Estás listo? ¡Nos vamos!"
+        },
+        {
+          "id": "fr_u1_l3_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha sobre la rutina de Kiara (nota la 'r' suave en 'pour courir'). ¿Qué hace ella?",
+          "audio_text": "Kiara se lève tôt pour courir.",
+          "options": [
+            "Kiara se levanta temprano para correr.",
+            "Kiara se cepilla los dientes en la casa.",
+            "Kiara tiene calor por la mañana.",
+            "Kiara duerme bien toda la noche."
+          ],
+          "correct_answer": "Kiara se levanta temprano para correr."
+        },
+        {
+          "id": "fr_u1_l3_e5",
+          "type": "speak",
+          "prompt": "Despídete por la noche (la '-t' de 'nuit' y la '-s' de 'dors' no se pronuncian).",
+          "audio_text": "Bonne nuit, dors bien !",
+          "translation": "¡Buenas noches, duerme bien!"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u1_l4",
+      "title": "Reto final antes de salir",
+      "exercises": [
+        {
+          "id": "fr_u1_l4_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada acción o expresión de la mañana con su significado.",
+          "pairs": [
+            {
+              "left": "Se réveiller",
+              "right": "Despertarse"
+            },
+            {
+              "left": "Se lever",
+              "right": "Levantarse"
+            },
+            {
+              "left": "Se brosser les dents",
+              "right": "Cepillarse los dientes"
+            },
+            {
+              "left": "S'il te plaît",
+              "right": "Por favor"
+            }
+          ]
+        },
+        {
+          "id": "fr_u1_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Nos levantamos, por favor.'",
+          "audio_text": "On se lève, s'il te plaît.",
+          "words": [
+            "te",
+            "On",
+            "plaît.",
+            "se",
+            "s'il",
+            "lève,"
+          ],
+          "correct_answer": "On se lève, s'il te plaît."
+        },
+        {
+          "id": "fr_u1_l4_e3",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre Max y Alfi. ¿Qué significa?",
+          "audio_text": "Max et Alfi sont prêts pour sortir le matin.",
+          "options": [
+            "Max y Alfi están listos para salir por la mañana.",
+            "Max y Alfi tienen mucho sueño en la casa.",
+            "Max y Alfi no tienen hambre hoy.",
+            "Max y Alfi se despiertan tarde."
+          ],
+          "correct_answer": "Max y Alfi están listos para salir por la mañana."
+        },
+        {
+          "id": "fr_u1_l4_e4",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Buenos días, tengo hambre esta mañana.'",
+          "audio_text": "Bonjour, j'ai faim ce matin.",
+          "words": [
+            "ce",
+            "faim",
+            "Bonjour,",
+            "matin.",
+            "j'ai"
+          ],
+          "correct_answer": "Bonjour, j'ai faim ce matin."
+        },
+        {
+          "id": "fr_u1_l4_e5",
+          "type": "speak",
+          "prompt": "Reto final: saluda, agradece y anuncia que nos vamos.",
+          "audio_text": "Bonjour ! Merci beaucoup, on y va !",
+          "translation": "¡Buenos días! ¡Muchas gracias, nos vamos!"
+        }
+      ]
+    }
+  ]
+}

@@ -6,17 +6,17 @@
       "units": [
         {
           "unit_id": "en_u1",
-          "title": "Player One, Ready!",
+          "title": "Meet the Squad!",
           "file": "units/en_u1.json"
         },
         {
           "unit_id": "en_u2",
-          "title": "Squad Goals & Skills",
+          "title": "Match Day & Game On!",
           "file": "units/en_u2.json"
         },
         {
           "unit_id": "en_u3",
-          "title": "Summer in Ilo & Movie Night",
+          "title": "Creators, Cinema & Ilo",
           "file": "units/en_u3.json"
         }
       ]
@@ -26,16 +26,42 @@
       "language": "pt-BR",
       "units": [
         {
-          "unit_id": "pt_unit_01",
-          "title": "Unidade 1: Saudações e Família",
+          "unit_id": "pt_u1",
+          "title": "O Time e o Goleiro",
           "file": "units/pt_u1.json"
+        },
+        {
+          "unit_id": "pt_u2",
+          "title": "Verão na Praia: De Ilo ao Brasil",
+          "file": "units/pt_u2.json"
+        },
+        {
+          "unit_id": "pt_u3",
+          "title": "A Gente Gosta de Jogar e Viajar!",
+          "file": "units/pt_u3.json"
         }
       ]
     },
     {
       "languageId": "fr",
       "language": "fr-FR",
-      "units": []
+      "units": [
+        {
+          "unit_id": "fr_u1",
+          "title": "Bonjour la maison !",
+          "file": "units/fr_u1.json"
+        },
+        {
+          "unit_id": "fr_u2",
+          "title": "À table !",
+          "file": "units/fr_u2.json"
+        },
+        {
+          "unit_id": "fr_u3",
+          "title": "On joue ensemble ?",
+          "file": "units/fr_u3.json"
+        }
+      ]
     }
   ]
 }

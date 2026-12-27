@@ -1,0 +1,301 @@
+{
+  "unit_id": "fr_u3",
+  "title": "On joue ensemble ?",
+  "language": "fr-FR",
+  "lessons": [
+    {
+      "lesson_id": "fr_u3_l1",
+      "title": "Ocio, 'on' y verbos en -er",
+      "exercises": [
+        {
+          "id": "fr_u3_l1_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha la propuesta. ¿Qué significa esta frase?",
+          "audio_text": "On joue ensemble aujourd'hui ?",
+          "options": [
+            "¿Jugamos juntos hoy?",
+            "¿Vemos una película esta noche?",
+            "¿Vamos a la playa hoy?",
+            "¿Salimos en bicicleta hoy?"
+          ],
+          "correct_answer": "¿Jugamos juntos hoy?"
+        },
+        {
+          "id": "fr_u3_l1_e2",
+          "type": "match_pairs",
+          "prompt": "Une cada lugar o actividad de tiempo libre con su significado.",
+          "pairs": [
+            {
+              "left": "La plage",
+              "right": "La playa"
+            },
+            {
+              "left": "La piscine",
+              "right": "La piscina"
+            },
+            {
+              "left": "Le vélo",
+              "right": "La bicicleta"
+            },
+            {
+              "left": "Un jeu",
+              "right": "Un juego"
+            }
+          ]
+        },
+        {
+          "id": "fr_u3_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Nos encanta jugar fútbol.' (recuerda: 'on' usa el verbo en 3.ª persona singular).",
+          "audio_text": "On adore jouer au foot.",
+          "words": [
+            "jouer",
+            "On",
+            "foot.",
+            "adore",
+            "au"
+          ],
+          "correct_answer": "On adore jouer au foot."
+        },
+        {
+          "id": "fr_u3_l1_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha qué disfruta hacer Kiara en casa. ¿Qué significa la frase?",
+          "audio_text": "Kiara aime regarder un film Disney.",
+          "options": [
+            "A Kiara le gusta ver una película de Disney.",
+            "A Kiara le gusta jugar fútbol en la playa.",
+            "Kiara va a la piscina esta noche.",
+            "Kiara sale en bicicleta por la mañana."
+          ],
+          "correct_answer": "A Kiara le gusta ver una película de Disney."
+        },
+        {
+          "id": "fr_u3_l1_e5",
+          "type": "speak",
+          "prompt": "Propón ver una película en familia esta noche.",
+          "audio_text": "On regarde un film ce soir ?",
+          "translation": "¿Vemos una película esta noche?"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u3_l2",
+      "title": "Futur proche y prevención de errores",
+      "exercises": [
+        {
+          "id": "fr_u3_l2_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha el plan en futuro cercano. Recuerda que 'on' usa 3.ª persona singular y 'sortir' significa salir (nunca 'salir'). ¿Cuál es correcta?",
+          "audio_text": "On va sortir à la plage.",
+          "options": [
+            "On va sortir à la plage.",
+            "On allons sortir à la plage.",
+            "On va salir à la plage.",
+            "Va sortir à la plage."
+          ],
+          "correct_answer": "On va sortir à la plage."
+        },
+        {
+          "id": "fr_u3_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre el equipo. Tras 'regarder' siempre va un artículo y 'l'équipe' es femenino. ¿Cuál opción es correcta?",
+          "audio_text": "On va regarder un match de l'équipe.",
+          "options": [
+            "On va regarder un match de l'équipe.",
+            "On va regarder match de le équipe.",
+            "On allons regarder un match.",
+            "On va regarder à un match."
+          ],
+          "correct_answer": "On va regarder un match de l'équipe."
+        },
+        {
+          "id": "fr_u3_l2_e3",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'No vamos a salir esta noche.'",
+          "audio_text": "On ne va pas sortir ce soir.",
+          "words": [
+            "pas",
+            "On",
+            "soir.",
+            "ne",
+            "sortir",
+            "va",
+            "ce"
+          ],
+          "correct_answer": "On ne va pas sortir ce soir."
+        },
+        {
+          "id": "fr_u3_l2_e4",
+          "type": "match_pairs",
+          "prompt": "Une cada palabra con su significado (fíjate en el género femenino de 'mer' y 'équipe', y en el falso amigo 'sortir').",
+          "pairs": [
+            {
+              "left": "La mer",
+              "right": "El mar (femenino en francés)"
+            },
+            {
+              "left": "L'équipe",
+              "right": "El equipo (femenino en francés)"
+            },
+            {
+              "left": "Sortir",
+              "right": "Salir ('salir' significa ensuciar)"
+            },
+            {
+              "left": "Aujourd'hui",
+              "right": "Hoy"
+            }
+          ]
+        },
+        {
+          "id": "fr_u3_l2_e5",
+          "type": "speak",
+          "prompt": "Pregunta qué planes hay para hoy (suaviza el sonido de la 'j' en 'aujourd'hui').",
+          "audio_text": "Qu'est-ce qu'on fait aujourd'hui ?",
+          "translation": "¿Qué hacemos hoy?"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u3_l3",
+      "title": "Planes y juegos en familia",
+      "exercises": [
+        {
+          "id": "fr_u3_l3_e1",
+          "type": "multiple_choice",
+          "prompt": "Escucha la pregunta con entonación ascendente al final. ¿Qué opciones propone?",
+          "audio_text": "On va à la plage ou à la piscine ?",
+          "options": [
+            "¿Vamos a la playa o a la piscina?",
+            "¿Vemos una película en la playa?",
+            "¿Jugamos en el mar o en bicicleta?",
+            "¿Salimos hoy o esta noche?"
+          ],
+          "correct_answer": "¿Vamos a la playa o a la piscina?"
+        },
+        {
+          "id": "fr_u3_l3_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: '¡Es mi turno ahora!'",
+          "audio_text": "C'est mon tour maintenant !",
+          "words": [
+            "tour",
+            "C'est",
+            "maintenant !",
+            "mon"
+          ],
+          "correct_answer": "C'est mon tour maintenant !"
+        },
+        {
+          "id": "fr_u3_l3_e3",
+          "type": "speak",
+          "prompt": "Propón ir a la playa hoy con entonación ascendente de pregunta.",
+          "audio_text": "On va à la plage aujourd'hui ?",
+          "translation": "¿Vamos a la playa hoy?"
+        },
+        {
+          "id": "fr_u3_l3_e4",
+          "type": "multiple_choice",
+          "prompt": "Escucha el plan de verano en Ilo con los primos. ¿Qué van a hacer?",
+          "audio_text": "Santiago et Julieta vont jouer à la plage.",
+          "options": [
+            "Santiago y Julieta van a jugar en la playa.",
+            "Santiago y Julieta van a ver una película.",
+            "Santiago y Julieta montan en bicicleta.",
+            "Santiago y Julieta juegan fútbol en el estadio."
+          ],
+          "correct_answer": "Santiago y Julieta van a jugar en la playa."
+        },
+        {
+          "id": "fr_u3_l3_e5",
+          "type": "speak",
+          "prompt": "Anuncia tu turno y felicita una buena jugada (marca suave la 'j' en 'joué').",
+          "audio_text": "C'est mon tour ! Bravo, bien joué !",
+          "translation": "¡Es mi turno! ¡Bravo, bien jugado!"
+        }
+      ]
+    },
+    {
+      "lesson_id": "fr_u3_l4",
+      "title": "Reto final: un día completo en familia",
+      "exercises": [
+        {
+          "id": "fr_u3_l4_e1",
+          "type": "match_pairs",
+          "prompt": "Une cada verbo o expresión de planes con su significado.",
+          "pairs": [
+            {
+              "left": "Jouer",
+              "right": "Jugar"
+            },
+            {
+              "left": "Regarder",
+              "right": "Ver / Mirar"
+            },
+            {
+              "left": "Ensemble",
+              "right": "Juntos"
+            },
+            {
+              "left": "Ce soir",
+              "right": "Esta noche"
+            }
+          ]
+        },
+        {
+          "id": "fr_u3_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Vamos a jugar un juego juntos.'",
+          "audio_text": "On va jouer à un jeu ensemble.",
+          "words": [
+            "un",
+            "On",
+            "ensemble.",
+            "jouer",
+            "va",
+            "jeu",
+            "à"
+          ],
+          "correct_answer": "On va jouer à un jeu ensemble."
+        },
+        {
+          "id": "fr_u3_l4_e3",
+          "type": "multiple_choice",
+          "prompt": "Escucha la frase sobre Mathi. ¿Qué significa?",
+          "audio_text": "Mathi adore l'équipe de Melgar et le vélo.",
+          "options": [
+            "A Mathi le encanta el equipo de Melgar y la bicicleta.",
+            "Mathi va a la piscina con su bicicleta.",
+            "Mathi ve una película de Marvel hoy.",
+            "A Mathi no le gusta jugar fútbol."
+          ],
+          "correct_answer": "A Mathi le encanta el equipo de Melgar y la bicicleta."
+        },
+        {
+          "id": "fr_u3_l4_e4",
+          "type": "word_order",
+          "prompt": "Ordena las palabras para decir: 'Hoy vamos a ver una película de Marvel.'",
+          "audio_text": "Aujourd'hui, on va regarder un film Marvel.",
+          "words": [
+            "regarder",
+            "Aujourd'hui,",
+            "film",
+            "on",
+            "Marvel.",
+            "va",
+            "un"
+          ],
+          "correct_answer": "Aujourd'hui, on va regarder un film Marvel."
+        },
+        {
+          "id": "fr_u3_l4_e5",
+          "type": "speak",
+          "prompt": "Reto final: une los sonidos en 'on a' y 'on y va' para empezar a jugar.",
+          "audio_text": "On a un jeu, on y va !",
+          "translation": "¡Tenemos un juego, nos vamos!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,76 +1,226 @@
 {
-  "unit_id": "pt_unit_01",
-  "title": "Unidade 1: Saudações e Família",
+  "unit_id": "pt_u1",
+  "title": "O Time e o Goleiro",
   "language": "pt-BR",
   "lessons": [
     {
       "lesson_id": "pt_u1_l1",
-      "title": "Saudações básicas",
+      "title": "O Goleiro e a Bola",
       "exercises": [
         {
-          "id": "pt_e1",
-          "type": "multiple_choice",
-          "prompt": "¿Cómo se dice 'Buenos días' en portugués?",
-          "audio_text": "Bom dia",
-          "options": ["Boa noite", "Bom dia", "Tchau", "Obrigado"],
-          "correct_answer": "Bom dia"
-        },
-        {
-          "id": "pt_e2",
-          "type": "word_order",
-          "prompt": "Ordena la frase: 'Hola, ¿todo bien?'",
-          "audio_text": "Oi, tudo bem?",
-          "words": ["bem?", "Oi,", "tudo"],
-          "correct_answer": "Oi, tudo bem?"
-        },
-        {
-          "id": "pt_e3",
+          "id": "pt_u1_l1_e1",
           "type": "match_pairs",
-          "prompt": "Une cada palabra en portugués con su significado",
+          "prompt": "Une cada palabra en portugués con su significado en español:",
           "pairs": [
-            { "left": "Oi", "right": "Hola" },
-            { "left": "Tchau", "right": "Adiós" },
-            { "left": "Por favor", "right": "Por favor" },
-            { "left": "Obrigado", "right": "Gracias" }
+            {
+              "left": "o goleiro",
+              "right": "el arquero"
+            },
+            {
+              "left": "a bola",
+              "right": "la pelota"
+            },
+            {
+              "left": "o time",
+              "right": "el equipo"
+            },
+            {
+              "left": "as luvas",
+              "right": "los guantes"
+            }
           ]
+        },
+        {
+          "id": "pt_u1_l1_e2",
+          "type": "multiple_choice",
+          "prompt": "Escucha a Lio. ¿Qué está diciendo?",
+          "audio_text": "Eu sou o Lio, o jogador.",
+          "options": [
+            "Yo soy Lio, el jugador.",
+            "Yo soy Lio, el equipo.",
+            "Yo tengo una pelota."
+          ],
+          "correct_answer": "Yo soy Lio, el jugador."
+        },
+        {
+          "id": "pt_u1_l1_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Noe es un buen arquero.'",
+          "audio_text": "O Noe é um bom goleiro.",
+          "words": [
+            "goleiro.",
+            "é",
+            "O",
+            "Noe",
+            "bom",
+            "um"
+          ],
+          "correct_answer": "O Noe é um bom goleiro."
+        },
+        {
+          "id": "pt_u1_l1_e4",
+          "type": "speak",
+          "prompt": "Escucha y repite en voz alta:",
+          "audio_text": "Eu sou o goleiro do time.",
+          "translation": "Yo soy el arquero del equipo."
         }
       ]
     },
     {
       "lesson_id": "pt_u1_l2",
-      "title": "Em casa",
+      "title": "Do Brasil e da Argentina",
       "exercises": [
         {
-          "id": "pt_e4",
+          "id": "pt_u1_l2_e1",
           "type": "multiple_choice",
-          "prompt": "¿Qué significa 'O gato está feliz'?",
-          "audio_text": "O gato está feliz",
+          "prompt": "Completa en portugués brasileño natural: 'A camisa é ___ Brasil.'",
+          "audio_text": "A camisa é do Brasil.",
           "options": [
-            "El perro está durmiendo",
-            "El gato está feliz",
-            "El gato tiene hambre",
-            "La casa es grande"
+            "do",
+            "de o",
+            "da"
           ],
-          "correct_answer": "El gato está feliz"
+          "correct_answer": "do"
         },
         {
-          "id": "pt_e5",
+          "id": "pt_u1_l2_e2",
+          "type": "multiple_choice",
+          "prompt": "Si escuchas 'Você é do time da Argentina', ¿qué significa?",
+          "audio_text": "Você é do time da Argentina.",
+          "options": [
+            "Tú eres del equipo de Argentina.",
+            "Tú tienes tiempo en Argentina.",
+            "Él es del equipo de Brasil."
+          ],
+          "correct_answer": "Tú eres del equipo de Argentina."
+        },
+        {
+          "id": "pt_u1_l2_e3",
           "type": "word_order",
-          "prompt": "Forma la frase: 'Me gusta mi casa'",
-          "audio_text": "Eu gosto da minha casa",
-          "words": ["casa", "Eu", "minha", "gosto", "da"],
-          "correct_answer": "Eu gosto da minha casa"
+          "prompt": "Ordena la frase: 'Mathi está listo con los botines.'",
+          "audio_text": "O Mathi está pronto com a chuteira.",
+          "words": [
+            "com",
+            "O",
+            "pronto",
+            "chuteira.",
+            "Mathi",
+            "está",
+            "a"
+          ],
+          "correct_answer": "O Mathi está pronto com a chuteira."
         },
         {
-          "id": "pt_e6",
+          "id": "pt_u1_l2_e4",
+          "type": "speak",
+          "prompt": "Di esta frase en voz alta (fíjate en 'você' y 'da'):",
+          "audio_text": "Você é do time da Argentina.",
+          "translation": "Tú eres del equipo de Argentina."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u1_l3",
+      "title": "Som de Futebol!",
+      "exercises": [
+        {
+          "id": "pt_u1_l3_e1",
           "type": "match_pairs",
-          "prompt": "Une las parejas",
+          "prompt": "Une las palabras de partido con su significado:",
           "pairs": [
-            { "left": "Gato", "right": "Gato" },
-            { "left": "Cachorro", "right": "Perro" },
-            { "left": "Água", "right": "Agua" },
-            { "left": "Família", "right": "Familia" }
+            {
+              "left": "o futebol",
+              "right": "el fútbol"
+            },
+            {
+              "left": "o gol",
+              "right": "el gol"
+            },
+            {
+              "left": "a defesa",
+              "right": "la atajada"
+            },
+            {
+              "left": "a chuteira",
+              "right": "el botín"
+            }
           ]
+        },
+        {
+          "id": "pt_u1_l3_e2",
+          "type": "speak",
+          "prompt": "Pronuncia la 'l' final como una 'u' suave:",
+          "audio_text": "O futebol do Brasil é legal.",
+          "translation": "El fútbol de Brasil es genial."
+        },
+        {
+          "id": "pt_u1_l3_e3",
+          "type": "word_order",
+          "prompt": "Ordena la frase: '¡La atajada del arquero es increíble!'",
+          "audio_text": "A defesa do goleiro é incrível!",
+          "words": [
+            "do",
+            "incrível!",
+            "A",
+            "goleiro",
+            "é",
+            "defesa"
+          ],
+          "correct_answer": "A defesa do goleiro é incrível!"
+        },
+        {
+          "id": "pt_u1_l3_e4",
+          "type": "speak",
+          "prompt": "Practica el sonido suave de 't' y 'd' en voz alta:",
+          "audio_text": "A defesa do time é ótima.",
+          "translation": "La defensa del equipo es excelente."
+        }
+      ]
+    },
+    {
+      "lesson_id": "pt_u1_l4",
+      "title": "Desafio Final: Hora do Jogo!",
+      "exercises": [
+        {
+          "id": "pt_u1_l4_e1",
+          "type": "multiple_choice",
+          "prompt": "Elige la frase correcta para decir 'Kiara está feliz con el equipo':",
+          "audio_text": "A Kiara está feliz com o time.",
+          "options": [
+            "A Kiara está feliz com o time.",
+            "A Kiara é feliz com de o time.",
+            "A Kiara está feliz com o tempo."
+          ],
+          "correct_answer": "A Kiara está feliz com o time."
+        },
+        {
+          "id": "pt_u1_l4_e2",
+          "type": "word_order",
+          "prompt": "Ordena la frase: 'Alfi está con la pelota.'",
+          "audio_text": "O Alfi está com a bola.",
+          "words": [
+            "bola.",
+            "com",
+            "O",
+            "está",
+            "Alfi",
+            "a"
+          ],
+          "correct_answer": "O Alfi está com a bola."
+        },
+        {
+          "id": "pt_u1_l4_e3",
+          "type": "speak",
+          "prompt": "¡Reto de micrófono! Di esta frase con energía:",
+          "audio_text": "O gol do Brasil é lindo!",
+          "translation": "¡El gol de Brasil es hermoso!"
+        },
+        {
+          "id": "pt_u1_l4_e4",
+          "type": "speak",
+          "prompt": "¡Último reto de la unidad! Di en voz alta:",
+          "audio_text": "Eu estou pronto com as luvas!",
+          "translation": "¡Estoy listo con los guantes!"
         }
       ]
     }

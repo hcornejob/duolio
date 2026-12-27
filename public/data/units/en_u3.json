@@ -1,246 +1,306 @@
 {
   "unit_id": "en_u3",
-  "title": "Summer in Ilo & Movie Night",
+  "title": "Creators, Cinema & Ilo",
   "language": "en-US",
   "lessons": [
     {
       "lesson_id": "en_u3_l1",
-      "title": "Summer Vibes in Ilo",
+      "title": "Likes, Manga & Movies",
       "exercises": [
         {
           "id": "en_u3_l1_e1",
-          "type": "multiple_choice",
-          "prompt": "Escucha y elige la traducción correcta de: 'I like the beach and the hot sun.'",
-          "audio_text": "I like the beach and the hot sun.",
-          "options": [
-            "Me gusta la playa y el sol caliente.",
-            "No me gusta la playa ni el sol.",
-            "Me gusta la piscina y el helado.",
-            "Me gusta el verano y la película."
-          ],
-          "correct_answer": "Me gusta la playa y el sol caliente."
+          "type": "match_pairs",
+          "prompt": "Une cada palabra sobre cine y creatividad con su significado:",
+          "pairs": [
+            {
+              "left": "movie",
+              "right": "película"
+            },
+            {
+              "left": "video",
+              "right": "video"
+            },
+            {
+              "left": "draw",
+              "right": "dibujar"
+            },
+            {
+              "left": "favorite",
+              "right": "favorito"
+            }
+          ]
         },
         {
           "id": "en_u3_l1_e2",
-          "type": "match_pairs",
-          "prompt": "Une cada palabra de verano en inglés con su significado en español.",
-          "pairs": [
-            { "left": "beach", "right": "playa" },
-            { "left": "pool", "right": "piscina" },
-            { "left": "ice cream", "right": "helado" },
-            { "left": "summer", "right": "verano" }
-          ]
+          "type": "multiple_choice",
+          "prompt": "¿Cómo se dice «Kiara ve películas de Disney»? (Recuerda la terminación -es en 3.ª persona)",
+          "audio_text": "Kiara watches Disney movies.",
+          "options": [
+            "Kiara watches Disney movies.",
+            "Kiara watch Disney movies.",
+            "Kiara watching Disney movies.",
+            "Kiara is watch Disney movies."
+          ],
+          "correct_answer": "Kiara watches Disney movies."
         },
         {
           "id": "en_u3_l1_e3",
           "type": "word_order",
-          "prompt": "Ordena las palabras para decir: 'Me gusta comer helado en verano.'",
-          "audio_text": "I like to eat ice cream in summer.",
-          "words": ["summer.", "I", "ice", "like", "eat", "to", "cream", "in"],
-          "correct_answer": "I like to eat ice cream in summer."
+          "prompt": "Ordena las palabras: «A Mathi le encanta dibujar manga.»",
+          "audio_text": "Mathi loves to draw manga.",
+          "words": [
+            "manga.",
+            "draw",
+            "Mathi",
+            "to",
+            "loves"
+          ],
+          "correct_answer": "Mathi loves to draw manga."
         },
         {
           "id": "en_u3_l1_e4",
           "type": "multiple_choice",
-          "prompt": "¿Cómo preguntas a alguien si le gusta nadar en la piscina?",
-          "audio_text": "Do you like to swim in the pool?",
+          "prompt": "Escucha la pregunta. ¿Qué significa?",
+          "audio_text": "Do you like Marvel movies?",
           "options": [
-            "You like to swim in the pool?",
-            "Do you like to swim in the pool?",
-            "Are you like to swim in the pool?",
-            "Do you likes to swim in the pool?"
+            "¿Te gustan las películas de Marvel?",
+            "¿Estás viendo una película de Marvel?",
+            "¿Puedes dibujar héroes de Marvel?",
+            "¿Tienes películas de Marvel?"
           ],
-          "correct_answer": "Do you like to swim in the pool?"
+          "correct_answer": "¿Te gustan las películas de Marvel?"
         },
         {
           "id": "en_u3_l1_e5",
-          "type": "word_order",
-          "prompt": "Ordena la oración: 'No me gusta el agua fría en la playa.'",
-          "audio_text": "I don't like cold water at the beach.",
-          "words": ["beach.", "I", "cold", "don't", "water", "like", "the", "at"],
-          "correct_answer": "I don't like cold water at the beach."
+          "type": "speak",
+          "prompt": "Di en voz alta para hablar de tus gustos (marca bien la V en movies y videos):",
+          "audio_text": "I love movies and fun videos.",
+          "translation": "Me encantan las películas y los videos divertidos."
         }
       ]
     },
     {
       "lesson_id": "en_u3_l2",
-      "title": "Right Now & This vs. These",
+      "title": "Live from Ilo!",
       "exercises": [
         {
           "id": "en_u3_l2_e1",
-          "type": "multiple_choice",
-          "prompt": "Elige la oración correcta en inglés (recuerda la '-s' en tercera persona).",
-          "audio_text": "Teo likes Marvel movies.",
-          "options": [
-            "Teo like Marvel movies.",
-            "Teo likes Marvel movies.",
-            "Teo liking Marvel movies.",
-            "Teo is like Marvel movies."
-          ],
-          "correct_answer": "Teo likes Marvel movies."
+          "type": "match_pairs",
+          "prompt": "Une cada palabra de verano en Ilo con su significado:",
+          "pairs": [
+            {
+              "left": "beach",
+              "right": "playa"
+            },
+            {
+              "left": "pool",
+              "right": "piscina"
+            },
+            {
+              "left": "sun",
+              "right": "sol"
+            },
+            {
+              "left": "summer",
+              "right": "verano"
+            }
+          ]
         },
         {
           "id": "en_u3_l2_e2",
-          "type": "word_order",
-          "prompt": "Ordena la acción en curso: 'Santiago y Julieta están nadando en la piscina.'",
-          "audio_text": "Santiago and Julieta are swimming in the pool.",
-          "words": ["pool.", "Santiago", "swimming", "and", "are", "Julieta", "the", "in"],
-          "correct_answer": "Santiago and Julieta are swimming in the pool."
+          "type": "multiple_choice",
+          "prompt": "Los primos están nadando ahora mismo en Ilo. Elige la oración correcta:",
+          "audio_text": "The cousins are swimming in the pool.",
+          "options": [
+            "The cousins are swimming in the pool.",
+            "The cousins swimming in the pool.",
+            "The cousins is swimming in the pool.",
+            "The cousins are swim in the pool."
+          ],
+          "correct_answer": "The cousins are swimming in the pool."
         },
         {
           "id": "en_u3_l2_e3",
-          "type": "multiple_choice",
-          "prompt": "¿Cuál es la forma correcta de decir 'Estos helados están muy ricos' (plural)?",
-          "audio_text": "These ice creams are very good.",
-          "options": [
-            "This ice creams are very good.",
-            "These ice cream is very good.",
-            "These ice creams are very good.",
-            "This ice cream are very good."
+          "type": "word_order",
+          "prompt": "Ordena las palabras: «Hugo está comiendo helado ahora.»",
+          "audio_text": "Hugo is eating ice cream now.",
+          "words": [
+            "now.",
+            "cream",
+            "Hugo",
+            "eating",
+            "is",
+            "ice"
           ],
-          "correct_answer": "These ice creams are very good."
+          "correct_answer": "Hugo is eating ice cream now."
         },
         {
           "id": "en_u3_l2_e4",
-          "type": "word_order",
-          "prompt": "Ordena la oración: 'Kiara está viendo su película favorita de Disney.'",
-          "audio_text": "Kiara is watching her favorite Disney movie.",
-          "words": ["movie.", "Kiara", "favorite", "is", "her", "watching", "Disney"],
-          "correct_answer": "Kiara is watching her favorite Disney movie."
+          "type": "multiple_choice",
+          "prompt": "Completa la frase en plural: «___ beaches are very fun!»",
+          "audio_text": "These beaches are very fun!",
+          "options": [
+            "These",
+            "This",
+            "That",
+            "It"
+          ],
+          "correct_answer": "These"
         },
         {
           "id": "en_u3_l2_e5",
-          "type": "match_pairs",
-          "prompt": "Une cada expresión con 'this' (singular) o 'these' (plural) y su traducción.",
-          "pairs": [
-            { "left": "this beach", "right": "esta playa" },
-            { "left": "these movies", "right": "estas películas" },
-            { "left": "this hero", "right": "este héroe" },
-            { "left": "these cousins", "right": "estos primos" }
-          ]
+          "type": "speak",
+          "prompt": "Di en voz alta lo que está pasando ahora en la playa:",
+          "audio_text": "They are swimming at the beach.",
+          "translation": "Ellos están nadando en la playa."
         }
       ]
     },
     {
       "lesson_id": "en_u3_l3",
-      "title": "Sound Check: Beach & Movie",
+      "title": "Sound Check: Beach & Video",
       "exercises": [
         {
           "id": "en_u3_l3_e1",
-          "type": "multiple_choice",
-          "prompt": "Escucha el contraste entre la 'i' larga (beach, eat) y la 'i' corta (swim). ¿Qué frase escuchas?",
-          "audio_text": "We swim at the beach and eat ice cream.",
-          "options": [
-            "We swim at the beach and eat ice cream.",
-            "We watch a movie and drink cold water.",
-            "We play at the pool and eat hot food.",
-            "We swim in the pool and watch a hero."
-          ],
-          "correct_answer": "We swim at the beach and eat ice cream."
+          "type": "match_pairs",
+          "prompt": "Une estas palabras clave de tiempo libre:",
+          "pairs": [
+            {
+              "left": "ice cream",
+              "right": "helado"
+            },
+            {
+              "left": "swim",
+              "right": "nadar"
+            },
+            {
+              "left": "bike",
+              "right": "bicicleta"
+            },
+            {
+              "left": "cousin",
+              "right": "primo / prima"
+            }
+          ]
         },
         {
           "id": "en_u3_l3_e2",
           "type": "multiple_choice",
-          "prompt": "Escucha la 'v' en 'movie' y 'very' frente a la 'b' en 'beach'. ¿Qué significa esta oración?",
-          "audio_text": "This movie is very fun after the beach.",
+          "prompt": "Escucha la frase sobre Teo (nota la V en video y la B en bike). ¿Qué dice?",
+          "audio_text": "Teo is watching a very cool bike video.",
           "options": [
-            "Esta playa es muy divertida después de la película.",
-            "Esta película es muy divertida después de la playa.",
-            "Estas películas son aburridas en verano.",
-            "Esta película es muy caliente en la playa."
+            "Teo está viendo un video muy genial de bicicletas.",
+            "Teo está manejando su bicicleta en la playa.",
+            "Teo está dibujando una bicicleta en verano.",
+            "Teo está comiendo helado con su primo."
           ],
-          "correct_answer": "Esta película es muy divertida después de la playa."
+          "correct_answer": "Teo está viendo un video muy genial de bicicletas."
         },
         {
           "id": "en_u3_l3_e3",
-          "type": "word_order",
-          "prompt": "Ordena la oración practicando 'these' y 'this': 'Estos primos comen helado en esta playa.'",
-          "audio_text": "These cousins eat ice cream at this beach.",
-          "words": ["beach.", "These", "eat", "cousins", "cream", "ice", "this", "at"],
-          "correct_answer": "These cousins eat ice cream at this beach."
+          "type": "speak",
+          "prompt": "Pronuncia en voz alta (alarga la I en beach y acórtala en swim y this):",
+          "audio_text": "We swim at this beach every summer.",
+          "translation": "Nadamos en esta playa cada verano."
         },
         {
           "id": "en_u3_l3_e4",
-          "type": "multiple_choice",
-          "prompt": "Escucha los sonidos finales de tercera persona en 'watches' y 'drinks'. ¿Qué hace Mathi?",
-          "audio_text": "Mathi watches a hero movie and drinks water.",
-          "options": [
-            "Mathi nada en la piscina y come helado.",
-            "Mathi mira una película de héroes y bebe agua.",
-            "Mathi juega fútbol en la playa y bebe agua.",
-            "Mathi mira dos películas y come en la playa."
+          "type": "word_order",
+          "prompt": "Ordena las palabras: «Esta es mi película favorita.»",
+          "audio_text": "This is my favorite movie.",
+          "words": [
+            "movie.",
+            "favorite",
+            "This",
+            "my",
+            "is"
           ],
-          "correct_answer": "Mathi mira una película de héroes y bebe agua."
+          "correct_answer": "This is my favorite movie."
         },
         {
           "id": "en_u3_l3_e5",
-          "type": "match_pairs",
-          "prompt": "Une cada verbo de rutina y verano con su significado.",
-          "pairs": [
-            { "left": "watch", "right": "mirar / ver" },
-            { "left": "eat", "right": "comer" },
-            { "left": "drink", "right": "beber" },
-            { "left": "swim", "right": "nadar" }
-          ]
+          "type": "speak",
+          "prompt": "Pronuncia marcando la V labiodental en movie y very:",
+          "audio_text": "This summer movie is very fun!",
+          "translation": "¡Esta película de verano es muy divertida!"
         }
       ]
     },
     {
       "lesson_id": "en_u3_l4",
-      "title": "Boss Level: Summer & Movie Night",
+      "title": "Boss Level: Weekend Vibes!",
       "exercises": [
         {
           "id": "en_u3_l4_e1",
           "type": "multiple_choice",
-          "prompt": "Escucha la escena de verano en Ilo y elige la opción correcta.",
-          "audio_text": "Hugo and Noe are eating ice cream at the beach in Ilo.",
+          "prompt": "¿Cómo dices «No me gusta el sol caliente» en inglés?",
+          "audio_text": "I don't like the hot sun.",
           "options": [
-            "Hugo y Noe están nadando en la piscina en Ilo.",
-            "Hugo y Noe están comiendo helado en la playa en Ilo.",
-            "Hugo y Noe están viendo una película en Ilo.",
-            "Hugo y Noe no comen helado en la playa."
+            "I don't like the hot sun.",
+            "I no like the hot sun.",
+            "I doesn't like the hot sun.",
+            "I am not like the hot sun."
           ],
-          "correct_answer": "Hugo y Noe están comiendo helado en la playa en Ilo."
+          "correct_answer": "I don't like the hot sun."
         },
         {
           "id": "en_u3_l4_e2",
           "type": "word_order",
-          "prompt": "Ordena la pregunta sobre preferencias: '¿Te gusta esta película de héroes?'",
-          "audio_text": "Do you like this hero movie?",
-          "words": ["movie?", "Do", "this", "you", "hero", "like"],
-          "correct_answer": "Do you like this hero movie?"
+          "prompt": "Ordena las palabras: «Santiago y Julieta están viendo un video.»",
+          "audio_text": "Santiago and Julieta are watching a video.",
+          "words": [
+            "video.",
+            "are",
+            "Santiago",
+            "a",
+            "watching",
+            "and",
+            "Julieta"
+          ],
+          "correct_answer": "Santiago and Julieta are watching a video."
         },
         {
           "id": "en_u3_l4_e3",
-          "type": "multiple_choice",
-          "prompt": "¿Qué oración NO tiene ningún error de inglés?",
-          "audio_text": "Lio likes the sun, and we are having fun.",
-          "options": [
-            "Lio like the sun, and we are having fun.",
-            "Lio likes the sun, and we is having fun.",
-            "Lio likes the sun, and we are having fun.",
-            "Lio liking the sun, and we are having fun."
-          ],
-          "correct_answer": "Lio likes the sun, and we are having fun."
+          "type": "match_pairs",
+          "prompt": "Une cada frase completa con su significado:",
+          "pairs": [
+            {
+              "left": "She draws manga.",
+              "right": "Ella dibuja manga."
+            },
+            {
+              "left": "He is riding a bike.",
+              "right": "Él está manejando bicicleta."
+            },
+            {
+              "left": "We eat ice cream.",
+              "right": "Nosotros comemos helado."
+            },
+            {
+              "left": "These movies are fun.",
+              "right": "Estas películas son divertidas."
+            }
+          ]
         },
         {
           "id": "en_u3_l4_e4",
-          "type": "word_order",
-          "prompt": "Ordena el cierre de noche de cine: 'Estamos viendo nuestra película favorita juntos.'",
-          "audio_text": "We are watching our favorite movie together.",
-          "words": ["together.", "We", "watching", "are", "favorite", "our", "movie"],
-          "correct_answer": "We are watching our favorite movie together."
+          "type": "multiple_choice",
+          "prompt": "Elige la oración correcta sobre Noe en la piscina (Present Simple en 3.ª persona):",
+          "audio_text": "Noe loves the pool and swims fast.",
+          "options": [
+            "Noe loves the pool and swims fast.",
+            "Noe love the pool and swim fast.",
+            "Noe is loves the pool and swims fast.",
+            "Noe loving the pool and swims fast."
+          ],
+          "correct_answer": "Noe loves the pool and swims fast."
         },
         {
           "id": "en_u3_l4_e5",
-          "type": "match_pairs",
-          "prompt": "Reto final: une cada frase de verano y cine con su traducción.",
-          "pairs": [
-            { "left": "I like summer in Ilo.", "right": "Me gusta el verano en Ilo." },
-            { "left": "She is swimming in the pool.", "right": "Ella está nadando en la piscina." },
-            { "left": "These heroes are very cool.", "right": "Estos héroes son muy geniales." },
-            { "left": "He watches movies at night.", "right": "Él mira películas en la noche." }
-          ]
+          "type": "speak",
+          "prompt": "Reto final en voz alta para cerrar el fin de semana:",
+          "audio_text": "We eat ice cream and watch movies.",
+          "translation": "Comemos helado y vemos películas."
         }
       ]
     }
