@@ -7,7 +7,7 @@ const corsHeaders: Record<string, string> = {
 
 const MAX_AUDIO_BASE64_LENGTH = 4 * 1024 * 1024; // ~4 MB en base64
 const GEMINI_API_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+  'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 
 interface EvaluateRequest {
   audioBase64?: unknown;

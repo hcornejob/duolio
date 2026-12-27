@@ -2,6 +2,7 @@ const VALID_EXERCISE_TYPES = new Set([
   'multiple_choice',
   'word_order',
   'match_pairs',
+  'speak',
 ]);
 
 /**
@@ -102,6 +103,19 @@ export function validateUnitData(data) {
             );
           }
         });
+      }
+
+      if (ex.type === 'speak') {
+        if (typeof ex.audio_text !== 'string' || !ex.audio_text.trim()) {
+          throw new Error(
+            `El ejercicio "${ex.id}" requiere un string no vacío en "audio_text".`
+          );
+        }
+        if (ex.translation !== undefined && typeof ex.translation !== 'string') {
+          throw new Error(
+            `El campo opcional "translation" en "${ex.id}" debe ser un string.`
+          );
+        }
       }
     });
   });

@@ -411,6 +411,7 @@ export default function App() {
         key={`${activeProfile.id}-${unit.language}-${activeLesson.lesson_id}-${attemptKey}`}
         lesson={activeLesson}
         language={unit.language}
+        profileName={activeProfile.name}
         onExit={() => setView('map')}
         onComplete={handleCompleteLesson}
         onOutOfLives={() => setView('out_of_lives')}

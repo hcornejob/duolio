@@ -59,6 +59,20 @@
           "audio_text": "My brother is a cool player.",
           "words": ["player.", "My", "cool", "is", "brother", "a"],
           "correct_answer": "My brother is a cool player."
+        },
+        {
+          "id": "en_u1_l1_e6",
+          "type": "speak",
+          "prompt": "Lee esta frase en voz alta en inglés:",
+          "audio_text": "Hello! My name is Lio.",
+          "translation": "¡Hola! Mi nombre es Lio."
+        },
+        {
+          "id": "en_u1_l1_e7",
+          "type": "speak",
+          "prompt": "Ahora pregunta en voz alta en inglés:",
+          "audio_text": "How old are you?",
+          "translation": "¿Cuántos años tienes?"
         }
       ]
     },

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import MultipleChoice from './exercises/MultipleChoice.jsx';
 import WordOrder from './exercises/WordOrder.jsx';
 import MatchPairs from './exercises/MatchPairs.jsx';
+import SpeakExercise from './exercises/SpeakExercise.jsx';
 import {
   playCorrectSound,
   playTapSound,
@@ -14,6 +15,7 @@ const INITIAL_LIVES = 3;
 export default function LessonSession({
   lesson,
   language,
+  profileName,
   onExit,
   onComplete,
   onOutOfLives,
@@ -114,6 +116,58 @@ export default function LessonSession({
   function handleMatchAllDone() {
     setMatchCompleted(true);
     setFeedback({ status: 'correct' });
+  }
+
+  function handleSpeakResult({ passed, score, heardText, feedback: aiFeedback }) {
+    if (!currentExercise || feedback) return;
+
+    if (passed) {
+      playCorrectSound();
+      setFeedback({
+        status: 'correct',
+        message: aiFeedback,
+        score,
+        heardText,
+      });
+      return;
+    }
+
+    playWrongSound();
+    const nextLives = lives - 1;
+    setLives(nextLives);
+    setHadAnyMistake(true);
+
+    if (nextLives <= 0) {
+      stopSpeaking();
+      onOutOfLives();
+      return;
+    }
+
+    setQueue((prev) => [...prev, { ...currentExercise, isReview: true }]);
+    setFeedback({
+      status: 'wrong',
+      message: aiFeedback,
+      score,
+      heardText,
+      correctAnswer: currentExercise.audio_text,
+    });
+  }
+
+  function handleSkipSpeak() {
+    playTapSound();
+    stopSpeaking();
+
+    const remainingNonSpeak = queue
+      .slice(currentIndex + 1)
+      .filter((ex) => ex.type !== 'speak');
+
+    if (remainingNonSpeak.length === 0) {
+      onComplete({ hadAnyMistake });
+      return;
+    }
+
+    setQueue([...queue.slice(0, currentIndex), ...remainingNonSpeak]);
+    resetExerciseInputs();
   }
 
   function handleContinue() {
@@ -225,6 +279,18 @@ export default function LessonSession({
             disabled={matchCompleted || lives <= 0}
           />
         )}
+
+        {currentExercise?.type === 'speak' && (
+          <SpeakExercise
+            key={`${currentIndex}-${currentExercise.id}`}
+            exercise={currentExercise}
+            language={language}
+            profileName={profileName}
+            disabled={Boolean(feedback) || lives <= 0}
+            onResult={handleSpeakResult}
+            onSkipSpeak={handleSkipSpeak}
+          />
+        )}
       </main>
 
       {/* Pie fijo: botón Comprobar o panel de feedback semántico */}
@@ -262,11 +328,28 @@ export default function LessonSession({
                   {feedback.status === 'correct' ? '✓' : '✕'}
                 </span>
                 <div>
-                  <p className="font-display font-bold text-lg leading-tight">
-                    {feedback.status === 'correct'
-                      ? '¡Excelente!'
-                      : 'Respuesta incorrecta'}
+                  <p className="font-display font-bold text-lg leading-tight flex flex-wrap items-center gap-2">
+                    <span>
+                      {feedback.status === 'correct'
+                        ? '¡Excelente!'
+                        : 'Respuesta incorrecta'}
+                    </span>
+                    {typeof feedback.score === 'number' && (
+                      <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-black/10 tabular-nums">
+                        {feedback.score}%
+                      </span>
+                    )}
                   </p>
+                  {feedback.message && (
+                    <p className="text-sm font-semibold mt-1">
+                      {feedback.message}
+                    </p>
+                  )}
+                  {feedback.heardText && (
+                    <p className="text-xs font-medium opacity-85 mt-1">
+                      Escuché: “{feedback.heardText}”
+                    </p>
+                  )}
                   {feedback.status === 'wrong' && feedback.correctAnswer && (
                     <p className="text-sm font-semibold mt-1">
                       Respuesta correcta:{' '}
@@ -305,7 +388,8 @@ export default function LessonSession({
             </div>
           </div>
         ) : (
-          currentExercise?.type !== 'match_pairs' && (
+          currentExercise?.type !== 'match_pairs' &&
+          currentExercise?.type !== 'speak' && (
             <div className="bg-[var(--bg)]/92 backdrop-blur border-t border-[var(--border)]">
               <div className="max-w-lg mx-auto px-5 py-4">
                 <button
