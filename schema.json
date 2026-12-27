@@ -26,10 +26,11 @@
               "properties": {
                 "id": { "type": "string" },
                 "type": {
-                  "enum": ["multiple_choice", "word_order", "match_pairs"]
+                  "enum": ["multiple_choice", "word_order", "match_pairs", "speak"]
                 },
                 "prompt": { "type": "string" },
                 "audio_text": { "type": "string" },
+                "translation": { "type": "string" },
                 "options": {
                   "type": "array",
                   "items": { "type": "string" }
