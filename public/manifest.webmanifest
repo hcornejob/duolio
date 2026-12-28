@@ -1,18 +1,32 @@
 {
-  "name": "DuoLio — Aprende Idiomas",
-  "short_name": "DuoLio",
-  "description": "Practica idiomas (Inglés y Portugués) con lecciones interactivas rápidas.",
-  "start_url": "/",
+  "name": "DuoLío — Aprende Idiomas",
+  "short_name": "DuoLío",
+  "description": "Practica idiomas (Inglés, Portugués y Francés) con lecciones interactivas rápidas.",
+  "id": "/duolio/",
+  "start_url": "/duolio/",
+  "scope": "/duolio/",
   "display": "standalone",
-  "background_color": "#FAF6EE",
-  "theme_color": "#F07B1E",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FF6B2C",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

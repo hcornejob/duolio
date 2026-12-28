@@ -2,17 +2,17 @@ import { useState } from 'react';
 
 const MASCOT_CONFIG = {
   idle: {
-    src: '/assets/mascots/mascot_idle.png',
+    src: `${import.meta.env.BASE_URL}assets/mascots/mascot_idle.png`,
     emoji: '🐶',
     alt: 'Mascota amigable',
   },
   happy: {
-    src: '/assets/mascots/mascot_happy.png',
+    src: `${import.meta.env.BASE_URL}assets/mascots/mascot_happy.png`,
     emoji: '🎉',
     alt: 'Mascota celebrando',
   },
   encourage: {
-    src: '/assets/mascots/mascot_encourage.png',
+    src: `${import.meta.env.BASE_URL}assets/mascots/mascot_encourage.png`,
     emoji: '💪',
     alt: 'Mascota dando ánimo',
   },

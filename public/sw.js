@@ -1,4 +1,4 @@
-const CACHE_NAME = 'duolio-v3';
+const CACHE_NAME = '__DUOLIO_CACHE_VERSION__';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -17,6 +17,8 @@ self.addEventListener('activate', (event) => {
 
 /**
  * Estrategias de caché:
+ * - Navegaciones (mode === 'navigate'): network-first con cache: 'no-cache'
+ *   y respaldo en caché a request o scope raíz si no hay red.
  * - Archivos .json (unidad_01_en.json, unidad_01_pt.json, etc.): network-first
  *   con cache: 'no-store' para reflejar ediciones de inmediato.
  * - Archivos .mp3 en /assets/audio/: cache-first para reproducción offline rápida
@@ -29,6 +31,28 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        try {
+          const networkResponse = await fetch(request.url, { cache: 'no-cache' });
+          if (networkResponse && networkResponse.status === 200) {
+            const cache = await caches.open(CACHE_NAME);
+            cache.put(request, networkResponse.clone());
+          }
+          return networkResponse;
+        } catch {
+          const cached =
+            (await caches.match(request)) ||
+            (await caches.match(self.registration.scope));
+          if (cached) return cached;
+          throw new Error('Sin conexión y sin copia en caché');
+        }
+      })()
+    );
+    return;
+  }
 
   const isJsonData = url.pathname.endsWith('.json');
   const isAudioAsset =

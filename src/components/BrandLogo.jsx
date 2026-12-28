@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-const FACE_SRC = '/assets/mascots/mascot_face.png';
-const FALLBACK_SRC = '/assets/mascots/mascot_idle.png';
+const FACE_SRC = `${import.meta.env.BASE_URL}assets/mascots/mascot_face.png`;
+const FALLBACK_SRC = `${import.meta.env.BASE_URL}assets/mascots/mascot_idle.png`;
 
 const SIZE_CLASSES = {
   sm: {
