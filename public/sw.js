@@ -28,6 +28,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  if (request.cache === 'only-if-cached' && request.mode !== 'same-origin') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
@@ -36,10 +37,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         try {
-          const networkResponse = await fetch(request.url, { cache: 'no-cache' });
+          const networkResponse = await fetch(request.url, {
+            cache: 'no-cache',
+            credentials: 'same-origin',
+          });
           if (networkResponse && networkResponse.status === 200) {
             const cache = await caches.open(CACHE_NAME);
-            cache.put(request, networkResponse.clone());
+            cache.put(self.registration.scope, networkResponse.clone());
           }
           return networkResponse;
         } catch {
@@ -47,7 +51,10 @@ self.addEventListener('fetch', (event) => {
             (await caches.match(request)) ||
             (await caches.match(self.registration.scope));
           if (cached) return cached;
-          throw new Error('Sin conexión y sin copia en caché');
+          return new Response('Sin conexión', {
+            status: 503,
+            statusText: 'Service Unavailable',
+          });
         }
       })()
     );
@@ -89,7 +96,7 @@ self.addEventListener('fetch', (event) => {
       } catch {
         const cached = await caches.match(request);
         if (cached) return cached;
-        throw new Error('Sin conexión y sin copia en caché');
+        return Response.error();
       }
     })()
   );
