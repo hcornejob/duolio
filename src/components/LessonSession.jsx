@@ -5,9 +5,11 @@ import WordOrder from './exercises/WordOrder.jsx';
 import MatchPairs from './exercises/MatchPairs.jsx';
 import SpeakExercise from './exercises/SpeakExercise.jsx';
 import {
+  isSfxMuted,
   playLioVoice,
   playSfx,
   stopLioVoice,
+  toggleSfxMute,
 } from '../utils/soundEffects.js';
 import { stopSpeaking } from '../utils/speech.js';
 
@@ -39,6 +41,7 @@ export default function LessonSession({
   const [selectedWordIndices, setSelectedWordIndices] = useState([]);
   const [matchCompleted, setMatchCompleted] = useState(false);
   const [feedback, setFeedback] = useState(null); // { status: 'correct' | 'wrong', correctAnswer?: string }
+  const [sfxMuted, setSfxMuted] = useState(() => isSfxMuted());
 
   const consecutiveCorrectRef = useRef(0);
   const lastCorrectHadLioRef = useRef(false);
@@ -265,6 +268,31 @@ export default function LessonSession({
           <span className="font-display font-bold text-xs sm:text-sm text-[var(--text)] tabular-nums shrink-0">
             {Math.min(currentIndex + 1, queue.length)} / {queue.length}
           </span>
+
+          <button
+            type="button"
+            onClick={() => {
+              const nextMuted = toggleSfxMute();
+              setSfxMuted(nextMuted);
+              if (!nextMuted) {
+                playSfx('sfx_tap');
+              }
+            }}
+            aria-label={
+              sfxMuted
+                ? 'Activar efectos de sonido y voz de Lio'
+                : 'Silenciar efectos de sonido y voz de Lio'
+            }
+            aria-pressed={sfxMuted}
+            title={
+              sfxMuted
+                ? 'Sonido de efectos y Lio silenciado'
+                : 'Silenciar efectos y voz de Lio'
+            }
+            className="w-9 h-9 rounded-full flex items-center justify-center pop-btn bg-[var(--surface)] text-sm cursor-pointer shrink-0"
+          >
+            <span aria-hidden="true">{sfxMuted ? '🔇' : '🔊'}</span>
+          </button>
         </div>
       </header>
 

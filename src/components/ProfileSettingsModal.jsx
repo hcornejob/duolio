@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Avatar from './Avatar.jsx';
 import { AVATARS } from '../utils/avatars.js';
-import { THEMES } from '../utils/themes.js';
-import { playTapSound } from '../utils/sounds.js';
+import { INITIAL_PROFILES } from '../utils/storage.js';
+import { applyTheme, THEMES } from '../utils/themes.js';
+import { playSfx } from '../utils/soundEffects.js';
 
 export default function ProfileSettingsModal({
   profile,
@@ -11,38 +12,70 @@ export default function ProfileSettingsModal({
   onSwitchProfile,
   onResetProfileProgress,
 }) {
-  const [nameInput, setNameInput] = useState(profile.name);
+  const [draftName, setDraftName] = useState(profile.name);
+  const [draftAvatarId, setDraftAvatarId] = useState(profile.avatarId);
+  const [draftTheme, setDraftTheme] = useState(profile.theme);
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const savedThemeRef = useRef(profile.theme);
+  const didSaveRef = useRef(false);
+
+  // Previsualizar tema en borrador mientras el modal está abierto
   useEffect(() => {
-    setNameInput(profile.name);
-  }, [profile.name]);
+    applyTheme(draftTheme);
+  }, [draftTheme]);
+
+  // Al desmontar sin guardar, revertir data-theme al tema guardado
+  useEffect(() => {
+    const originalTheme = savedThemeRef.current;
+    return () => {
+      if (!didSaveRef.current) {
+        applyTheme(originalTheme);
+      }
+    };
+  }, []);
+
+  const handleCancel = useCallback(() => {
+    applyTheme(savedThemeRef.current);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        onClose();
+        handleCancel();
       }
     }
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [handleCancel]);
 
-  function handleSaveName(event) {
+  function handleSave(event) {
     event.preventDefault();
-    const trimmed = nameInput.trim();
-    if (!trimmed) {
-      setNameInput(profile.name);
-      return;
+    const trimmedName = draftName.trim() || profile.name;
+    didSaveRef.current = true;
+    playSfx('sfx_tap');
+
+    const patch = {};
+    if (trimmedName !== profile.name) patch.name = trimmedName;
+    if (draftAvatarId !== profile.avatarId) patch.avatarId = draftAvatarId;
+    if (draftTheme !== profile.theme) patch.theme = draftTheme;
+
+    if (Object.keys(patch).length > 0) {
+      onUpdateProfile(patch);
     }
-    if (trimmed !== profile.name) {
-      playTapSound();
-      onUpdateProfile({ name: trimmed });
-    }
+    onClose();
   }
 
-  const familyAvatars = AVATARS.filter((a) => a.group === 'familia');
+  const ownHumanAvatarId =
+    INITIAL_PROFILES.find((p) => p.id === profile.id)?.avatarId ||
+    `avatar_${profile.id}_base`;
+  const ownHumanAvatar = AVATARS.find((a) => a.id === ownHumanAvatarId);
   const mascotAvatars = AVATARS.filter((a) => a.group === 'mascotas');
+  const availableAvatars = ownHumanAvatar
+    ? [ownHumanAvatar, ...mascotAvatars]
+    : mascotAvatars;
+  const previewName = draftName.trim() || profile.name;
 
   return (
     <div
@@ -50,22 +83,22 @@ export default function ProfileSettingsModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="profile-settings-title"
-      onClick={onClose}
+      onClick={handleCancel}
     >
       <div
-        className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] pop-card p-5 sm:p-6 animate-slide-up text-[var(--text)]"
+        className="w-full max-w-md max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] pop-card animate-slide-up text-[var(--text)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Cabecera del modal */}
-        <div className="flex items-center justify-between gap-3 mb-5">
+        {/* Cabecera fija del modal */}
+        <div className="shrink-0 px-5 pt-4 pb-3.5 sm:px-6 sm:pt-5 sm:pb-4 border-b-2 border-[var(--ink)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <Avatar avatarId={profile.avatarId} name={profile.name} size="md" />
+            <Avatar avatarId={draftAvatarId} name={previewName} size="md" />
             <div className="min-w-0">
               <h2
                 id="profile-settings-title"
                 className="font-display text-xl font-bold text-[var(--text)] truncate"
               >
-                Perfil de {profile.name}
+                Perfil de {previewName}
               </h2>
               <p className="text-xs font-medium text-[var(--text-muted)]">
                 Personaliza tu avatar, nombre y tema
@@ -76,8 +109,8 @@ export default function ProfileSettingsModal({
           <button
             type="button"
             onClick={() => {
-              playTapSound();
-              onClose();
+              playSfx('sfx_tap');
+              handleCancel();
             }}
             aria-label="Cerrar configuración"
             className="w-9 h-9 rounded-full bg-[var(--bg)] pop-btn text-[var(--text-muted)] hover:text-[var(--text)] flex items-center justify-center font-bold cursor-pointer shrink-0"
@@ -86,209 +119,186 @@ export default function ProfileSettingsModal({
           </button>
         </div>
 
-        {/* Nombre visible */}
-        <form onSubmit={handleSaveName} className="mb-6">
-          <label
-            htmlFor="profile-name-input"
-            className="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2"
-          >
-            Nombre visible
-          </label>
-          <div className="flex items-center gap-2">
-            <input
-              id="profile-name-input"
-              type="text"
-              maxLength={18}
-              value={nameInput}
-              onChange={(e) => setNameInput(e.target.value)}
-              onBlur={handleSaveName}
-              className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-              placeholder="Tu nombre"
-            />
-            <button
-              type="submit"
-              className="pop-btn px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-text)] font-bold text-xs uppercase tracking-wider cursor-pointer shrink-0"
-            >
-              Guardar
-            </button>
-          </div>
-        </form>
+        <form
+          onSubmit={handleSave}
+          className="flex flex-col flex-1 min-h-0 overflow-hidden"
+        >
+          {/* Body con scroll interno */}
+          <div className="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-4">
+            {/* Nombre visible */}
+            <div>
+              <label
+                htmlFor="profile-name-input"
+                className="block text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5"
+              >
+                Nombre visible
+              </label>
+              <input
+                id="profile-name-input"
+                type="text"
+                maxLength={18}
+                value={draftName}
+                onChange={(e) => setDraftName(e.target.value)}
+                className="w-full px-4 py-2 rounded-2xl bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                placeholder="Tu nombre"
+              />
+            </div>
 
-        {/* Galería de 10 avatares */}
-        <div className="mb-6">
-          <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
-            Elige tu avatar (10 disponibles)
-          </div>
+            {/* Avatares exclusivos: humano propio + 5 mascotas */}
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                Elige tu avatar ({availableAvatars.length} disponibles)
+              </div>
 
-          <p className="text-[11px] font-semibold text-[var(--text-muted)] mb-2">
-            Familia
-          </p>
-          <div className="grid grid-cols-5 gap-2 mb-3">
-            {familyAvatars.map((item) => {
-              const isSelected = profile.avatarId === item.id;
-              return (
+              <div className="grid grid-cols-3 gap-2">
+                {availableAvatars.map((item) => {
+                  const isSelected = draftAvatarId === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        playSfx('sfx_tap');
+                        setDraftAvatarId(item.id);
+                      }}
+                      title={item.label}
+                      className={`flex flex-col items-center gap-1 p-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
+                          : 'hover:bg-[var(--bg)]'
+                      }`}
+                    >
+                      <Avatar avatarId={item.id} name={item.label} size="sm" />
+                      <span className="text-[11px] font-semibold text-[var(--text)] truncate max-w-full">
+                        {item.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Los 7 temas de DESIGN_SYSTEM.md */}
+            <div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+                Tema de color
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {THEMES.map((theme) => {
+                  const isSelected = draftTheme === theme.id;
+                  return (
+                    <button
+                      key={theme.id}
+                      type="button"
+                      onClick={() => {
+                        playSfx('sfx_tap');
+                        setDraftTheme(theme.id);
+                      }}
+                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-2xl text-left pop-btn cursor-pointer ${
+                        isSelected
+                          ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
+                          : 'bg-[var(--bg)]'
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <span className="block text-xs font-bold text-[var(--text)] truncate">
+                          {theme.name}
+                        </span>
+                        <span className="block text-[10px] text-[var(--text-muted)]">
+                          {theme.mode}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: theme.bg }}
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: theme.primary }}
+                        />
+                        <span
+                          className="w-3.5 h-3.5 rounded-full border border-black/15"
+                          style={{ backgroundColor: theme.accent }}
+                        />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Acción de peligro: reiniciar progreso */}
+            <div className="pt-3 border-t border-[var(--border)]">
+              {!confirmReset ? (
                 <button
-                  key={item.id}
                   type="button"
                   onClick={() => {
-                    playTapSound();
-                    onUpdateProfile({ avatarId: item.id });
+                    playSfx('sfx_tap');
+                    setConfirmReset(true);
                   }}
-                  title={item.label}
-                  className={`flex flex-col items-center gap-1 p-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
-                      : 'hover:bg-[var(--bg)]'
-                  }`}
+                  className="w-full py-2.5 rounded-full text-xs font-bold text-[#F43F5E] hover:bg-[#F43F5E]/10 transition-all cursor-pointer"
                 >
-                  <Avatar avatarId={item.id} name={item.label} size="sm" />
-                  <span className="text-[11px] font-semibold text-[var(--text)] truncate max-w-full">
-                    {item.label}
-                  </span>
+                  🗑️ Reiniciar progreso de {profile.name}
                 </button>
-              );
-            })}
-          </div>
-
-          <p className="text-[11px] font-semibold text-[var(--text-muted)] mb-2">
-            Mascotas
-          </p>
-          <div className="grid grid-cols-5 gap-2">
-            {mascotAvatars.map((item) => {
-              const isSelected = profile.avatarId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    playTapSound();
-                    onUpdateProfile({ avatarId: item.id });
-                  }}
-                  title={item.label}
-                  className={`flex flex-col items-center gap-1 p-1.5 rounded-2xl transition-all active:scale-95 cursor-pointer ${
-                    isSelected
-                      ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
-                      : 'hover:bg-[var(--bg)]'
-                  }`}
-                >
-                  <Avatar avatarId={item.id} name={item.label} size="sm" />
-                  <span className="text-[11px] font-semibold text-[var(--text)] truncate max-w-full">
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Los 7 temas de DESIGN_SYSTEM.md */}
-        <div className="mb-6">
-          <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2.5">
-            Tema de color
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            {THEMES.map((theme) => {
-              const isSelected = profile.theme === theme.id;
-              return (
-                <button
-                  key={theme.id}
-                  type="button"
-                  onClick={() => {
-                    playTapSound();
-                    onUpdateProfile({ theme: theme.id });
-                  }}
-                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left pop-btn cursor-pointer ${
-                    isSelected
-                      ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
-                      : 'bg-[var(--bg)]'
-                  }`}
-                >
-                  <div className="min-w-0">
-                    <span className="block text-xs font-bold text-[var(--text)] truncate">
-                      {theme.name}
-                    </span>
-                    <span className="block text-[10px] text-[var(--text-muted)]">
-                      {theme.mode}
-                    </span>
+              ) : (
+                <div className="p-3.5 rounded-2xl bg-[#F43F5E]/10 border border-[#F43F5E]/40 space-y-2.5 animate-pop">
+                  <p className="text-xs font-semibold text-[var(--text)] text-center">
+                    ¿Seguro que deseas borrar las lecciones, XP y racha de{' '}
+                    <span className="font-bold">{profile.name}</span>?
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSfx('sfx_tap');
+                        setConfirmReset(false);
+                      }}
+                      className="flex-1 py-2 rounded-full bg-[var(--surface)] pop-btn text-xs font-bold text-[var(--text)] cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playSfx('sfx_tap');
+                        didSaveRef.current = true;
+                        onResetProfileProgress();
+                        setConfirmReset(false);
+                        onClose();
+                      }}
+                      className="flex-1 py-2 rounded-full bg-[#F43F5E] text-white pop-btn text-xs font-bold cursor-pointer"
+                    >
+                      Sí, reiniciar
+                    </button>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-black/15"
-                      style={{ backgroundColor: theme.bg }}
-                    />
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-black/15"
-                      style={{ backgroundColor: theme.primary }}
-                    />
-                    <span
-                      className="w-3.5 h-3.5 rounded-full border border-black/15"
-                      style={{ backgroundColor: theme.accent }}
-                    />
-                  </div>
-                </button>
-              );
-            })}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Acciones de perfil y reinicio */}
-        <div className="pt-4 border-t border-[var(--border)] space-y-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              playTapSound();
-              onClose();
-              onSwitchProfile();
-            }}
-            className="btn-primary-pill pop-btn w-full py-3.5 font-bold text-sm uppercase tracking-wider cursor-pointer"
-          >
-            Cambiar de perfil
-          </button>
-
-          {!confirmReset ? (
+          {/* Footer fijo: siempre visible sin scrollear */}
+          <div className="shrink-0 px-4 py-3.5 sm:px-6 border-t-2 border-[var(--ink)] bg-[var(--surface)] flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => {
-                playTapSound();
-                setConfirmReset(true);
+                playSfx('sfx_tap');
+                handleCancel();
+                onSwitchProfile();
               }}
-              className="w-full py-2.5 rounded-full text-xs font-bold text-[#F43F5E] hover:bg-[#F43F5E]/10 transition-all cursor-pointer"
+              className="pop-btn px-3.5 py-3 rounded-full bg-[var(--bg)] text-[var(--text)] font-bold text-xs sm:text-sm uppercase tracking-wide whitespace-nowrap shrink-0 cursor-pointer"
             >
-              🗑️ Reiniciar progreso de {profile.name}
+              Cambiar perfil
             </button>
-          ) : (
-            <div className="p-3.5 rounded-2xl bg-[#F43F5E]/10 border border-[#F43F5E]/40 space-y-2.5 animate-pop">
-              <p className="text-xs font-semibold text-[var(--text)] text-center">
-                ¿Seguro que deseas borrar las lecciones, XP y racha de{' '}
-                <span className="font-bold">{profile.name}</span>?
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTapSound();
-                    setConfirmReset(false);
-                  }}
-                  className="flex-1 py-2 rounded-full bg-[var(--surface)] pop-btn text-xs font-bold text-[var(--text)] cursor-pointer"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    playTapSound();
-                    onResetProfileProgress();
-                    setConfirmReset(false);
-                    onClose();
-                  }}
-                  className="flex-1 py-2 rounded-full bg-[#F43F5E] text-white pop-btn text-xs font-bold cursor-pointer"
-                >
-                  Sí, reiniciar
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+
+            <button
+              type="submit"
+              className="btn-primary-pill pop-btn flex-1 min-w-0 px-4 py-3 font-bold text-xs sm:text-sm uppercase tracking-wide whitespace-nowrap cursor-pointer"
+            >
+              Guardar cambios
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   );

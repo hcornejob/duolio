@@ -11,7 +11,6 @@ export default function FamilyBoard({
   activeProfileId,
   onUpdateWeeklyGoal,
   onBack,
-  onSelectProfile,
   onSwitchProfile,
 }) {
   const [editingGoal, setEditingGoal] = useState(false);
@@ -201,17 +200,7 @@ export default function FamilyBoard({
                     {rankBadge}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (onSelectProfile) {
-                        playTapSound();
-                        onSelectProfile(profile.id);
-                      }
-                    }}
-                    className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
-                    title={`Entrar como ${profile.name}`}
-                  >
+                  <div className="flex items-center gap-3 flex-1 min-w-0">
                     <Avatar
                       avatarId={profile.avatarId}
                       name={profile.name}
@@ -238,7 +227,7 @@ export default function FamilyBoard({
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </div>
 
                   <span
                     className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${

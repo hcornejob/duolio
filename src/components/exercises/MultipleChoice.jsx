@@ -1,5 +1,15 @@
+import { useState } from 'react';
 import { isAudioSupported, speakText } from '../../utils/speech.js';
 import { playSfx } from '../../utils/soundEffects.js';
+
+function shuffleArray(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export function AudioControls({ audioText, language, exerciseId }) {
   if (!audioText) return null;
@@ -45,10 +55,12 @@ export default function MultipleChoice({
   disabled,
   feedbackStatus,
 }) {
+  const [shuffledOptions] = useState(() => shuffleArray(exercise.options));
+
   return (
     <div className="w-full">
       <div className="grid grid-cols-1 gap-3">
-        {exercise.options.map((option, idx) => {
+        {shuffledOptions.map((option, idx) => {
           const isSelected = selectedOption === option;
           const isCorrectOption = option === exercise.correct_answer;
 

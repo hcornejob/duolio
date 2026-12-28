@@ -18,7 +18,7 @@ import {
   updateWeeklyGoal,
 } from './utils/storage.js';
 import { applyTheme, DEFAULT_THEME_ID } from './utils/themes.js';
-import { playLioVoice } from './utils/soundEffects.js';
+import { playProfileGreet } from './utils/soundEffects.js';
 
 const BASE_LESSON_XP = 10;
 const NO_MISTAKE_BONUS_XP = 5;
@@ -201,13 +201,18 @@ export default function App() {
     [activeProfileId, activeLanguageId]
   );
 
-  const handleSelectProfile = useCallback((profileId) => {
-    playLioVoice('greet', 'es');
-    setActiveProfileId(profileId);
-    setActiveLesson(null);
-    setLastResult(null);
-    setView('map');
-  }, []);
+  const handleSelectProfile = useCallback(
+    (profileId) => {
+      const selectedProfile =
+        familyData.profiles.find((p) => p.id === profileId) || null;
+      playProfileGreet(selectedProfile);
+      setActiveProfileId(profileId);
+      setActiveLesson(null);
+      setLastResult(null);
+      setView('map');
+    },
+    [familyData.profiles]
+  );
 
   const handleSwitchProfile = useCallback(() => {
     setActiveProfileId(null);
@@ -329,7 +334,6 @@ export default function App() {
         familyData={familyData}
         activeProfileId={activeProfileId}
         onUpdateWeeklyGoal={handleUpdateWeeklyGoal}
-        onSelectProfile={handleSelectProfile}
         onSwitchProfile={handleSwitchProfile}
         onBack={() =>
           setView(

@@ -1,4 +1,14 @@
+import { useState } from 'react';
 import { playSfx } from '../../utils/soundEffects.js';
+
+function shuffleArray(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export default function WordOrder({
   exercise,
@@ -7,6 +17,11 @@ export default function WordOrder({
   disabled,
   feedbackStatus,
 }) {
+  const [shuffledWords] = useState(() =>
+    shuffleArray(
+      exercise.words.map((word, originalIndex) => ({ word, originalIndex }))
+    )
+  );
   const selectedSet = new Set(selectedIndices);
 
   return (
@@ -45,16 +60,16 @@ export default function WordOrder({
 
       {/* Banco de fichas táctiles */}
       <div className="flex flex-wrap justify-center gap-2.5">
-        {exercise.words.map((word, idx) => {
-          const isUsed = selectedSet.has(idx);
+        {shuffledWords.map(({ word, originalIndex }) => {
+          const isUsed = selectedSet.has(originalIndex);
           return (
             <button
-              key={`bank-${idx}`}
+              key={`bank-${originalIndex}`}
               type="button"
               disabled={disabled || isUsed}
               onClick={() => {
                 playSfx('sfx_tap');
-                onToggleIndex(idx);
+                onToggleIndex(originalIndex);
               }}
               className={`px-4 py-2.5 rounded-xl font-semibold text-base ${
                 isUsed

@@ -177,3 +177,29 @@ export function playLioVoice(moment, courseLang = 'en', delayMs = 0) {
     startClip();
   }
 }
+
+/**
+ * Reproduce el saludo de Lio al seleccionar un perfil:
+ * - Primer ingreso (totalXp === 0 y sin lecciones completadas): siempre 'es'.
+ * - Con progreso (totalXp > 0 o lecciones completadas): 50/50 entre 'es' y el idioma del curso activo.
+ */
+export function playProfileGreet(profile) {
+  const totalXp = typeof profile?.totalXp === 'number' ? profile.totalXp : 0;
+  const completedMap = profile?.completedByLanguage;
+  const hasCompletedLessons =
+    Boolean(completedMap && typeof completedMap === 'object') &&
+    Object.values(completedMap).some(
+      (list) => Array.isArray(list) && list.length > 0
+    );
+
+  const isFirstVisit = totalXp === 0 && !hasCompletedLessons;
+  if (isFirstVisit) {
+    playLioVoice('greet', 'es');
+    return;
+  }
+
+  const courseLang = profile?.language ? normalizeLioLang(profile.language) : 'es';
+  const chosenLang =
+    courseLang === 'es' ? 'es' : Math.random() < 0.5 ? 'es' : courseLang;
+  playLioVoice('greet', chosenLang);
+}

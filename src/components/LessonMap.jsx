@@ -1,7 +1,8 @@
+import { useEffect, useRef } from 'react';
 import Mascot from './Mascot.jsx';
 import TopBar from './TopBar.jsx';
 import { getLanguageConfig } from '../utils/languages.js';
-import { playTapSound } from '../utils/sounds.js';
+import { playSfx } from '../utils/soundEffects.js';
 import { getCompletedLessonsForProfile } from '../utils/storage.js';
 
 const ZIGZAG_OFFSETS = [
@@ -25,6 +26,31 @@ export default function LessonMap({
   onStartLesson,
 }) {
   const currentLang = getLanguageConfig(profile.language);
+  const activeLessonRef = useRef(null);
+
+  const completedForLanguage = unit
+    ? getCompletedLessonsForProfile(profile, unit.language)
+    : [];
+  const completedSet = new Set(completedForLanguage);
+
+  const firstPendingIndex = unit
+    ? unit.lessons.findIndex((lesson) => !completedSet.has(lesson.lesson_id))
+    : -1;
+  const hasActiveLesson = Boolean(unit) && firstPendingIndex >= 0;
+  const activeLessonId = hasActiveLesson
+    ? unit.lessons[firstPendingIndex].lesson_id
+    : null;
+
+  useEffect(() => {
+    if (!activeLessonId || !activeLessonRef.current) return;
+    const frameId = requestAnimationFrame(() => {
+      activeLessonRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [unit?.unit_id, unit?.language, profile.id, activeLessonId]);
 
   if (courseUnits.length === 0 || !unit) {
     return (
@@ -57,7 +83,7 @@ export default function LessonMap({
               <button
                 type="button"
                 onClick={() => {
-                  playTapSound();
+                  playSfx('sfx_tap');
                   onSelectLanguage('en');
                 }}
                 className="btn-primary-pill pop-btn px-5 py-2.5 text-sm font-bold cursor-pointer"
@@ -67,7 +93,7 @@ export default function LessonMap({
               <button
                 type="button"
                 onClick={() => {
-                  playTapSound();
+                  playSfx('sfx_tap');
                   onSelectLanguage('pt');
                 }}
                 className="pop-btn px-5 py-2.5 rounded-full bg-[var(--bg)] text-[var(--text)] text-sm font-bold cursor-pointer"
@@ -79,19 +105,6 @@ export default function LessonMap({
         </main>
       </div>
     );
-  }
-
-  const completedForLanguage = getCompletedLessonsForProfile(
-    profile,
-    unit.language
-  );
-  const completedSet = new Set(completedForLanguage);
-
-  let firstPendingIndex = unit.lessons.findIndex(
-    (lesson) => !completedSet.has(lesson.lesson_id)
-  );
-  if (firstPendingIndex === -1) {
-    firstPendingIndex = unit.lessons.length;
   }
 
   const completedCount = unit.lessons.filter((l) =>
@@ -128,7 +141,7 @@ export default function LessonMap({
                   aria-pressed={isSelected}
                   onClick={() => {
                     if (!isSelected && onSelectUnit) {
-                      playTapSound();
+                      playSfx('sfx_tap');
                       onSelectUnit(unitMeta.unit_id);
                     }
                   }}
@@ -188,19 +201,28 @@ export default function LessonMap({
             return (
               <div
                 key={lesson.lesson_id}
+                ref={isActive ? activeLessonRef : null}
                 className={`relative flex flex-col items-center ${offsetClass}`}
               >
                 {isActive && (
-                  <div className="mb-2.5 px-3.5 py-1 rounded-full bg-[var(--surface)] pop-badge text-xs font-bold uppercase tracking-wider text-[var(--primary)] animate-bounce">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSfx('sfx_tap');
+                      onStartLesson(lesson);
+                    }}
+                    aria-label={`Empezar ${lesson.title}`}
+                    className="mb-2.5 px-3.5 py-1 rounded-full bg-[var(--surface)] pop-btn text-xs font-bold uppercase tracking-wider text-[var(--primary)] animate-bounce cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent)]"
+                  >
                     Empezar
-                  </div>
+                  </button>
                 )}
 
                 <button
                   type="button"
                   disabled={isLocked}
                   onClick={() => {
-                    playTapSound();
+                    playSfx('sfx_tap');
                     onStartLesson(lesson);
                   }}
                   aria-label={`${lesson.title} — ${
