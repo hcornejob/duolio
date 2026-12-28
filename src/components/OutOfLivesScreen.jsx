@@ -1,15 +1,22 @@
 import { useEffect } from 'react';
 import Mascot from './Mascot.jsx';
-import { playGameOverSound, playTapSound } from '../utils/sounds.js';
+import {
+  playLioVoice,
+  playSfx,
+  stopLioVoice,
+} from '../utils/soundEffects.js';
 
 export default function OutOfLivesScreen({
   lessonTitle,
+  language,
   onRetry,
   onBackToMap,
 }) {
   useEffect(() => {
-    playGameOverSound();
-  }, []);
+    playSfx('sfx_fail');
+    playLioVoice('encourage', language, 300);
+    return () => stopLioVoice();
+  }, [language]);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col justify-between max-w-lg mx-auto px-5 py-8 animate-pop">
@@ -35,7 +42,8 @@ export default function OutOfLivesScreen({
         <button
           type="button"
           onClick={() => {
-            playTapSound();
+            stopLioVoice();
+            playSfx('sfx_tap');
             onRetry();
           }}
           className="btn-primary-pill pop-btn w-full py-4 font-bold text-base uppercase tracking-wider cursor-pointer"
@@ -46,7 +54,8 @@ export default function OutOfLivesScreen({
         <button
           type="button"
           onClick={() => {
-            playTapSound();
+            stopLioVoice();
+            playSfx('sfx_tap');
             onBackToMap();
           }}
           className="pop-btn w-full py-3.5 rounded-full bg-[var(--surface)] text-[var(--text)] font-bold text-sm uppercase tracking-wider cursor-pointer"

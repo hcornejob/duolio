@@ -12,7 +12,7 @@ VOICES = {
 
 DATA_DIR = os.path.join("public", "data")
 COURSES_FILE = os.path.join(DATA_DIR, "courses.json")
-OUTPUT_DIR = os.path.join("public", "assets", "audio")
+OUTPUT_DIR = os.path.join("public", "assets", "audio", "lessons")
 
 
 async def generate_audio(text: str, voice: str, filepath: str):
@@ -67,7 +67,7 @@ async def main():
                                 out_path = os.path.join(OUTPUT_DIR, f"{ex_id}_p{idx}.mp3")
                                 await generate_audio(left_text, voice, out_path)
 
-    print("\nProceso terminado. Todos los audios están en public/assets/audio/")
+    print("\nProceso terminado. Todos los audios están en public/assets/audio/lessons/")
 
 
 if __name__ == "__main__":

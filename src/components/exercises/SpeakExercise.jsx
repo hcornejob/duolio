@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { stopSpeaking } from '../../utils/speech.js';
-import { playTapSound } from '../../utils/sounds.js';
+import { playSfx, stopLioVoice } from '../../utils/soundEffects.js';
 import { evaluatePronunciation } from '../../utils/pronunciation.js';
 
 const MAX_RECORDING_MS = 8000;
@@ -107,6 +107,7 @@ export default function SpeakExercise({
   async function handleStartRecording() {
     if (disabled || status !== 'idle') return;
     setErrorMessage('');
+    stopLioVoice();
     stopSpeaking();
 
     if (!isRecordingSupported()) {
@@ -241,16 +242,19 @@ export default function SpeakExercise({
 
   function handleMicToggle() {
     if (disabled || status === 'evaluating') return;
-    playTapSound();
 
     if (status === 'recording') {
       stopAndCleanup(false);
     } else {
+      playSfx('sfx_tap');
       handleStartRecording();
     }
   }
 
   function handleSkip() {
+    if (status !== 'recording') {
+      playSfx('sfx_tap');
+    }
     stopAndCleanup(true);
     onSkipSpeak();
   }

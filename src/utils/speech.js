@@ -1,8 +1,10 @@
 /**
  * Utilidad de pronunciación híbrida:
- * 1) Intenta reproducir `${BASE_URL}assets/audio/${exerciseId}.mp3` con Audio() nativo.
+ * 1) Intenta reproducir `${BASE_URL}assets/audio/lessons/${exerciseId}.mp3` con Audio() nativo.
  * 2) Si falla o no existe el .mp3, usa Web Speech API como respaldo automático.
  */
+
+import { stopLioVoice } from './soundEffects.js';
 
 let activeAudio = null;
 let playbackToken = 0;
@@ -94,13 +96,14 @@ export function speakText(
   rate = 1.0,
   exerciseId = null
 ) {
+  stopLioVoice();
   stopSpeaking();
   const currentToken = playbackToken;
 
   if (exerciseId && typeof Audio !== 'undefined') {
     const baseUrl = import.meta.env.BASE_URL || '/';
     const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-    const audioUrl = `${normalizedBase}assets/audio/${exerciseId}.mp3`;
+    const audioUrl = `${normalizedBase}assets/audio/lessons/${exerciseId}.mp3`;
 
     let fellBack = false;
     const audio = new Audio(audioUrl);

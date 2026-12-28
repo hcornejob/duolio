@@ -3,7 +3,12 @@ import Avatar from './Avatar.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import ProfileSettingsModal from './ProfileSettingsModal.jsx';
 import { LANGUAGES, getLanguageConfig } from '../utils/languages.js';
-import { playTapSound } from '../utils/sounds.js';
+import {
+  isSfxMuted,
+  playLioVoice,
+  playSfx,
+  toggleSfxMute,
+} from '../utils/soundEffects.js';
 
 export default function TopBar({
   profile,
@@ -15,6 +20,7 @@ export default function TopBar({
 }) {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [sfxMuted, setSfxMuted] = useState(() => isSfxMuted());
   const langMenuRef = useRef(null);
 
   const currentLang = getLanguageConfig(profile.language);
@@ -49,7 +55,7 @@ export default function TopBar({
           <button
             type="button"
             onClick={() => {
-              playTapSound();
+              playSfx('sfx_tap');
               setLangMenuOpen(false);
               onSwitchProfile();
             }}
@@ -66,7 +72,7 @@ export default function TopBar({
               <button
                 type="button"
                 onClick={() => {
-                  playTapSound();
+                  playSfx('sfx_tap');
                   setLangMenuOpen((open) => !open);
                 }}
                 aria-expanded={langMenuOpen}
@@ -100,7 +106,10 @@ export default function TopBar({
                           role="menuitemradio"
                           aria-checked={isSelected}
                           onClick={() => {
-                            playTapSound();
+                            playSfx('sfx_tap');
+                            if (lang.id !== currentLang.id) {
+                              playLioVoice('greet', lang.id);
+                            }
                             onSelectLanguage(lang.id);
                             setLangMenuOpen(false);
                           }}
@@ -136,11 +145,37 @@ export default function TopBar({
               )}
             </div>
 
-            {/* 2. Píldora combinada racha + XP (abre el Tablero Familiar) */}
+            {/* 2. Botón de silencio de SFX y Voz de Lio */}
             <button
               type="button"
               onClick={() => {
-                playTapSound();
+                const nextMuted = toggleSfxMute();
+                setSfxMuted(nextMuted);
+                if (!nextMuted) {
+                  playSfx('sfx_tap');
+                }
+              }}
+              aria-label={
+                sfxMuted
+                  ? 'Activar efectos de sonido y voz de Lio'
+                  : 'Silenciar efectos de sonido y voz de Lio'
+              }
+              aria-pressed={sfxMuted}
+              title={
+                sfxMuted
+                  ? 'Sonido de efectos y Lio silenciado'
+                  : 'Silenciar efectos y voz de Lio'
+              }
+              className="h-9 w-9 rounded-full flex items-center justify-center pop-btn bg-[var(--surface)] text-sm cursor-pointer shrink-0"
+            >
+              <span aria-hidden="true">{sfxMuted ? '🔇' : '🔊'}</span>
+            </button>
+
+            {/* 3. Píldora combinada racha + XP (abre el Tablero Familiar) */}
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('sfx_tap');
                 setLangMenuOpen(false);
                 onOpenFamilyBoard();
               }}
@@ -161,11 +196,11 @@ export default function TopBar({
               </span>
             </button>
 
-            {/* 3. Avatar del perfil activo (abre modal de avatar, nombre, tema y cambio de perfil) */}
+            {/* 4. Avatar del perfil activo (abre modal de avatar, nombre, tema y cambio de perfil) */}
             <button
               type="button"
               onClick={() => {
-                playTapSound();
+                playSfx('sfx_tap');
                 setLangMenuOpen(false);
                 setSettingsOpen(true);
               }}

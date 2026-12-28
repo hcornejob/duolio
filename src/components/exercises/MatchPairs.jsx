@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { speakText } from '../../utils/speech.js';
-import {
-  playCorrectSound,
-  playTapSound,
-  playWrongSound,
-} from '../../utils/sounds.js';
+import { playSfx } from '../../utils/soundEffects.js';
 
 function shuffleArray(items) {
   const copy = [...items];
@@ -51,7 +47,6 @@ export default function MatchPairs({
     if (nextLeft === null || nextRight === null) return;
 
     if (nextLeft === nextRight) {
-      playCorrectSound();
       const updated = new Set(matchedPairs);
       updated.add(nextLeft);
       setMatchedPairs(updated);
@@ -60,9 +55,10 @@ export default function MatchPairs({
 
       if (updated.size === exercise.pairs.length) {
         onAllMatched();
+      } else {
+        playSfx('sfx_correct');
       }
     } else {
-      playWrongSound();
       setWrongFlash({ left: nextLeft, right: nextRight });
       setTimeout(() => {
         setWrongFlash(null);
@@ -75,7 +71,7 @@ export default function MatchPairs({
 
   function handleLeftClick(item) {
     if (disabled || wrongFlash || matchedPairs.has(item.pairIndex)) return;
-    playTapSound();
+    playSfx('sfx_tap');
     speakText(item.label, language, 1.0, `${exercise.id}_p${item.pairIndex}`);
 
     const nextLeft = selectedLeft === item.pairIndex ? null : item.pairIndex;
@@ -87,7 +83,7 @@ export default function MatchPairs({
 
   function handleRightClick(item) {
     if (disabled || wrongFlash || matchedPairs.has(item.pairIndex)) return;
-    playTapSound();
+    playSfx('sfx_tap');
 
     const nextRight = selectedRight === item.pairIndex ? null : item.pairIndex;
     setSelectedRight(nextRight);

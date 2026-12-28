@@ -2,7 +2,7 @@ import Avatar from './Avatar.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import { THEMES } from '../utils/themes.js';
 import { hasPracticedToday } from '../utils/storage.js';
-import { playTapSound } from '../utils/sounds.js';
+import { playSfx } from '../utils/soundEffects.js';
 
 const THEME_COLOR_MAP = new Map(THEMES.map((t) => [t.id, t]));
 
@@ -38,7 +38,7 @@ export default function ProfileSelector({
                 key={profile.id}
                 type="button"
                 onClick={() => {
-                  playTapSound();
+                  playSfx('sfx_tap');
                   onSelectProfile(profile.id);
                 }}
                 className="w-full rounded-2xl bg-[var(--surface)] pop-btn px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-[var(--primary-soft)] cursor-pointer"
@@ -94,7 +94,7 @@ export default function ProfileSelector({
         <button
           type="button"
           onClick={() => {
-            playTapSound();
+            playSfx('sfx_tap');
             onOpenFamilyBoard();
           }}
           className="btn-primary-pill pop-btn w-full py-3.5 font-display font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"

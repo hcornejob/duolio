@@ -18,6 +18,7 @@ import {
   updateWeeklyGoal,
 } from './utils/storage.js';
 import { applyTheme, DEFAULT_THEME_ID } from './utils/themes.js';
+import { playLioVoice } from './utils/soundEffects.js';
 
 const BASE_LESSON_XP = 10;
 const NO_MISTAKE_BONUS_XP = 5;
@@ -201,6 +202,7 @@ export default function App() {
   );
 
   const handleSelectProfile = useCallback((profileId) => {
+    playLioVoice('greet', 'es');
     setActiveProfileId(profileId);
     setActiveLesson(null);
     setLastResult(null);
@@ -421,6 +423,7 @@ export default function App() {
     return (
       <VictoryScreen
         lessonTitle={lastResult.lessonTitle}
+        language={unit?.language || activeLanguageId}
         baseXp={lastResult.baseXp}
         bonusXp={lastResult.bonusXp}
         streak={activeProfile.streak}
@@ -440,6 +443,7 @@ export default function App() {
     return (
       <OutOfLivesScreen
         lessonTitle={activeLesson.title}
+        language={unit?.language || activeLanguageId}
         onRetry={handleRetryLesson}
         onBackToMap={() => {
           setActiveLesson(null);

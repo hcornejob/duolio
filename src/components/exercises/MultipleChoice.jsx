@@ -1,5 +1,5 @@
 import { isAudioSupported, speakText } from '../../utils/speech.js';
-import { playTapSound } from '../../utils/sounds.js';
+import { playSfx } from '../../utils/soundEffects.js';
 
 export function AudioControls({ audioText, language, exerciseId }) {
   if (!audioText) return null;
@@ -82,7 +82,7 @@ export default function MultipleChoice({
               type="button"
               disabled={disabled}
               onClick={() => {
-                playTapSound();
+                playSfx('sfx_tap');
                 onSelect(option);
               }}
               className={`w-full text-left px-4 py-3.5 rounded-2xl font-semibold text-base flex items-center gap-3 cursor-pointer disabled:cursor-default ${cardClasses}`}

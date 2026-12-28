@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Mascot from './Mascot.jsx';
 import MultipleChoice, { AudioControls } from './exercises/MultipleChoice.jsx';
 import WordOrder from './exercises/WordOrder.jsx';
 import MatchPairs from './exercises/MatchPairs.jsx';
 import SpeakExercise from './exercises/SpeakExercise.jsx';
 import {
-  playCorrectSound,
-  playTapSound,
-  playWrongSound,
-} from '../utils/sounds.js';
+  playLioVoice,
+  playSfx,
+  stopLioVoice,
+} from '../utils/soundEffects.js';
 import { stopSpeaking } from '../utils/speech.js';
 
 const INITIAL_LIVES = 3;
@@ -40,9 +40,45 @@ export default function LessonSession({
   const [matchCompleted, setMatchCompleted] = useState(false);
   const [feedback, setFeedback] = useState(null); // { status: 'correct' | 'wrong', correctAnswer?: string }
 
+  const consecutiveCorrectRef = useRef(0);
+  const lastCorrectHadLioRef = useRef(false);
+  const mistakeCountRef = useRef(0);
+
   useEffect(() => {
-    return () => stopSpeaking();
+    return () => {
+      stopSpeaking();
+      stopLioVoice();
+    };
   }, []);
+
+  function triggerCorrectAudio() {
+    consecutiveCorrectRef.current += 1;
+    if (consecutiveCorrectRef.current % 3 === 0) {
+      playSfx('sfx_combo');
+      playLioVoice('correct', language, 250);
+      lastCorrectHadLioRef.current = true;
+      return;
+    }
+
+    playSfx('sfx_correct');
+    if (!lastCorrectHadLioRef.current && Math.random() < 0.4) {
+      playLioVoice('correct', language, 250);
+      lastCorrectHadLioRef.current = true;
+    } else {
+      lastCorrectHadLioRef.current = false;
+    }
+  }
+
+  function triggerWrongAudio(nextLives) {
+    consecutiveCorrectRef.current = 0;
+    lastCorrectHadLioRef.current = false;
+    mistakeCountRef.current += 1;
+    playSfx('sfx_wrong');
+
+    if (nextLives > 0 && (mistakeCountRef.current === 1 || nextLives === 1)) {
+      playLioVoice('encourage', language, 250);
+    }
+  }
 
   const currentExercise = queue[currentIndex];
   const progressPercent =
@@ -63,7 +99,8 @@ export default function LessonSession({
   }
 
   function handleExit() {
-    playTapSound();
+    stopLioVoice();
+    playSfx('sfx_tap');
     stopSpeaking();
     onExit();
   }
@@ -83,14 +120,14 @@ export default function LessonSession({
     }
 
     if (isCorrect) {
-      playCorrectSound();
+      triggerCorrectAudio();
       setFeedback({ status: 'correct' });
       return;
     }
 
     // Respuesta incorrecta: resta 1 vida y agrega a la cola de repaso
-    playWrongSound();
     const nextLives = lives - 1;
+    triggerWrongAudio(nextLives);
     setLives(nextLives);
     setHadAnyMistake(true);
 
@@ -109,6 +146,7 @@ export default function LessonSession({
 
   function handleMatchMistake() {
     const nextLives = Math.max(0, lives - 1);
+    triggerWrongAudio(nextLives);
     setLives(nextLives);
     setHadAnyMistake(true);
 
@@ -121,6 +159,7 @@ export default function LessonSession({
   }
 
   function handleMatchAllDone() {
+    triggerCorrectAudio();
     setMatchCompleted(true);
     setFeedback({ status: 'correct' });
   }
@@ -129,7 +168,7 @@ export default function LessonSession({
     if (!currentExercise || feedback) return;
 
     if (passed) {
-      playCorrectSound();
+      triggerCorrectAudio();
       setFeedback({
         status: 'correct',
         message: aiFeedback,
@@ -139,8 +178,8 @@ export default function LessonSession({
       return;
     }
 
-    playWrongSound();
     const nextLives = lives - 1;
+    triggerWrongAudio(nextLives);
     setLives(nextLives);
     setHadAnyMistake(true);
 
@@ -161,7 +200,7 @@ export default function LessonSession({
   }
 
   function handleSkipSpeak() {
-    playTapSound();
+    stopLioVoice();
     stopSpeaking();
 
     const remainingNonSpeak = queue
@@ -178,7 +217,8 @@ export default function LessonSession({
   }
 
   function handleContinue() {
-    playTapSound();
+    stopLioVoice();
+    playSfx('sfx_tap');
     if (currentIndex + 1 >= queue.length) {
       stopSpeaking();
       onComplete({ hadAnyMistake });

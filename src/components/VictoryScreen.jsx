@@ -1,9 +1,14 @@
 import { useEffect } from 'react';
 import Mascot from './Mascot.jsx';
-import { playTapSound, playVictorySound } from '../utils/sounds.js';
+import {
+  playLioVoice,
+  playSfx,
+  stopLioVoice,
+} from '../utils/soundEffects.js';
 
 export default function VictoryScreen({
   lessonTitle,
+  language,
   baseXp,
   bonusXp,
   streak,
@@ -11,8 +16,10 @@ export default function VictoryScreen({
   onContinue,
 }) {
   useEffect(() => {
-    playVictorySound();
-  }, []);
+    playSfx('sfx_complete');
+    playLioVoice('victory', language, 350);
+    return () => stopLioVoice();
+  }, [language]);
 
   const earnedXp = baseXp + bonusXp;
 
@@ -68,7 +75,8 @@ export default function VictoryScreen({
       <button
         type="button"
         onClick={() => {
-          playTapSound();
+          stopLioVoice();
+          playSfx('sfx_tap');
           onContinue();
         }}
         className="btn-primary-pill pop-btn w-full py-4 font-bold text-base uppercase tracking-wider cursor-pointer"

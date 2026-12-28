@@ -1,4 +1,4 @@
-import { playTapSound } from '../../utils/sounds.js';
+import { playSfx } from '../../utils/soundEffects.js';
 
 export default function WordOrder({
   exercise,
@@ -32,7 +32,7 @@ export default function WordOrder({
               type="button"
               disabled={disabled}
               onClick={() => {
-                playTapSound();
+                playSfx('sfx_tap');
                 onToggleIndex(wordIndex);
               }}
               className="px-3.5 py-2 rounded-xl pop-selected text-[var(--text)] font-display font-bold text-base cursor-pointer disabled:cursor-default animate-pop"
@@ -53,7 +53,7 @@ export default function WordOrder({
               type="button"
               disabled={disabled || isUsed}
               onClick={() => {
-                playTapSound();
+                playSfx('sfx_tap');
                 onToggleIndex(idx);
               }}
               className={`px-4 py-2.5 rounded-xl font-semibold text-base ${
