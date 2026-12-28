@@ -1,9 +1,7 @@
-import { AudioControls } from './MultipleChoice.jsx';
 import { playTapSound } from '../../utils/sounds.js';
 
 export default function WordOrder({
   exercise,
-  language,
   selectedIndices,
   onToggleIndex,
   disabled,
@@ -13,30 +11,15 @@ export default function WordOrder({
 
   return (
     <div className="w-full">
-      <div className="mb-5">
-        <span className="inline-block text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full mb-2.5">
-          Ordena la frase
-        </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text)] leading-snug">
-          {exercise.prompt}
-        </h2>
-        <AudioControls
-          audioText={exercise.audio_text}
-          language={language}
-          exerciseId={exercise.id}
-        />
-      </div>
-
       {/* Zona de frase armada */}
       <div
-        className={`min-h-[92px] rounded-2xl border-2 p-3.5 mb-6 flex flex-wrap items-start gap-2.5 transition-colors ${
+        className={`min-h-[92px] rounded-2xl pop-card p-3.5 mb-6 flex flex-wrap items-start gap-2.5 transition-colors ${
           feedbackStatus === 'correct'
-            ? 'bg-[#10B981]/10 border-[#10B981]'
+            ? 'bg-[#10B981]/20'
             : feedbackStatus === 'wrong'
-              ? 'bg-[#F43F5E]/10 border-[#F43F5E] animate-shake'
-              : 'bg-[var(--surface)] border-dashed border-[var(--border)]'
+              ? 'bg-[#F43F5E]/20 animate-shake'
+              : 'bg-[var(--surface)]'
         }`}
-        style={{ boxShadow: 'var(--card-shadow)' }}
       >
         {selectedIndices.length === 0 ? (
           <span className="text-sm font-medium text-[var(--text-muted)] m-auto select-none text-center">
@@ -52,8 +35,7 @@ export default function WordOrder({
                 playTapSound();
                 onToggleIndex(wordIndex);
               }}
-              style={{ boxShadow: '0 4px 12px -2px rgba(15, 23, 42, 0.14)' }}
-              className="px-3.5 py-2 rounded-xl bg-[var(--primary-soft)] border border-[var(--primary)]/40 text-[var(--text)] font-semibold text-base active:scale-95 transition-all cursor-pointer disabled:cursor-default disabled:active:scale-100 animate-pop"
+              className="px-3.5 py-2 rounded-xl pop-selected text-[var(--text)] font-display font-bold text-base cursor-pointer disabled:cursor-default animate-pop"
             >
               {exercise.words[wordIndex]}
             </button>
@@ -74,15 +56,10 @@ export default function WordOrder({
                 playTapSound();
                 onToggleIndex(idx);
               }}
-              style={
+              className={`px-4 py-2.5 rounded-xl font-semibold text-base ${
                 isUsed
-                  ? undefined
-                  : { boxShadow: '0 6px 14px -4px rgba(15, 23, 42, 0.14)' }
-              }
-              className={`px-4 py-2.5 rounded-xl border font-semibold text-base transition-all ${
-                isUsed
-                  ? 'bg-[var(--border)]/45 border-[var(--border)] text-transparent select-none cursor-default'
-                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)] hover:bg-[var(--primary-soft)] active:scale-95 cursor-pointer'
+                  ? 'bg-[var(--border)]/45 border-2 border-dashed border-[var(--border)] text-transparent select-none cursor-default'
+                  : 'bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--accent-soft)] pop-btn cursor-pointer'
               }`}
             >
               {word}

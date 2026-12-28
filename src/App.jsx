@@ -328,6 +328,7 @@ export default function App() {
         activeProfileId={activeProfileId}
         onUpdateWeeklyGoal={handleUpdateWeeklyGoal}
         onSelectProfile={handleSelectProfile}
+        onSwitchProfile={handleSwitchProfile}
         onBack={() =>
           setView(
             boardReturnView === 'map' && activeProfile ? 'map' : 'profiles'
@@ -350,10 +351,7 @@ export default function App() {
   if (loadingCatalog || loadingUnit) {
     return (
       <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col items-center justify-center p-6 text-center">
-        <div
-          className="w-16 h-16 rounded-full bg-[var(--primary)] text-[var(--primary-text)] flex items-center justify-center text-3xl animate-bounce mb-4 shadow-lg"
-          style={{ boxShadow: '0 10px 24px -6px var(--primary-shadow)' }}
-        >
+        <div className="w-16 h-16 rounded-full bg-[var(--primary)] text-[var(--primary-text)] pop-badge flex items-center justify-center text-3xl animate-bounce mb-4">
           🐱
         </div>
         <p className="font-display font-bold text-lg text-[var(--text)]">
@@ -376,7 +374,7 @@ export default function App() {
         <button
           type="button"
           onClick={fetchCatalog}
-          className="btn-primary-pill px-7 py-3.5 font-bold uppercase tracking-wider shadow-lg cursor-pointer"
+          className="btn-primary-pill pop-btn px-7 py-3.5 font-bold uppercase tracking-wider cursor-pointer"
         >
           Reintentar
         </button>
@@ -397,7 +395,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => fetchUnit(selectedUnitMeta)}
-          className="btn-primary-pill px-7 py-3.5 font-bold uppercase tracking-wider shadow-lg cursor-pointer"
+          className="btn-primary-pill pop-btn px-7 py-3.5 font-bold uppercase tracking-wider cursor-pointer"
         >
           Reintentar
         </button>

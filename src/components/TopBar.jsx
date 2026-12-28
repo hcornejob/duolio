@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import Avatar from './Avatar.jsx';
+import BrandLogo from './BrandLogo.jsx';
 import ProfileSettingsModal from './ProfileSettingsModal.jsx';
 import { LANGUAGES, getLanguageConfig } from '../utils/languages.js';
 import { playTapSound } from '../utils/sounds.js';
@@ -43,62 +44,24 @@ export default function TopBar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[var(--surface)]/92 backdrop-blur border-b border-[var(--border)]">
-        <div className="max-w-lg mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
-          {/* Botón del perfil activo (abre modal de avatar, nombre, tema y cambio de perfil) */}
+      <header className="sticky top-0 z-30 bg-[var(--surface)]/95 backdrop-blur border-b-2 border-[var(--ink)]">
+        <div className="max-w-lg mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => {
               playTapSound();
               setLangMenuOpen(false);
-              setSettingsOpen(true);
+              onSwitchProfile();
             }}
-            aria-label={`Configurar perfil de ${profile.name}`}
-            title="Personalizar perfil o cambiar usuario"
-            className="flex items-center gap-2 min-w-0 rounded-full pr-2.5 py-1 hover:bg-[var(--bg)] active:scale-95 transition-all cursor-pointer"
+            aria-label="Volver a selección de perfiles"
+            title="Cambiar de perfil"
+            className="cursor-pointer active:scale-95 transition-transform"
           >
-            <Avatar
-              avatarId={profile.avatarId}
-              name={profile.name}
-              size="xs"
-            />
-            <div className="min-w-0 text-left">
-              <span className="font-display font-bold text-sm sm:text-base tracking-tight text-[var(--text)] block leading-none truncate max-w-[96px] sm:max-w-[130px]">
-                {profile.name}
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] truncate block mt-0.5">
-                {currentLang.subtitle}
-              </span>
-            </div>
+            <BrandLogo size="sm" showIcon={false} />
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--accent-soft)] border border-[var(--border)]"
-              title="Racha diaria"
-            >
-              <span className="text-sm leading-none" aria-hidden="true">
-                🔥
-              </span>
-              <span className="font-bold text-[var(--text)] text-xs sm:text-sm tabular-nums">
-                {profile.streak}
-              </span>
-            </div>
-
-            <div
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--primary-soft)] border border-[var(--border)]"
-              title="XP acumulados"
-            >
-              <span className="text-sm leading-none" aria-hidden="true">
-                ⚡
-              </span>
-              <span className="font-bold text-[var(--text)] text-xs sm:text-sm tabular-nums">
-                {profile.totalXp}
-                <span className="hidden sm:inline"> XP</span>
-              </span>
-            </div>
-
-            {/* Selector de idioma */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* 1. Selector de idioma */}
             <div className="relative" ref={langMenuRef}>
               <button
                 type="button"
@@ -110,7 +73,7 @@ export default function TopBar({
                 aria-haspopup="menu"
                 aria-label={`Idioma actual: ${currentLang.fullLabel}. Cambiar idioma`}
                 title="Cambiar idioma"
-                className={`h-9 px-2.5 rounded-full flex items-center gap-1 border border-[var(--border)] bg-[var(--surface)] text-xs sm:text-sm font-bold text-[var(--text)] shadow-xs active:scale-95 transition-all cursor-pointer ${
+                className={`h-9 px-2.5 rounded-full flex items-center gap-1 pop-btn bg-[var(--surface)] text-xs sm:text-sm font-display font-bold text-[var(--text)] cursor-pointer ${
                   langMenuOpen ? 'ring-2 ring-[var(--primary)]' : ''
                 }`}
               >
@@ -122,7 +85,7 @@ export default function TopBar({
                 <div
                   role="menu"
                   aria-label="Seleccionar idioma"
-                  className="absolute right-0 mt-2 w-56 rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-2 shadow-xl animate-pop z-40"
+                  className="absolute left-1/2 -translate-x-1/2 mt-2 w-52 rounded-2xl bg-[var(--surface)] pop-card p-2 animate-pop z-40"
                 >
                   <div className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     Idioma de práctica
@@ -173,7 +136,7 @@ export default function TopBar({
               )}
             </div>
 
-            {/* Botón Tablero Familiar */}
+            {/* 2. Píldora combinada racha + XP (abre el Tablero Familiar) */}
             <button
               type="button"
               onClick={() => {
@@ -182,10 +145,43 @@ export default function TopBar({
                 onOpenFamilyBoard();
               }}
               aria-label="Abrir Tablero Familiar"
-              title="Tablero Familiar"
-              className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border)] bg-[var(--surface)] text-base shadow-xs hover:border-[var(--primary)] active:scale-95 transition-all cursor-pointer"
+              title="Abrir Tablero Familiar"
+              className="h-9 px-2.5 rounded-full flex items-center gap-1.5 pop-btn bg-[var(--primary-soft)] text-xs sm:text-sm font-display font-bold text-[var(--text)] tabular-nums cursor-pointer"
             >
-              <span aria-hidden="true">🏆</span>
+              <span className="inline-flex items-center gap-0.5">
+                <span aria-hidden="true">🔥</span>
+                <span>{profile.streak}</span>
+              </span>
+              <span className="opacity-45" aria-hidden="true">
+                ·
+              </span>
+              <span className="inline-flex items-center gap-0.5">
+                <span aria-hidden="true">⚡</span>
+                <span>{profile.totalXp}</span>
+              </span>
+            </button>
+
+            {/* 3. Avatar del perfil activo (abre modal de avatar, nombre, tema y cambio de perfil) */}
+            <button
+              type="button"
+              onClick={() => {
+                playTapSound();
+                setLangMenuOpen(false);
+                setSettingsOpen(true);
+              }}
+              aria-label={`Configurar perfil de ${profile.name}`}
+              title={`Perfil de ${profile.name} — Personalizar o cambiar`}
+              className="flex items-center gap-1.5 rounded-full sm:pr-2 py-0.5 hover:bg-[var(--bg)] active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              <Avatar
+                avatarId={profile.avatarId}
+                name={profile.name}
+                size="xs"
+                className="border-[var(--ink)]!"
+              />
+              <span className="hidden sm:inline font-display font-bold text-xs text-[var(--text)] truncate max-w-[72px]">
+                {profile.name}
+              </span>
             </button>
           </div>
         </div>

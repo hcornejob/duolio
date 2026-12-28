@@ -53,7 +53,7 @@ export default function ProfileSettingsModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-6 shadow-2xl animate-slide-up text-[var(--text)]"
+        className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[var(--surface)] pop-card p-5 sm:p-6 animate-slide-up text-[var(--text)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera del modal */}
@@ -80,7 +80,7 @@ export default function ProfileSettingsModal({
               onClose();
             }}
             aria-label="Cerrar configuración"
-            className="w-9 h-9 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] flex items-center justify-center font-bold active:scale-95 transition-all cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full bg-[var(--bg)] pop-btn text-[var(--text-muted)] hover:text-[var(--text)] flex items-center justify-center font-bold cursor-pointer shrink-0"
           >
             ✕
           </button>
@@ -107,7 +107,7 @@ export default function ProfileSettingsModal({
             />
             <button
               type="submit"
-              className="px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-text)] font-bold text-xs uppercase tracking-wider active:scale-95 transition-all cursor-pointer shrink-0"
+              className="pop-btn px-4 py-2.5 rounded-full bg-[var(--primary)] text-[var(--primary-text)] font-bold text-xs uppercase tracking-wider cursor-pointer shrink-0"
             >
               Guardar
             </button>
@@ -197,10 +197,10 @@ export default function ProfileSettingsModal({
                     playTapSound();
                     onUpdateProfile({ theme: theme.id });
                   }}
-                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border text-left transition-all active:scale-[0.98] cursor-pointer ${
+                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left pop-btn cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--primary-soft)] border-[var(--primary)] ring-2 ring-[var(--primary)]'
-                      : 'bg-[var(--bg)] border-[var(--border)] hover:border-[var(--primary)]'
+                      ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)]'
+                      : 'bg-[var(--bg)]'
                   }`}
                 >
                   <div className="min-w-0">
@@ -240,7 +240,7 @@ export default function ProfileSettingsModal({
               onClose();
               onSwitchProfile();
             }}
-            className="btn-primary-pill w-full py-3.5 font-bold text-sm uppercase tracking-wider cursor-pointer"
+            className="btn-primary-pill pop-btn w-full py-3.5 font-bold text-sm uppercase tracking-wider cursor-pointer"
           >
             Cambiar de perfil
           </button>
@@ -269,7 +269,7 @@ export default function ProfileSettingsModal({
                     playTapSound();
                     setConfirmReset(false);
                   }}
-                  className="flex-1 py-2 rounded-full bg-[var(--surface)] border border-[var(--border)] text-xs font-bold text-[var(--text)] cursor-pointer"
+                  className="flex-1 py-2 rounded-full bg-[var(--surface)] pop-btn text-xs font-bold text-[var(--text)] cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -281,7 +281,7 @@ export default function ProfileSettingsModal({
                     setConfirmReset(false);
                     onClose();
                   }}
-                  className="flex-1 py-2 rounded-full bg-[#F43F5E] text-white text-xs font-bold cursor-pointer"
+                  className="flex-1 py-2 rounded-full bg-[#F43F5E] text-white pop-btn text-xs font-bold cursor-pointer"
                 >
                   Sí, reiniciar
                 </button>

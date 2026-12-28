@@ -98,30 +98,24 @@ export default function MatchPairs({
 
   function getCardStyle({ isMatched, isSelected, isWrong }) {
     if (isMatched) {
-      return 'bg-[#10B981]/12 border border-[#10B981] text-[#10B981] opacity-75 cursor-default';
+      return 'bg-[#10B981] text-white opacity-80 pop-card cursor-default';
     }
     if (isWrong) {
-      return 'bg-[#F43F5E]/14 border border-[#F43F5E] ring-2 ring-[#F43F5E] text-[#F43F5E] animate-shake';
+      return 'bg-[#F43F5E] text-white pop-card animate-shake';
     }
     if (isSelected) {
-      return 'bg-[var(--primary-soft)] border border-[var(--primary)] ring-2 ring-[var(--primary)] text-[var(--text)]';
+      return 'pop-selected text-[var(--text)] font-display font-bold cursor-pointer';
     }
-    return 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--primary)] cursor-pointer';
+    return 'bg-[var(--surface)] text-[var(--text)] pop-btn cursor-pointer';
   }
 
   return (
     <div className="w-full">
-      <div className="mb-6">
-        <span className="inline-block text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full mb-2.5">
-          Une las parejas
+      <div className="flex items-center justify-between text-xs font-display font-bold text-[var(--text-muted)] mb-3 px-0.5">
+        <span>Toca una palabra de cada columna</span>
+        <span className="tabular-nums text-[var(--text)]">
+          {matchedPairs.size}/{exercise.pairs.length}
         </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text)] leading-snug">
-          {exercise.prompt}
-        </h2>
-        <p className="text-xs font-medium text-[var(--text-muted)] mt-1">
-          Toca una palabra de cada columna para emparejarlas ({matchedPairs.size}/
-          {exercise.pairs.length})
-        </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
@@ -136,10 +130,7 @@ export default function MatchPairs({
                 type="button"
                 disabled={disabled || isMatched}
                 onClick={() => handleLeftClick(item)}
-                style={
-                  isMatched ? undefined : { boxShadow: 'var(--card-shadow)' }
-                }
-                className={`px-3 py-3.5 rounded-2xl font-semibold text-sm sm:text-base text-center active:scale-95 transition-all disabled:active:scale-100 ${getCardStyle(
+                className={`px-3 py-3.5 rounded-2xl font-semibold text-sm sm:text-base text-center ${getCardStyle(
                   { isMatched, isSelected, isWrong }
                 )}`}
               >
@@ -160,10 +151,7 @@ export default function MatchPairs({
                 type="button"
                 disabled={disabled || isMatched}
                 onClick={() => handleRightClick(item)}
-                style={
-                  isMatched ? undefined : { boxShadow: 'var(--card-shadow)' }
-                }
-                className={`px-3 py-3.5 rounded-2xl font-semibold text-sm sm:text-base text-center active:scale-95 transition-all disabled:active:scale-100 ${getCardStyle(
+                className={`px-3 py-3.5 rounded-2xl font-semibold text-sm sm:text-base text-center ${getCardStyle(
                   { isMatched, isSelected, isWrong }
                 )}`}
               >

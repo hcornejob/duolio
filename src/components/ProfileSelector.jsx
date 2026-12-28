@@ -1,4 +1,5 @@
 import Avatar from './Avatar.jsx';
+import BrandLogo from './BrandLogo.jsx';
 import { THEMES } from '../utils/themes.js';
 import { hasPracticedToday } from '../utils/storage.js';
 import { playTapSound } from '../utils/sounds.js';
@@ -11,32 +12,26 @@ export default function ProfileSelector({
   onOpenFamilyBoard,
 }) {
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col max-w-lg mx-auto px-5 py-8">
-      {/* Cabecera de bienvenida */}
-      <header className="text-center mb-8 animate-pop">
-        <div
-          className="w-14 h-14 mx-auto rounded-full bg-[var(--primary)] text-[var(--primary-text)] flex items-center justify-center font-display font-bold text-2xl shadow-lg mb-3"
-          style={{ boxShadow: '0 10px 24px -6px var(--primary-shadow)' }}
-          aria-hidden="true"
-        >
-          D
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col justify-center max-w-lg mx-auto px-4 py-4">
+      {/* Cabecera compacta de bienvenida */}
+      <header className="text-center mb-5 animate-pop">
+        <div className="flex justify-center mb-1.5">
+          <BrandLogo size="lg" />
         </div>
-        <h1 className="font-display text-3xl font-bold text-[var(--text)] tracking-tight">
+        <h1 className="font-display text-2xl font-bold text-[var(--text)] tracking-tight leading-tight">
           ¿Quién practica hoy?
         </h1>
-        <p className="text-sm font-medium text-[var(--text-muted)] mt-1.5">
-          Elige tu perfil familiar en DuoLio para continuar
+        <p className="text-xs sm:text-sm font-medium text-[var(--text-muted)] mt-0.5">
+          Elige tu perfil familiar en DuoLío
         </p>
       </header>
 
-      {/* Grid de perfiles */}
-      <main className="flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-2 gap-3.5 mb-8">
-          {profiles.map((profile, idx) => {
+      {/* Lista vertical compacta de perfiles (cero scroll en móvil) */}
+      <main>
+        <div className="flex flex-col gap-2.5 mb-6">
+          {profiles.map((profile) => {
             const themeInfo = THEME_COLOR_MAP.get(profile.theme);
             const practicedToday = hasPracticedToday(profile);
-            const isLastOdd =
-              profiles.length % 2 === 1 && idx === profiles.length - 1;
 
             return (
               <button
@@ -46,49 +41,46 @@ export default function ProfileSelector({
                   playTapSound();
                   onSelectProfile(profile.id);
                 }}
-                style={{ boxShadow: 'var(--card-shadow)' }}
-                className={`relative rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-4 flex flex-col items-center text-center hover:border-[var(--primary)] active:scale-95 transition-all cursor-pointer ${
-                  isLastOdd ? 'col-span-2 max-w-[220px] w-full mx-auto' : ''
-                }`}
+                className="w-full rounded-2xl bg-[var(--surface)] pop-btn px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-[var(--primary-soft)] cursor-pointer"
               >
-                {/* Indicador sutil del tema del perfil */}
-                {themeInfo && (
-                  <span
-                    className="absolute top-3 right-3 w-3.5 h-3.5 rounded-full border border-black/15"
-                    style={{ backgroundColor: themeInfo.primary }}
-                    title={`Tema ${themeInfo.name}`}
-                  />
-                )}
-
-                {practicedToday && (
-                  <span
-                    className="absolute top-2.5 left-2.5 text-xs font-bold px-2 py-0.5 rounded-full bg-[#10B981]/15 text-[#10B981]"
-                    title="Ya practicó hoy"
-                  >
-                    ✓ Hoy
-                  </span>
-                )}
-
-                <div className="mt-1 mb-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <Avatar
                     avatarId={profile.avatarId}
                     name={profile.name}
-                    size="lg"
+                    size="sm"
+                    className="w-12! h-12! border-[var(--ink)]!"
                   />
+
+                  <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                    <span className="font-display text-base font-bold text-[var(--text)] leading-tight truncate">
+                      {profile.name}
+                    </span>
+                    {themeInfo && (
+                      <span
+                        className="w-2.5 h-2.5 rounded-full border border-[var(--ink)] shrink-0"
+                        style={{ backgroundColor: themeInfo.primary }}
+                        title={`Tema ${themeInfo.name}`}
+                      />
+                    )}
+                    {practicedToday && (
+                      <span
+                        className="text-[10px] font-display font-bold px-1.5 py-0.5 rounded-full bg-[#10B981] text-white border border-[var(--ink)] leading-none shrink-0"
+                        title="Ya practicó hoy"
+                      >
+                        ✓ Hoy
+                      </span>
+                    )}
+                  </div>
                 </div>
 
-                <span className="font-display text-lg font-bold text-[var(--text)] leading-tight">
-                  {profile.name}
-                </span>
-
-                <div className="mt-2 flex items-center gap-2 text-xs font-bold text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)]">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-xs font-display font-bold text-[var(--text)] tabular-nums">
                     <span aria-hidden="true">🔥</span>
-                    <span className="tabular-nums">{profile.streak}</span>
+                    <span>{profile.streak}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)]">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--bg)] border border-[var(--border)] text-xs font-display font-bold text-[var(--text)] tabular-nums">
                     <span aria-hidden="true">⚡</span>
-                    <span className="tabular-nums">{profile.totalXp}</span>
+                    <span>{profile.totalXp}</span>
                   </span>
                 </div>
               </button>
@@ -98,14 +90,14 @@ export default function ProfileSelector({
       </main>
 
       {/* Acceso directo al Tablero Familiar */}
-      <footer className="pt-2">
+      <footer className="pt-1">
         <button
           type="button"
           onClick={() => {
             playTapSound();
             onOpenFamilyBoard();
           }}
-          className="btn-primary-pill w-full py-4 font-bold text-base flex items-center justify-center gap-2 cursor-pointer"
+          className="btn-primary-pill pop-btn w-full py-3.5 font-display font-bold text-base uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
         >
           <span aria-hidden="true">🏆</span>
           <span>Tablero Familiar</span>

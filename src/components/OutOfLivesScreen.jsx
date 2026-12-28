@@ -18,7 +18,7 @@ export default function OutOfLivesScreen({
           <Mascot variant="encourage" size="lg" />
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F43F5E]/15 border border-[#F43F5E]/40 text-[#F43F5E] text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F43F5E] text-white pop-badge text-xs font-bold uppercase tracking-wider mb-3">
           💔 0 vidas restantes
         </div>
 
@@ -38,7 +38,7 @@ export default function OutOfLivesScreen({
             playTapSound();
             onRetry();
           }}
-          className="btn-primary-pill w-full py-4 font-bold text-base uppercase tracking-wider shadow-lg cursor-pointer"
+          className="btn-primary-pill pop-btn w-full py-4 font-bold text-base uppercase tracking-wider cursor-pointer"
         >
           Reintentar lección
         </button>
@@ -49,7 +49,7 @@ export default function OutOfLivesScreen({
             playTapSound();
             onBackToMap();
           }}
-          className="w-full py-3.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] font-bold text-sm uppercase tracking-wider shadow-sm active:scale-95 transition-all cursor-pointer"
+          className="pop-btn w-full py-3.5 rounded-full bg-[var(--surface)] text-[var(--text)] font-bold text-sm uppercase tracking-wider cursor-pointer"
         >
           Volver al mapa
         </button>

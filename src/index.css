@@ -5,14 +5,16 @@
    ========================================================================== */
 :root,
 html[data-theme="duolio"] {
-  --bg: #FAF6EE;
+  --bg: #FAF7F2;
   --surface: #FFFFFF;
-  --text: #2A211C;
-  --text-muted: #6E6259;
+  --text: #18181B;
+  --text-muted: #52525B;
   --border: #EAE0D0;
-  --primary: #F07B1E;
+  --primary: #FF6B2C;
   --primary-text: #FFFFFF;
-  --accent: #17B5C2;
+  --accent: #A3E635;
+  --ink: #18181B;
+  --shadow: #18181B;
   color-scheme: light;
 }
 
@@ -25,6 +27,8 @@ html[data-theme="rojinegro"] {
   --primary: #DC2626;
   --primary-text: #FFFFFF;
   --accent: #E4E4E7;
+  --ink: #3F3F46;
+  --shadow: #000000;
   color-scheme: dark;
 }
 
@@ -37,6 +41,8 @@ html[data-theme="amarillo_azul"] {
   --primary: #F5B800;
   --primary-text: #172554;
   --accent: #1D4ED8;
+  --ink: #172554;
+  --shadow: #172554;
   color-scheme: light;
 }
 
@@ -49,6 +55,8 @@ html[data-theme="morado_oscuro"] {
   --primary: #4C1D95;
   --primary-text: #FFFFFF;
   --accent: #27AA36;
+  --ink: #2E1065;
+  --shadow: #2E1065;
   color-scheme: light;
 }
 
@@ -61,6 +69,8 @@ html[data-theme="negro_morado"] {
   --primary: #8B5CF6;
   --primary-text: #FFFFFF;
   --accent: #C4B5FD;
+  --ink: #4C1D95;
+  --shadow: #000000;
   color-scheme: dark;
 }
 
@@ -73,6 +83,8 @@ html[data-theme="rosa"] {
   --primary: #E85D88;
   --primary-text: #FFFFFF;
   --accent: #38B2AC;
+  --ink: #3B1D2A;
+  --shadow: #3B1D2A;
   color-scheme: light;
 }
 
@@ -85,11 +97,15 @@ html[data-theme="oceano"] {
   --primary: #0284C7;
   --primary-text: #FFFFFF;
   --accent: #06B6D4;
+  --ink: #0F2940;
+  --shadow: #0F2940;
   color-scheme: light;
 }
 
 /* Tokens derivados y semánticos fijos */
 :root {
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --accent-text: #18181B;
   --success: #10B981;
   --error: #F43F5E;
   --primary-soft: color-mix(in srgb, var(--primary) 13%, var(--surface));
@@ -106,6 +122,10 @@ html[data-theme="oceano"] {
   --error-text: #9F1239;
   --error-highlight: #E11D48;
   --error-btn-border: #FB7185;
+}
+
+html[data-theme="amarillo_azul"] {
+  --accent-text: #FFFFFF;
 }
 
 html[data-theme="negro_morado"] {
@@ -153,34 +173,78 @@ html[data-theme="rojinegro"] {
   h2,
   h3,
   .font-display {
-    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-display);
   }
 }
 
 /* ==========================================================================
-   Soft Tactile UI & Animaciones
+   Editorial Pop UI & Animaciones
    ========================================================================== */
+.pop-card {
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--shadow);
+}
+
+.pop-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.14s ease;
+}
+
+.pop-btn:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.pop-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow);
+}
+
+.pop-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0px var(--shadow);
+}
+
+.pop-selected {
+  border: 3px solid var(--accent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--ink), 4px 4px 0px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+}
+
+.pop-selected:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 2px var(--ink), 2px 2px 0px var(--shadow);
+}
+
 .btn-primary-pill {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
   border-radius: 9999px;
   background-color: var(--primary);
   color: var(--primary-text);
-  box-shadow: 0 10px 24px -6px var(--primary-shadow);
-  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px var(--shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.14s ease;
 }
 
 .btn-primary-pill:hover:not(:disabled) {
-  filter: brightness(1.04);
+  filter: brightness(1.03);
 }
 
 .btn-primary-pill:active:not(:disabled) {
-  transform: scale(0.95);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--shadow);
 }
 
 .card-soft {
   border-radius: 1rem;
   background-color: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--shadow);
 }
 
 @keyframes pop {

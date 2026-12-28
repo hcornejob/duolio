@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Avatar from './Avatar.jsx';
+import BrandLogo from './BrandLogo.jsx';
 import { hasPracticedToday } from '../utils/storage.js';
 import { playTapSound } from '../utils/sounds.js';
 
@@ -11,6 +12,7 @@ export default function FamilyBoard({
   onUpdateWeeklyGoal,
   onBack,
   onSelectProfile,
+  onSwitchProfile,
 }) {
   const [editingGoal, setEditingGoal] = useState(false);
   const [goalInput, setGoalInput] = useState(String(familyData.weeklyGoal));
@@ -38,38 +40,46 @@ export default function FamilyBoard({
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col">
       {/* Barra superior del tablero */}
-      <header className="sticky top-0 z-20 bg-[var(--surface)]/92 backdrop-blur border-b border-[var(--border)]">
-        <div className="max-w-lg mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-20 bg-[var(--surface)]/95 backdrop-blur border-b-2 border-[var(--ink)]">
+        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              playTapSound();
+              (onSwitchProfile || onBack)();
+            }}
+            aria-label="Volver a selección de perfiles"
+            title="Volver a selección de perfiles"
+            className="cursor-pointer active:scale-95 transition-transform"
+          >
+            <BrandLogo size="sm" showIcon={false} />
+          </button>
+
           <button
             type="button"
             onClick={() => {
               playTapSound();
               onBack();
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--bg)] border border-[var(--border)] text-sm font-bold text-[var(--text)] active:scale-95 transition-all cursor-pointer"
+            className="pop-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg)] text-sm font-display font-bold text-[var(--text)] cursor-pointer shrink-0"
           >
             <span aria-hidden="true">←</span>
             <span>Volver</span>
           </button>
-
-          <h1 className="font-display text-lg font-bold text-[var(--text)] flex items-center gap-1.5">
-            <span aria-hidden="true">🏆</span>
-            <span>Tablero Familiar</span>
-          </h1>
-
-          <div className="w-16" aria-hidden="true" />
         </div>
       </header>
 
-      <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-6 pb-12 space-y-6">
+      <main className="flex-1 max-w-lg w-full mx-auto px-4 pt-5 pb-12 space-y-5">
+        <h1 className="font-display text-2xl font-extrabold text-[var(--text)] tracking-tight whitespace-nowrap flex items-center gap-2 px-0.5">
+          <span aria-hidden="true">🏆</span>
+          <span>Tablero Familiar</span>
+        </h1>
+
         {/* Tarjeta Meta Familiar Semanal */}
-        <section
-          className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 animate-pop"
-          style={{ boxShadow: 'var(--card-shadow)' }}
-        >
+        <section className="rounded-3xl bg-[var(--surface)] pop-card p-5 animate-pop">
           <div className="flex items-start justify-between gap-3 mb-3">
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full mb-2">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-[var(--text)] bg-[var(--accent-soft)] pop-badge px-3 py-1 rounded-full mb-2">
                 Meta Familiar Semanal
               </span>
               <div className="font-display text-2xl font-bold text-[var(--text)] tabular-nums">
@@ -89,7 +99,7 @@ export default function FamilyBoard({
                 setGoalInput(String(goal));
                 setEditingGoal((prev) => !prev);
               }}
-              className="px-3 py-1.5 rounded-full bg-[var(--bg)] border border-[var(--border)] text-xs font-bold text-[var(--text)] active:scale-95 transition-all cursor-pointer shrink-0"
+              className="pop-btn px-3 py-1.5 rounded-full bg-[var(--bg)] text-xs font-bold text-[var(--text)] cursor-pointer shrink-0"
             >
               {editingGoal ? 'Cerrar' : '✏️ Meta'}
             </button>
@@ -97,7 +107,7 @@ export default function FamilyBoard({
 
           {/* Barra de progreso */}
           <div
-            className="w-full h-4 rounded-full bg-[var(--border)] overflow-hidden"
+            className="w-full h-4 rounded-full bg-[var(--border)] border-2 border-[var(--ink)] overflow-hidden"
             role="progressbar"
             aria-valuenow={goalPercent}
             aria-valuemin={0}
@@ -137,7 +147,7 @@ export default function FamilyBoard({
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-text)] text-xs font-bold uppercase tracking-wider active:scale-95 transition-all cursor-pointer"
+                  className="pop-btn px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-text)] text-xs font-bold uppercase tracking-wider cursor-pointer"
                 >
                   Guardar
                 </button>
@@ -183,11 +193,8 @@ export default function FamilyBoard({
               return (
                 <div
                   key={profile.id}
-                  style={{ boxShadow: 'var(--card-shadow)' }}
-                  className={`rounded-2xl bg-[var(--surface)] border p-3.5 flex items-center gap-3 transition-all ${
-                    isCurrent
-                      ? 'border-[var(--primary)] ring-2 ring-[var(--primary)]/50'
-                      : 'border-[var(--border)]'
+                  className={`rounded-2xl bg-[var(--surface)] pop-card p-3.5 flex items-center gap-3 transition-all ${
+                    isCurrent ? 'ring-2 ring-[var(--primary)]' : ''
                   }`}
                 >
                   <div className="w-8 text-center font-display font-bold text-lg shrink-0">
@@ -217,7 +224,7 @@ export default function FamilyBoard({
                           {profile.name}
                         </span>
                         {isCurrent && (
-                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary)]">
+                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--text)] pop-badge">
                             Tú
                           </span>
                         )}
@@ -236,7 +243,7 @@ export default function FamilyBoard({
                   <span
                     className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${
                       practicedToday
-                        ? 'bg-[#10B981]/15 text-[#10B981]'
+                        ? 'bg-[#10B981] text-white pop-badge'
                         : 'bg-[var(--bg)] border border-[var(--border)] text-[var(--text-muted)]'
                     }`}
                   >

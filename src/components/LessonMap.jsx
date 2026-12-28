@@ -39,7 +39,7 @@ export default function LessonMap({
         />
 
         <main className="flex-1 max-w-lg w-full mx-auto px-4 py-12 flex flex-col items-center justify-center text-center">
-          <div className="w-full rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-8 shadow-sm">
+          <div className="w-full rounded-3xl bg-[var(--surface)] pop-card p-8">
             <div className="flex justify-center mb-3 animate-float">
               <Mascot variant="idle" size="md" />
             </div>
@@ -60,7 +60,7 @@ export default function LessonMap({
                   playTapSound();
                   onSelectLanguage('en');
                 }}
-                className="btn-primary-pill px-5 py-2.5 text-sm font-bold cursor-pointer"
+                className="btn-primary-pill pop-btn px-5 py-2.5 text-sm font-bold cursor-pointer"
               >
                 🇺🇸 Ir a Inglés
               </button>
@@ -70,7 +70,7 @@ export default function LessonMap({
                   playTapSound();
                   onSelectLanguage('pt');
                 }}
-                className="px-5 py-2.5 rounded-full bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] text-sm font-bold hover:border-[var(--primary)] active:scale-95 transition-all cursor-pointer"
+                className="pop-btn px-5 py-2.5 rounded-full bg-[var(--bg)] text-[var(--text)] text-sm font-bold cursor-pointer"
               >
                 🇧🇷 Ir a Portugués
               </button>
@@ -132,10 +132,10 @@ export default function LessonMap({
                       onSelectUnit(unitMeta.unit_id);
                     }
                   }}
-                  className={`min-w-0 px-3 py-2.5 rounded-2xl text-left transition-all active:scale-95 cursor-pointer ${
+                  className={`min-w-0 px-3 py-2.5 rounded-2xl text-left pop-btn cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--primary-soft)] border border-[var(--primary)] ring-2 ring-[var(--primary)] text-[var(--text)]'
-                      : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--text)]'
+                      ? 'bg-[var(--primary-soft)] ring-2 ring-[var(--primary)] text-[var(--text)]'
+                      : 'bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]'
                   }`}
                 >
                   <span className="block text-xs font-bold uppercase tracking-wider leading-tight">
@@ -151,11 +151,8 @@ export default function LessonMap({
         )}
 
         {/* Tarjeta cálida de cabecera de unidad */}
-        <section
-          className="rounded-3xl bg-[var(--primary)] text-[var(--primary-text)] p-5 shadow-lg mb-10 flex items-center justify-between gap-4"
-          style={{ boxShadow: '0 14px 30px -10px var(--primary-shadow)' }}
-        >
-          <div className="min-w-0">
+        <section className="rounded-3xl bg-[var(--primary)] text-[var(--primary-text)] pop-card p-5 mb-10 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
             <span className="inline-block text-xs font-bold uppercase tracking-wider bg-black/10 px-3 py-1 rounded-full mb-2">
               {courseUnits.length > 1
                 ? `Unidad ${activeUnitNumber} · ${completedCount} de ${unit.lessons.length} lecciones`
@@ -169,7 +166,11 @@ export default function LessonMap({
             </p>
           </div>
           <div className="shrink-0 animate-float">
-            <Mascot variant="idle" size="md" />
+            <Mascot
+              variant="idle"
+              size="lg"
+              className="w-28! h-28! sm:w-32! sm:h-32! -scale-x-100"
+            />
           </div>
         </section>
 
@@ -190,7 +191,7 @@ export default function LessonMap({
                 className={`relative flex flex-col items-center ${offsetClass}`}
               >
                 {isActive && (
-                  <div className="mb-2.5 px-3.5 py-1 rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-sm text-xs font-bold uppercase tracking-wider text-[var(--primary)] animate-bounce">
+                  <div className="mb-2.5 px-3.5 py-1 rounded-full bg-[var(--surface)] pop-badge text-xs font-bold uppercase tracking-wider text-[var(--primary)] animate-bounce">
                     Empezar
                   </div>
                 )}
@@ -209,16 +210,11 @@ export default function LessonMap({
                         ? 'Disponible para empezar'
                         : 'Bloqueada'
                   }`}
-                  style={
-                    isActive
-                      ? { boxShadow: '0 12px 26px -6px var(--primary-shadow)' }
-                      : undefined
-                  }
-                  className={`relative w-20 h-20 rounded-full flex items-center justify-center text-2xl font-display font-bold transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent)] ${
+                  className={`relative w-20 h-20 rounded-full flex items-center justify-center text-2xl font-display font-bold focus:outline-none focus-visible:ring-4 focus-visible:ring-[var(--accent)] ${
                     isCompleted
-                      ? 'bg-[#10B981] text-white ring-4 ring-[#10B981]/25 shadow-md hover:brightness-105 active:scale-95 cursor-pointer'
+                      ? 'bg-[#10B981] text-white pop-btn cursor-pointer'
                       : isActive
-                        ? 'bg-[var(--primary)] text-[var(--primary-text)] ring-8 ring-[var(--primary-soft)] shadow-lg hover:brightness-105 active:scale-95 cursor-pointer'
+                        ? 'bg-[var(--primary)] text-[var(--primary-text)] pop-btn cursor-pointer'
                         : 'bg-[var(--surface)] border-2 border-[var(--border)] text-[var(--text-muted)] opacity-60 cursor-not-allowed'
                   }`}
                 >

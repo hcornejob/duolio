@@ -23,7 +23,7 @@ export default function VictoryScreen({
           <Mascot variant="happy" size="lg" />
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#10B981]/15 text-[#10B981] text-xs font-bold uppercase tracking-wider mb-3">
+        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#10B981] text-white pop-badge text-xs font-bold uppercase tracking-wider mb-3">
           ✓ Meta cumplida
         </span>
 
@@ -35,9 +35,9 @@ export default function VictoryScreen({
           <span className="font-bold text-[var(--text)]">{lessonTitle}</span>
         </p>
 
-        {/* Tarjetas Soft Tactile de estadísticas */}
+        {/* Tarjetas Editorial Pop de estadísticas */}
         <div className="grid grid-cols-2 gap-3.5 w-full mt-8">
-          <div className="card-soft p-4 text-center">
+          <div className="rounded-2xl bg-[var(--surface)] pop-card p-4 text-center">
             <div className="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
               XP ganados
             </div>
@@ -51,8 +51,8 @@ export default function VictoryScreen({
             </div>
           </div>
 
-          <div className="card-soft p-4 text-center">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+          <div className="rounded-2xl bg-[var(--surface)] pop-card p-4 text-center">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Racha diaria
             </div>
             <div className="font-display text-2xl font-bold text-[var(--text)] mt-1">
@@ -71,7 +71,7 @@ export default function VictoryScreen({
           playTapSound();
           onContinue();
         }}
-        className="btn-primary-pill w-full py-4 font-bold text-base uppercase tracking-wider shadow-lg cursor-pointer"
+        className="btn-primary-pill pop-btn w-full py-4 font-bold text-base uppercase tracking-wider cursor-pointer"
       >
         Continuar
       </button>

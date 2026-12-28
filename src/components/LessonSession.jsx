@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import MultipleChoice from './exercises/MultipleChoice.jsx';
+import Mascot from './Mascot.jsx';
+import MultipleChoice, { AudioControls } from './exercises/MultipleChoice.jsx';
 import WordOrder from './exercises/WordOrder.jsx';
 import MatchPairs from './exercises/MatchPairs.jsx';
 import SpeakExercise from './exercises/SpeakExercise.jsx';
@@ -11,6 +12,12 @@ import {
 import { stopSpeaking } from '../utils/speech.js';
 
 const INITIAL_LIVES = 3;
+const EXERCISE_TYPE_LABELS = {
+  multiple_choice: 'Selección múltiple',
+  word_order: 'Ordena la frase',
+  match_pairs: 'Une las parejas',
+  speak: 'Pronunciación',
+};
 
 export default function LessonSession({
   lesson,
@@ -190,52 +197,87 @@ export default function LessonSession({
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] flex flex-col max-w-lg mx-auto">
-      {/* Barra superior: salir, progreso y 3 vidas */}
-      <header className="px-4 pt-4 pb-3 flex items-center gap-3">
-        <button
-          type="button"
-          onClick={handleExit}
-          aria-label="Salir de la lección"
-          className="w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:bg-[var(--surface)] hover:text-[var(--text)] font-bold text-lg active:scale-95 transition-all cursor-pointer"
-        >
-          ✕
-        </button>
+      {/* Barra superior: salir, progreso y contador */}
+      <header className="sticky top-0 z-20 bg-[var(--surface)] border-b-2 border-[var(--ink)]">
+        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleExit}
+            aria-label="Salir de la lección"
+            className="w-10 h-10 rounded-full bg-[var(--surface)] pop-btn flex items-center justify-center text-[var(--text)] font-display font-bold text-base cursor-pointer shrink-0"
+          >
+            ✕
+          </button>
 
-        <div
-          className="flex-1 h-3.5 bg-[var(--border)] rounded-full overflow-hidden"
-          role="progressbar"
-          aria-valuenow={progressPercent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
           <div
-            className="h-full bg-[var(--primary)] rounded-full transition-all duration-300 ease-out"
-            style={{ width: `${Math.max(8, progressPercent)}%` }}
-          />
-        </div>
+            className="flex-1 h-4 bg-[var(--bg)] border-2 border-[var(--ink)] rounded-full overflow-hidden"
+            role="progressbar"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div
+              className="h-full bg-[var(--accent)] rounded-full transition-all duration-300 ease-out"
+              style={{ width: `${Math.max(8, progressPercent)}%` }}
+            />
+          </div>
 
-        <div
-          className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--surface)] border border-[var(--border)] shadow-xs"
-          aria-label={`${lives} vidas restantes`}
-        >
-          {Array.from({ length: INITIAL_LIVES }).map((_, idx) => (
-            <span
-              key={`heart-${idx}`}
-              className={`text-base leading-none transition-transform duration-200 ${
-                idx < lives ? 'scale-100' : 'opacity-25 grayscale scale-90'
-              }`}
-            >
-              ❤️
-            </span>
-          ))}
+          <span className="font-display font-bold text-xs sm:text-sm text-[var(--text)] tabular-nums shrink-0">
+            {Math.min(currentIndex + 1, queue.length)} / {queue.length}
+          </span>
         </div>
       </header>
 
       {/* Área central del ejercicio */}
-      <main className="flex-1 px-5 pt-3 pb-40 flex flex-col">
+      <main className="flex-1 px-5 pt-5 pb-36 flex flex-col">
         {currentExercise?.isReview && (
-          <div className="mb-3 inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-soft)] border border-[var(--border)] text-[var(--text)] text-xs font-bold uppercase tracking-wider">
+          <div className="mb-3 inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--text)] pop-badge text-xs font-bold uppercase tracking-wider">
             🔁 Repaso de error anterior
+          </div>
+        )}
+
+        {currentExercise && (
+          <div className="flex items-start gap-3.5 mb-6">
+            <div className="shrink-0 pt-1">
+              <Mascot
+                variant={
+                  feedback?.status === 'correct'
+                    ? 'happy'
+                    : feedback?.status === 'wrong'
+                      ? 'encourage'
+                      : 'idle'
+                }
+                size="sm"
+              />
+            </div>
+
+            <div className="flex-1 min-w-0 rounded-2xl bg-[var(--surface)] pop-card p-4">
+              <span className="inline-block text-[11px] font-display font-bold uppercase tracking-wider text-[var(--text)] bg-[var(--accent-soft)] pop-badge px-2.5 py-0.5 rounded-full mb-2">
+                {EXERCISE_TYPE_LABELS[currentExercise.type] || 'Ejercicio'}
+              </span>
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--text)] leading-snug tracking-tight">
+                {currentExercise.prompt}
+              </h2>
+              {currentExercise.type === 'speak' && (
+                <>
+                  <p className="font-display text-xl sm:text-2xl font-bold text-[var(--primary)] mt-2 leading-snug">
+                    {currentExercise.audio_text}
+                  </p>
+                  {currentExercise.translation && (
+                    <p className="text-xs font-medium text-[var(--text-muted)] mt-1">
+                      {currentExercise.translation}
+                    </p>
+                  )}
+                </>
+              )}
+              {currentExercise.audio_text && (
+                <AudioControls
+                  audioText={currentExercise.audio_text}
+                  language={language}
+                  exerciseId={currentExercise.id}
+                />
+              )}
+            </div>
           </div>
         )}
 
@@ -293,16 +335,16 @@ export default function LessonSession({
         )}
       </main>
 
-      {/* Pie fijo: botón Comprobar o panel de feedback semántico */}
+      {/* Pie fijo: contador de vidas + botón Comprobar / panel de feedback */}
       <footer className="fixed bottom-0 inset-x-0 z-20">
         {feedback ? (
           <div
-            className="animate-slide-up border-t-2 shadow-2xl"
+            className="animate-slide-up border-t-2"
             style={
               feedback.status === 'correct'
                 ? {
                     backgroundColor: 'var(--success-bg)',
-                    borderColor: 'var(--success-border)',
+                    borderColor: 'var(--ink)',
                     color: 'var(--success-text)',
                   }
                 : {
@@ -312,17 +354,14 @@ export default function LessonSession({
                   }
             }
           >
-            <div className="max-w-lg mx-auto px-5 py-4 flex flex-col gap-3">
+            <div className="max-w-lg mx-auto px-4 py-4 flex flex-col gap-3">
               <div className="flex items-start gap-3">
                 <span
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-lg shrink-0 shadow-sm"
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-lg shrink-0 pop-badge"
                   style={
                     feedback.status === 'correct'
                       ? { backgroundColor: '#10B981' }
-                      : {
-                          backgroundColor: '#F43F5E',
-                          boxShadow: '0 0 0 2px var(--error-btn-border)',
-                        }
+                      : { backgroundColor: '#F43F5E' }
                   }
                 >
                   {feedback.status === 'correct' ? '✓' : '✕'}
@@ -364,49 +403,68 @@ export default function LessonSession({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleContinue}
-                style={
-                  feedback.status === 'correct'
-                    ? {
-                        backgroundColor: '#10B981',
-                        boxShadow: '0 10px 24px -6px rgba(16, 185, 129, 0.45)',
-                      }
-                    : {
-                        backgroundColor: '#F43F5E',
-                        borderColor: 'var(--error-btn-border)',
-                        boxShadow: '0 10px 24px -6px rgba(244, 63, 94, 0.42)',
-                      }
-                }
-                className={`w-full py-3.5 rounded-full text-white font-bold text-base uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer ${
-                  feedback.status === 'wrong' ? 'border-2' : ''
-                }`}
-              >
-                Continuar
-              </button>
+              <div className="flex items-center gap-3">
+                <div
+                  className="pop-badge bg-[var(--surface)] text-[var(--text)] px-3.5 py-3 rounded-full flex items-center gap-1.5 font-display font-bold text-sm tabular-nums shrink-0"
+                  aria-label={`${lives} de ${INITIAL_LIVES} vidas restantes`}
+                >
+                  <span aria-hidden="true">❤️</span>
+                  <span>
+                    {lives}/{INITIAL_LIVES}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleContinue}
+                  style={
+                    feedback.status === 'correct'
+                      ? { backgroundColor: '#10B981' }
+                      : { backgroundColor: '#F43F5E' }
+                  }
+                  className="flex-1 pop-btn py-3.5 rounded-full text-white font-display font-bold text-base uppercase tracking-wider cursor-pointer"
+                >
+                  Continuar →
+                </button>
+              </div>
             </div>
           </div>
         ) : (
-          currentExercise?.type !== 'match_pairs' &&
-          currentExercise?.type !== 'speak' && (
-            <div className="bg-[var(--bg)]/92 backdrop-blur border-t border-[var(--border)]">
-              <div className="max-w-lg mx-auto px-5 py-4">
+          <div className="bg-[var(--surface)] border-t-2 border-[var(--ink)]">
+            <div className="max-w-lg mx-auto px-4 py-3.5 flex items-center gap-3">
+              <div
+                className="pop-badge bg-[var(--surface)] text-[var(--text)] px-3.5 py-3 rounded-full flex items-center gap-1.5 font-display font-bold text-sm tabular-nums shrink-0"
+                aria-label={`${lives} de ${INITIAL_LIVES} vidas restantes`}
+              >
+                <span aria-hidden="true">❤️</span>
+                <span>
+                  {lives}/{INITIAL_LIVES}
+                </span>
+              </div>
+
+              {currentExercise?.type !== 'match_pairs' &&
+              currentExercise?.type !== 'speak' ? (
                 <button
                   type="button"
                   disabled={!canCheck}
                   onClick={handleCheck}
                   className={
                     canCheck
-                      ? 'btn-primary-pill w-full py-4 font-bold text-base uppercase tracking-wider shadow-lg cursor-pointer'
-                      : 'w-full py-4 rounded-full bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] opacity-60 font-bold text-base uppercase tracking-wider cursor-not-allowed'
+                      ? 'flex-1 btn-primary-pill pop-btn py-3.5 font-display font-bold text-base uppercase tracking-wider cursor-pointer'
+                      : 'flex-1 py-3.5 rounded-full bg-[var(--bg)] border-2 border-[var(--border)] text-[var(--text-muted)] opacity-60 font-display font-bold text-base uppercase tracking-wider cursor-not-allowed'
                   }
                 >
-                  Comprobar
+                  Comprobar →
                 </button>
-              </div>
+              ) : (
+                <span className="flex-1 text-right text-xs font-display font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  {currentExercise?.type === 'match_pairs'
+                    ? 'Empareja todas las fichas'
+                    : 'Habla por el micrófono'}
+                </span>
+              )}
             </div>
-          )
+          </div>
         )}
       </footer>
     </div>

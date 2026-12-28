@@ -6,10 +6,10 @@ export const THEMES = [
     id: 'duolio',
     name: 'DuoLio (Base)',
     mode: 'Claro',
-    bg: '#FAF6EE',
+    bg: '#FAF7F2',
     surface: '#FFFFFF',
-    primary: '#F07B1E',
-    accent: '#17B5C2',
+    primary: '#FF6B2C',
+    accent: '#A3E635',
   },
   {
     id: 'rojinegro',

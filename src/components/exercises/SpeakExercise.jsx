@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { AudioControls } from './MultipleChoice.jsx';
 import { stopSpeaking } from '../../utils/speech.js';
 import { playTapSound } from '../../utils/sounds.js';
 import { evaluatePronunciation } from '../../utils/pronunciation.js';
@@ -261,35 +260,6 @@ export default function SpeakExercise({
 
   return (
     <div className="w-full flex flex-col">
-      <div className="mb-5">
-        <span className="inline-block text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent-soft)] px-3 py-1 rounded-full mb-2.5">
-          Pronunciación
-        </span>
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text)] leading-snug">
-          {exercise.prompt}
-        </h2>
-      </div>
-
-      {/* Tarjeta de frase objetivo */}
-      <div
-        className="rounded-3xl bg-[var(--surface)] border border-[var(--border)] p-5 mb-6"
-        style={{ boxShadow: 'var(--card-shadow)' }}
-      >
-        <p className="font-display text-2xl sm:text-3xl font-bold text-[var(--text)] leading-snug">
-          {exercise.audio_text}
-        </p>
-        {exercise.translation && (
-          <p className="text-sm font-medium text-[var(--text-muted)] mt-2">
-            {exercise.translation}
-          </p>
-        )}
-        <AudioControls
-          audioText={exercise.audio_text}
-          language={language}
-          exerciseId={exercise.id}
-        />
-      </div>
-
       {/* Botón táctil de micrófono */}
       <div className="flex flex-col items-center justify-center py-4 gap-3">
         <div className="relative flex items-center justify-center">
@@ -307,13 +277,10 @@ export default function SpeakExercise({
               isRecording ? 'Detener grabación' : 'Empezar a grabar voz'
             }
             style={{
-              boxShadow: isRecording
-                ? '0 14px 32px -6px rgba(244, 63, 94, 0.45)'
-                : '0 14px 28px -8px var(--primary-shadow)',
               backgroundColor: isRecording ? '#F43F5E' : 'var(--primary)',
               color: isRecording ? '#FFFFFF' : 'var(--primary-text)',
             }}
-            className={`relative z-10 w-24 h-24 rounded-full flex items-center justify-center text-4xl active:scale-95 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+            className={`relative z-10 w-24 h-24 rounded-full pop-btn flex items-center justify-center text-4xl cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
               isEvaluating ? 'animate-pulse' : ''
             }`}
           >
@@ -342,8 +309,7 @@ export default function SpeakExercise({
       {errorMessage && (
         <div
           role="alert"
-          className="mt-3 rounded-2xl bg-[var(--surface)] border border-[var(--border)] px-4 py-3 text-sm font-medium text-[var(--text)] text-center animate-pop"
-          style={{ boxShadow: 'var(--card-shadow)' }}
+          className="mt-3 rounded-2xl bg-[var(--surface)] pop-card px-4 py-3 text-sm font-medium text-[var(--text)] text-center animate-pop"
         >
           {errorMessage}
         </div>
@@ -356,7 +322,7 @@ export default function SpeakExercise({
             type="button"
             disabled={isEvaluating}
             onClick={handleSkip}
-            className="px-5 py-2.5 rounded-full bg-[var(--surface)] border border-[var(--border)] text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--primary)] active:scale-95 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2.5 rounded-full bg-[var(--surface)] pop-btn text-sm font-bold text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             No puedo hablar ahora
           </button>
