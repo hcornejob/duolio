@@ -48,12 +48,12 @@
 
 ---
 
-## 5. PWA, Build, Releases y Rollback
-
+## 5. PWA, Build, Git, Releases y Rollback
 * **Service Worker (`public/sw.js`):**
   * `vite.config.js` inyecta la versión de caché (`duolio-{version}-{timestamp}`) en cada build.
   * Cachear `.mp3` bajo `/assets/audio/` en *cache-first* únicamente si la respuesta es HTTP `200` (ignorar `206 Partial Content`).
   * Cambios en `public/manifest.webmanifest` requieren reinstalar la PWA en Android para refrescar el WebAPK.
 * **Verificación obligatoria:** Ejecutar `npm run build` y confirmar cero errores antes de cerrar cualquier slice.
-* **SemVer y Releases:** Subir versión en `package.json` y `package-lock.json` → push a `main` → validar en vivo → crear tag anotado y GitHub Release (`v1.0.0-beta.N`, `v1.0.0`, etc.).
-* **Rollback:** En frontend usar siempre `git revert` + `git push` (nunca `git reset --hard` ni `git push --force`). En Edge Functions redesplegar la versión anterior.
+* **Control de Git (Regla estricta):** Prohibido ejecutar `git commit`, `git push`, `git tag` ni `git revert` con `agy`. Todos los commits y pushes los ejecuta directamente el humano (con apoyo opcional para redactar el mensaje del commit).
+* **SemVer y Releases:** Subir versión en `package.json` y `package-lock.json` → commit y push a `main` (humano) → validar en vivo → crear tag anotado y GitHub Release (`v1.0.0-beta.N`, `v1.0.0`, etc.).
+* **Rollback:** En frontend usar siempre `git revert` + `git push` ejecutados por el humano (nunca `git reset --hard` ni `git push --force`). En Edge Functions redesplegar la versión anterior.
