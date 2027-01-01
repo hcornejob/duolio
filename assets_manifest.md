@@ -1,67 +1,82 @@
-### Inventario de Assets — DuoLio
+# Assets Manifest — DuoLío
 
-#### 1. Mascota de DuoLio (Lio)
-Guardar los archivos en `public/assets/mascots/` en formato PNG con fondo transparente (512x512 px):
-1. `mascot_idle.png` — Lio en pose neutral y amigable (pantalla de inicio). Emoji respaldo: 🐱
-2. `mascot_happy.png` — Lio saltando y celebrando (pantalla de victoria y acierto). Emoji respaldo: 🎉
-3. `mascot_encourage.png` — Lio dando ánimo con expresión empática (cuando se pierden las vidas). Emoji respaldo: 💪
+**Rol del documento:** Inventario técnico y convenciones de medios (Capa 3). Documento publicable en el repositorio. Define rutas, formatos y reglas de reproducción de imágenes, íconos y audios vigentes en `v1.0.0-beta.1`.
 
-Si algún archivo PNG no existe en `public/assets/mascots/`, el componente `Mascot.jsx` muestra automáticamente el emoji de respaldo correspondiente sin renderizar íconos de imagen rota.
+---
 
-#### 2. Favicon e Ícono PWA
-* `public/icon.svg` — Ícono vectorial de **Lio** (gatito naranja simpático con nariz coral y pecas sobre fondo turquesa `#17B5C2` con esquinas redondeadas), referenciado desde `index.html` y `public/manifest.webmanifest`.
+## 1. Reglas Generales de Rutas y Caché
 
-#### 3. Audios de Pronunciación (`/public/assets/audio/`)
-Guardar en `public/assets/audio/` en formato `.mp3`:
-* **Ejercicios individuales (`multiple_choice`, `word_order`):** nombrados con el `id` del ejercicio (por ejemplo `e1.mp3`, `pt_e1.mp3`, `fr_e1.mp3`).
-* **Ejercicios de emparejamiento (`match_pairs`):** un archivo por cada par siguiendo la convención `<exerciseId>_p<indice>.mp3` (con índice empezando en `0`, según el orden del arreglo `pairs` en el JSON).
-  * Ejemplos:
-    * `e3` → `e3_p0.mp3` (*Hello*), `e3_p1.mp3` (*Goodbye*), `e3_p2.mp3` (*Please*), `e3_p3.mp3` (*Thanks*)
-    * `pt_e6` → `pt_e6_p0.mp3` (*Gato*), `pt_e6_p1.mp3` (*Cachorro*), `pt_e6_p2.mp3` (*Água*), `pt_e6_p3.mp3` (*Família*)
-* Generados automáticamente a partir de los JSON de unidades (`en-US-JennyNeural`, `pt-BR-FranciscaNeural`, `fr-FR-DeniseNeural`) ejecutando `python generar_audios.py` (con `edge-tts`).
-* En ejecución, `src/utils/speech.js` reproduce primero `/assets/audio/{id}.mp3` (o `/assets/audio/{exercise.id}_p{indice}.mp3` en `match_pairs`, con `playbackRate = 0.72` para modo lento) y utiliza Web Speech API como respaldo automático si el archivo no existe.
+* **Base path obligatorio:** Todo asset en `public/` debe resolverse con `import.meta.env.BASE_URL` (o `%BASE_URL%`) para compatibilidad con GitHub Pages (`/duolio/`). Nunca usar `/` inicial fijo.
+* **Caché PWA (`public/sw.js`):** Los archivos `.mp3` bajo `/assets/audio/` (`lessons/`, `lio/`, `sfx/`) operan en estrategia *cache-first* almacenando únicamente respuestas HTTP `200` (evita errores con `206 Partial Content`).
 
-#### 4. Avatares Familiares y Mascotas (`/public/assets/avatars/`) — Completados
-Formato PNG 512x512 px (estilo busto/retrato ilustrado consistente con Lio). El sufijo `_base` deja lista la estructura para futuras variantes con accesorios (`_gorra`, `_lentes`, etc.).
+---
 
-##### Familia
-1. `avatar_hugo_base.png` — Hugo (respaldo: 🧔)
-2. `avatar_kiara_base.png` — Kiara (respaldo: 👩)
-3. `avatar_mathi_base.png` — Mathi (respaldo: ⚽)
-4. `avatar_teo_base.png` — Teo (respaldo: 🥝)
-5. `avatar_noe_base.png` — Noe (respaldo: 🐼)
+## 2. Mascota (`public/assets/mascots/`)
 
-##### Mascotas
-6. `avatar_alfi_base.png` — Alfi (respaldo: 🐕)
-7. `avatar_max_base.png` — Max (respaldo: 🐾)
-8. `avatar_yaki_base.png` — Yaki (respaldo: 🐩)
-9. `avatar_roxy_base.png` — Roxy (respaldo: 🐶)
-10. `avatar_lio_base.png` — Lio (respaldo: 🐱 — puede reutilizar el rostro de `mascot_idle.png`)
+Estilo vectorial minimalista de contorno negro monolínea grueso (compatible con `2px solid var(--ink)`), colores planos y fondo transparente (`512×512 px`, PNG RGBA).
 
-#### 5. Voz y Animaciones de Lio (`/public/assets/audio/lio/`)
-Separación de audio: los ejercicios usan voces humanas naturales; Lio usa una voz aguda/caricaturesca generada con `edge-tts` (`pitch="+35Hz"`, `rate="+8%"`) únicamente para reacciones y compañía.
+| Archivo | Uso / Estado | Estado en código |
+| --- | --- | --- |
+| `mascot_idle.png` | Pose estándar de cuerpo completo (mapa y pantalla de inicio) | Activo |
+| `mascot_happy.png` | Celebración / victoria de lección | Activo |
+| `mascot_encourage.png` | Ánimo tras respuesta incorrecta | Activo |
+| `mascot_face.png` | Rostro expresivo para contenedores compactos y base de íconos PWA | Activo (íconos/avatar; pendiente en `Mascot.jsx` → `S6-C`) |
+| `mascot_correct.png` | Pose de acierto rápido por ejercicio | Pendiente de crear e integrar en `Mascot.jsx` (`S6-C`) |
 
-##### Estados de animación CSS (Nivel 1 — sobre PNGs actuales)
-* `idle`: flotación / respiración suave en bucle.
-* `correct`: salto con rebote elástico + destello.
-* `encourage`: inclinación / sacudida suave de ánimo tras error.
-* `celebrate`: salto repetido + confeti al completar lección o subir racha.
+---
 
-##### Banco de voz inicial (16 archivos `.mp3` — 4 momentos × 4 idiomas)
-Convención de nombres: `lio_{momento}_{idioma}.mp3` (`es`, `en`, `pt`, `fr`).
+## 3. Íconos PWA (`public/`)
 
-| Momento | Español (`es`) | Inglés (`en`) | Portugués (`pt`) | Francés (`fr`) |
-| :--- | :--- | :--- | :--- | :--- |
-| **greet** (Saludo) | `lio_greet_es.mp3` — *"¡Miau! ¡Hola, a practicar!"* | `lio_greet_en.mp3` — *"Meow! Ready to play?"* | `lio_greet_pt.mp3` — *"Miau! Vamos praticar?"* | `lio_greet_fr.mp3` — *"Miaou ! On y va ?"* |
-| **correct** (Acierto) | `lio_correct_es.mp3` — *"¡Purr-fecto!"* | `lio_correct_en.mp3` — *"Purr-fect! Great job!"* | `lio_correct_pt.mp3` — *"Muito bem!"* | `lio_correct_fr.mp3` — *"Très bien !"* |
-| **encourage** (Ánimo) | `lio_encourage_es.mp3` — *"¡Casi! Inténtalo otra vez."* | `lio_encourage_en.mp3` — *"Almost! Try again!"* | `lio_encourage_pt.mp3` — *"Quase lá! Tenta de novo."* | `lio_encourage_fr.mp3` — *"Presque ! Essaie encore."* |
-| **celebrate** (Fin/Racha) | `lio_celebrate_es.mp3` — *"¡Miau! ¡Lección completada!"* | `lio_celebrate_en.mp3` — *"Woohoo! You did it!"* | `lio_celebrate_pt.mp3` — *"Incrível! Você conseguiu!"* | `lio_celebrate_fr.mp3` — *"Bravo ! Mission réussie !"* |
+Generados en PNG a partir de `mascot_face.png` sobre fondo blanco sólido (`#FFFFFF`) con ~15 % de margen para compatibilidad completa en iOS y Android (`icon.svg` permanece como respaldo vectorial en `index.html`).
 
-#### 6. Efectos de Sonido / SFX (`/public/assets/audio/sfx/`)
-Clips ligeros en `.mp3` (< 30 KB cada uno) con botón de silencio independiente en `TopBar.jsx` (sin silenciar la pronunciación de las lecciones):
-1. `sfx_tap.mp3` — Toque de ficha o botón ("pop" suave).
-2. `sfx_correct.mp3` — Acierto (campanilla brillante ascendente).
-3. `sfx_wrong.mp3` — Error (tono grave corto y suave).
-4. `sfx_combo.mp3` — 3 aciertos seguidos (destello/acorde rápido).
-5. `sfx_complete.mp3` — Fin de lección / Rescate de racha (fanfarria alegre con trompetas, 2–3 s).
-6. `sfx_fail.mp3` — Sin vidas (tono descendente cómico suave).
+* `public/apple-touch-icon.png` — `180×180 px` (iOS Safari).
+* `public/icon-192.png` — `192×192 px` (`any`).
+* `public/icon-512.png` — `512×512 px` (`any` y `maskable`).
+* `public/icon.svg` — Respaldo vectorial enlazado en `index.html`.
+
+---
+
+## 4. Avatares (`public/assets/avatars/`)
+
+* **Inventario:** 10 archivos PNG RGBA optimizados (peso total reducido de `13.08 MB` a `2.00 MB`, máximo `512×512 px`):
+  * **5 avatares humanos:** exclusivos de cada perfil en `ProfileSettingsModal.jsx` (un perfil no puede seleccionar el rostro de otro).
+  * **5 avatares de mascotas compartidas:** seleccionables por cualquier perfil (incluye `avatar_lio_base.png`, derivado de `mascot_face.png`).
+
+---
+
+## 5. Audio (`public/assets/audio/`)
+
+### 5.1. Audios de Lecciones (`public/assets/audio/lessons/`)
+
+* **Generación:** Pre-generados con `generar_audios.py` usando `edge-tts` dentro del entorno virtual Python (`.venv`).
+* **Voces oficiales:**
+  * Inglés (`en-US`): `en-US-JennyNeural`
+  * Portugués (`pt-BR`): `pt-BR-FranciscaNeural`
+  * Francés (`fr-FR`): `fr-FR-DeniseNeural`
+* **Convención de nombres:**
+  * Ejercicios individuales (`multiple_choice`, `word_order`, `speak`): `{id}.mp3`
+  * Pares (`match_pairs`): `{exerciseId}_p{indice}.mp3` (índice base `0`; impide reordenar `pairs` en el JSON de la unidad sin regenerar audios, aunque el componente sí mezcla visualmente las columnas en runtime).
+* **Reproducción (`src/utils/speech.js`):** Velocidad normal (`1.0x`) y lenta (`0.72x`), con degradación automática a Web Speech API si falta un `.mp3`. **Nunca se silencia** con el botón de mute.
+
+### 5.2. Voz de la Mascota (`public/assets/audio/lio/`)
+
+* **Origen:** 28 clips `.mp3` generados con ElevenLabs (voz masculina joven, relajada y cercana).
+* **Convención:** `{idioma}_{momento}.mp3`
+  * **Idiomas (4):** `es`, `en`, `pt`, `fr`
+  * **Momentos (7):** `greet`, `correct_1`, `correct_2`, `correct_3`, `encourage_1`, `encourage_2`, `celebrate`
+* **Reglas de reproducción (`src/utils/soundEffects.js`):**
+  * `greet`: en `es` si `XP = 0`; 50/50 (`es` / curso) con progreso; siempre en el idioma nuevo al cambiar de curso en `TopBar.jsx`.
+  * Resto de clips: 70 % idioma del curso / 30 % `es`; aciertos dosificados (~40 %) sin repetir consecutivamente.
+  * Anti-solapamiento: `stopLioVoice()` corta el clip al pulsar *Continuar*, salir de la lección o reproducir un audio de ejercicio.
+
+### 5.3. Efectos de Sonido (`public/assets/audio/sfx/`)
+
+6 clips `.mp3` ligeros controlados desde `src/utils/soundEffects.js`:
+
+* **Sintetizados en Python:** `sfx_tap.mp3`, `sfx_correct.mp3`, `sfx_wrong.mp3`, `sfx_combo.mp3`, `sfx_fail.mp3`.
+* **Externo (fanfarria de victoria):** `sfx_complete.mp3`.
+
+### 5.4. Contrato de Silencio y Micrófono
+
+* El botón de silencio (`TopBar.jsx` y `LessonSession.jsx`, sincronizados vía `localStorage`) apaga únicamente `lio/` + `sfx/`.
+* Ningún clip de `lio/` ni `sfx/` puede dispararse mientras el micrófono esté grabando en `SpeakExercise.jsx`.

@@ -1,42 +1,72 @@
-# PRD — DuoLio (v1.0)
+# PRD — DuoLío (v1.0.0-beta.1)
 
-## 1. Objetivo
-Construir **DuoLio**, una Aplicación Web Progresiva (PWA) cálida, táctil y ligera para practicar idiomas básicos (Inglés `en-US` y Portugués `pt-BR`, nivel Pre-A1), sin registro ni base de datos externa.
+**Rol del documento:** Especificación funcional del producto vigente (Capa 2). Documento técnico publicable en el repositorio; describe qué hace la aplicación hoy, su arquitectura y sus límites de alcance.
 
-## 2. Alcance actual
-* **Incluido:**
-  * Soporte multi-idioma (`en-US` desde `unidad_01_en.json` y `pt-BR` desde `unidad_01_pt.json`) con selector en la barra superior y persistencia del idioma elegido en `localStorage` (`duolio_language_v1`).
-  * Mapa de lecciones con 3 tipos de ejercicios interactivos (`multiple_choice`, `word_order`, `match_pairs`), barra de progreso, 3 vidas por lección y cola de repaso para respuestas falladas al final de la lección.
-  * Pronunciación híbrida: reproducción prioritaria de audios `.mp3` naturales pre-generados con `edge-tts` en `public/assets/audio/{id}.mp3` (velocidad normal `1.0` y lenta `0.72`), con respaldo automático usando Web Speech API según el campo `language` de la unidad activa.
-  * Efectos de sonido sintetizados con Web Audio API (sin dependencias externas), preparados para migrar a clips `.mp3` de SFX.
-  * Sistema visual **Soft Tactile UI** (`DESIGN_SYSTEM.md`) con tipografías Fredoka y Plus Jakarta Sans, 7 temas oficiales (`duolio`, `rojinegro`, `amarillo_azul`, `morado_oscuro`, `negro_morado`, `rosa`, `oceano`), selector de paleta en vivo y persistencia por perfil.
-  * Favicon e ícono PWA personalizado de **Lio** (`public/icon.svg`, gatito naranja con nariz pecosa sobre fondo turquesa `#17B5C2`).
-  * Perfiles familiares y Tablero Familiar con persistencia local multi-perfil (`duolio_family_v1`), avance de lecciones independiente por idioma, XP acumulado, racha diaria y botón discreto **"Reiniciar progreso"** con confirmación.
-* **Excluido (para fases futuras):** Login con contraseña, base de datos en la nube (Supabase/Firebase), práctica de pronunciación por micrófono con IA, ligas públicas y tienda de recompensas.
+---
 
-## 3. Pantallas principales
-1. **Inicio (Mapa de Unidad):**
-   * Barra superior (`TopBar`): marca **DuoLio**, avatar del perfil activo (abre configuración de perfil/tema/cambio de usuario), acceso al Tablero Familiar (🏆), racha diaria (🔥), XP acumulado (⚡) y selector de idioma (🇺🇸 EN / 🇧🇷 PT).
-   * Cabecera de unidad con mascota y camino vertical de medallones circulares cargados dinámicamente desde `unidad_01_en.json` o `unidad_01_pt.json`: completadas en verde (✓), siguiente disponible activa con pulso suave (★) y posteriores bloqueadas (🔒).
-2. **Pantalla de Ejercicio:**
-   * Barra superior: botón salir (✕), barra de progreso horizontal y contador de vidas (3 corazones).
-   * Área central: pregunta, botones de pronunciación normal y lenta (`.mp3` o Web Speech API) y zona interactiva según el `type` del ejercicio.
-   * Botón inferior fijo en píldora: **"Comprobar"**.
-   * Panel inferior de feedback con colores semánticos fijos: verde esmeralda (`#10B981`) si acierta y coral alerta (`#F43F5E`) si falla (mostrando la respuesta correcta, restando 1 corazón y agregando el ejercicio a la cola de repaso; en `rojinegro` con contraste ámbar/coral diferenciado del primario).
-   * Si pierde los 3 corazones, muestra la pantalla de **"Sin vidas"** con opción de reintentar la lección o volver al mapa.
-3. **Pantalla de Victoria:**
-   * Muestra mascota celebrando, XP ganados (+10 XP por lección completada + 5 XP bono sin errores), actualización de racha diaria y botón **"Continuar"** para volver al mapa.
+## 1. Resumen y Propósito
 
-## 4. Requisitos técnicos
-* Stack: Vite + React + Tailwind CSS v4 + Service Worker (`public/sw.js`, estrategia *network-first* para `.json` y *cache-first* para `.mp3` en `/assets/audio/`).
-* Diseño responsive *mobile-first* adaptado a los 7 temas mediante variables CSS en `html[data-theme="..."]`.
-* Los datos de las unidades se leen dinámicamente desde `unidad_01_en.json` y `unidad_01_pt.json`, validados contra `schema.json`.
-* Si no existen imágenes en `public/assets/mascots/` o `public/assets/avatars/`, se muestran emojis de respaldo automáticamente sin íconos de imagen rota.
+**DuoLío** es una Aplicación Web Progresiva (PWA) ligera y *mobile-first* para el aprendizaje de idiomas (Inglés `en-US`, Portugués `pt-BR` y Francés `fr-FR`). Nació como un proyecto educativo familiar enfocado en contenido personalizado, acceso sin fricción (estilo perfiles sin contraseña) y sincronización ligera entre dispositivos.
 
-## 5. Perfiles Familiares y Tablero Familiar
-* **Pantalla de Selección de Perfil (estilo Netflix):** Al abrir DuoLio, se muestran las tarjetas de los 5 perfiles familiares precargados (Hugo, Kiara, Mathi, Teo y Noe), cada uno con su avatar y su tema de color propio. Al seleccionar un perfil, toda la interfaz adopta automáticamente su tema y carga su progreso independiente (XP, racha diaria y lecciones completadas por idioma).
-* **Personalización por perfil:** Desde la barra superior (tocando su avatar), cada usuario puede cambiar su **avatar** (entre los 10 disponibles: los 5 integrantes, Alfi, Max, Yaki, Roxy y Lio), su **tema de color** (los 7 temas de `DESIGN_SYSTEM.md`) y su **nombre visible**.
-* **Tablero Familiar:** Accesible desde la pantalla de selección de perfil y desde un ícono de trofeo/familia en `TopBar.jsx`. Muestra:
-  * Lista de los 5 perfiles ordenados por XP (o racha), con su avatar, días de racha (🔥), XP acumulados (⚡) y un indicador de si ya completaron al menos 1 lección hoy (✅ / ⏳).
-  * **Meta Familiar Semanal:** Barra de progreso compartida que suma los XP de toda la familia en la semana (meta configurable, por defecto 250 XP) para celebrar recompensas en casa.
-* **Almacenamiento (Fase actual):** Persistencia multi-perfil en `localStorage` (`duolio_family_v1`), estructurada como un arreglo de objetos `profiles[]` listo para migrar en el futuro a Supabase/Firebase cuando se use en dispositivos separados.
+---
+
+## 2. Arquitectura y Stack Técnico
+
+* **Frontend:** React + Vite, desplegado como PWA estática en GitHub Pages (`/duolio/`) vía GitHub Actions.
+* **Persistencia dual:** Supabase (tablas `profiles` y `family_settings` con RLS) para sincronización en la nube + `localStorage` como respaldo local instantáneo.
+* **Evaluación de pronunciación (IA):** Supabase Edge Function (`evaluate-pronunciation`, sin JWT) conectada a Gemini API (`gemini-3.5-flash-lite`).
+* **Contenido desacoplado:** Catálogo en `public/data/courses.json` y unidades independientes en `public/data/units/*.json`, validadas contra `schema.json`.
+* **Audio:** Audios de ejercicios pre-generados con `edge-tts` (respaldo automático con Web Speech API), clips de voz de la mascota y efectos de sonido en `.mp3`.
+
+---
+
+## 3. Alcance Funcional Actual
+
+### 3.1. Cursos y Motor de Lecciones
+
+* **Multi-idioma y multi-unidad:** Selector de idioma en `TopBar` con persistencia por perfil (`en-US`, `pt-BR`, `fr-FR`). Bloque 1 activo con 9 unidades, 36 lecciones y 168 ejercicios.
+* **Mapa de progreso (`LessonMap`):** Visualización por unidad con autoscroll suave al nodo activo (`★`) y acceso directo desde la etiqueta `EMPEZAR`.
+* **4 tipos de ejercicio:**
+  * `multiple_choice` (opción múltiple, con mezcla Fisher-Yates).
+  * `word_order` (ordenar palabras, con mezcla Fisher-Yates).
+  * `match_pairs` (emparejar pares con audio individual por índice).
+  * `speak` (grabación por micrófono evaluada con IA + botón obligatorio *"No puedo hablar ahora"* para saltar sin penalización).
+* **Mecánica de sesión (`LessonSession`):** Barra de progreso, traducciones de apoyo (`translation`), 3 vidas por lección y cola de repaso al final para ejercicios fallados.
+
+### 3.2. Audio, Mascota y SFX
+
+* **Pronunciación híbrida:** Reproducción prioritaria de `.mp3` locales (`public/assets/audio/lessons/`) a velocidad normal (`1.0x`) y lenta (`0.72x`), con degradación automática a Web Speech API.
+* **Mascota (`Lio`):** Ilustraciones PNG monolínea (`public/assets/mascots/`) y 28 clips de voz multilingüe (`public/assets/audio/lio/`) con dosificación automática y corte inmediato al avanzar o reproducir ejercicios.
+* **Efectos de sonido (SFX):** 6 clips ligeros (`sfx_tap`, `sfx_correct`, `sfx_wrong`, `sfx_combo`, `sfx_complete`, `sfx_fail`) en `public/assets/audio/sfx/`.
+* **Silencio independiente:** Control sincronizado entre `TopBar` y `LessonSession` (persistido en `localStorage`). Silencia únicamente SFX y voz de la mascota, sin afectar nunca el audio de los ejercicios.
+
+### 3.3. Perfiles, Sincronización y Tablero
+
+* **Selector de perfiles sin login:** Lista compacta de 5 perfiles fijos con progreso independiente por idioma (unidades completadas, XP acumulado y racha diaria).
+* **Refresco inteligente en la nube:** Sincronización en segundo plano tras mutaciones y refresco automático desde Supabase ante eventos clave (montaje, foco de pestaña, cambio de perfil y apertura de tablero) con *throttle* de ~3 s.
+* **Configuración de perfil (`ProfileSettingsModal`):** Cambio de tema visual, selección de avatar (rostro propio exclusivo + 5 avatares de mascotas compartidas) y reinicio de progreso con confirmación.
+* **Tablero compartido (`FamilyBoard`):** Vista estrictamente informativa con ranking de XP, rachas y progreso frente a la meta semanal compartida.
+
+### 3.4. Interfaz y PWA
+
+* **Sistema visual Editorial Pop (`DESIGN_SYSTEM.md`):** 7 temas configurables (`data-theme`) con bordes marcados (`--ink`), sombras sólidas (`--shadow`), tipografía *Space Grotesk* + *Plus Jakarta Sans* y marca visible `DuoLío`.
+* **Instalación y caché:** Íconos PNG dedicados (`apple-touch-icon.png` 180×180, `icon-192.png` con propósito `any`, e `icon-512.png` con propósitos `any` y `maskable`), manifest PWA y Service Worker con versionado automático de caché en cada compilación (`duolio-{version}-{timestamp}`).
+
+---
+
+## 4. Restricciones y Contratos Clave
+
+* Los archivos de unidades y el catálogo deben cumplir `schema.json`.
+* No se debe reordenar el arreglo `pairs` en el JSON de una unidad sin regenerar sus audios `{exerciseId}_p{indice}.mp3` (el componente `MatchPairs` sí aleatoriza visualmente en runtime conservando el índice original).
+* Los secretos de IA (`GEMINI_API_KEY`) residen exclusivamente en Supabase Secrets; nunca en el cliente.
+* Ningún sonido de UI o mascota puede dispararse mientras el micrófono esté grabando en `SpeakExercise`.
+
+---
+
+## 5. Fuera de Alcance Actual (Evolución Futura)
+
+* Autenticación de usuarios (OAuth / contraseñas) y panel de administración.
+* Hiper-personalización de contenido por perfil transversal a todos los idiomas.
+* Unidades extendidas con refuerzo espaciado y mayor número de lecciones por unidad (previsto desde Bloque 2).
+* Animaciones CSS de la mascota (`Mascot.jsx`) y avatares subidos o generados con IA.
+* Ligas públicas, monetización o tienda de recompensas.

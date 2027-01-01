@@ -27,7 +27,7 @@ Aplicación Web Progresiva (PWA) ligera y *mobile-first* para el aprendizaje de 
 ## Desarrollo local
 
 ### 1. Requisitos previos
-* Node.js (v18 o superior) y `npm`
+* Node.js (v20 o superior; CI usa v22 LTS) y `npm`
 * Python 3 con entorno virtual (`.venv`) para la generación de audios
 
 ### 2. Instalación y ejecución
@@ -42,7 +42,7 @@ npm run build
 ```
 
 ### 3. Variables de entorno y secretos
-* **Frontend (`.env` local / GitHub Actions Secrets):** Configurar las credenciales públicas de conexión a Supabase.
+* **Frontend (`.env` local / GitHub Actions Secrets):** Configurar las credenciales públicas `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` (copiables desde `.env.example`).
 * **Edge Function (Supabase Secrets):** La clave `GEMINI_API_KEY` reside exclusivamente en Supabase Secrets y nunca se expone en el cliente.
 
 ### 4. Generación de audios de lecciones
